@@ -5,15 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ExpiryCheck</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#2f9e44">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="apple-touch-icon" href="icon-192.png">
   <style>
-    :root { --bg: #f4f6fb; --card: #ffffff; --text: #222; --muted: #666; --line: #ddd; --line2: #ccc; --tint: #e8f5ea; --gdark: #1f7a33; --gline: #b7dfbf; --red: #c92a2a; }
-    body.dark { --bg: #121614; --card: #1e2421; --text: #e8ece9; --muted: #a3aea8; --line: #333c37; --line2: #4a564f; --tint: #1f3a27; --gdark: #6fd687; --gline: #2f5a3a; --red: #ff6b6b; color-scheme: dark; }
+    :root { --bg: #fff8ee; --card: #ffffff; --text: #1f2933; --muted: #5f5a52; --line: #efe6d6; --line2: #e0d4bd; --tint: #e6f4f1; --gdark: #0f766e; --gline: #b7e4dd; --red: #d92d20; --brand: #0f766e; --soft: #f3ead9; --shadow: 0 2px 10px rgba(120,80,20,.08); }
+    body.dark { --bg: #0e1615; --card: #16211f; --text: #e8efed; --muted: #94a8a3; --line: #243431; --line2: #31443f; --tint: #12403b; --gdark: #5eead4; --gline: #1f5a52; --red: #ff7b72; --brand: #0f857a; --soft: #1d2b28; --shadow: 0 1px 2px rgba(0,0,0,.5); color-scheme: dark; }
     input, select, textarea { background: var(--card); color: var(--text); }
     .switch i::after { background: #fff !important; }
     body { margin: 0; font-family: Arial, "Nirmala UI", "Noto Sans", sans-serif; background: var(--bg); color: var(--text); text-align: center; }
-    header { background: #2f9e44; color: white; padding: 18px; font-size: 22px; font-weight: bold; }
+    header { background: var(--brand); color: white; padding: 18px; font-size: 22px; font-weight: bold; }
     main { max-width: 500px; margin: 0 auto; padding: 20px 14px 100px; }
     .page { display: none; }
     .page.active { display: block; }
@@ -26,20 +28,20 @@
     .card p { font-size: 12px; color: var(--muted); margin: 0 8px 10px; }
     nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: var(--card); border-top: 1px solid var(--line); }
     nav button { flex: 1; background: none; border: none; padding: 10px 0; color: var(--muted); font-size: 12px; cursor: pointer; }
-    nav button.active { color: #2f9e44; font-weight: bold; }
+    nav button.active { color: var(--brand); font-weight: bold; }
     nav svg { display: block; margin: 0 auto 4px; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .card { cursor: pointer; }
     #category { text-align: left; }
-    .back { display: block; margin: 0 auto 8px 0; text-align: left; background: none; border: none; color: #2f9e44; font-size: 16px; font-weight: bold; padding: 6px 0; cursor: pointer; font-family: inherit; }
+    .back { display: block; margin: 0 auto 8px 0; text-align: left; background: none; border: none; color: var(--brand); font-size: 16px; font-weight: bold; padding: 6px 0; cursor: pointer; font-family: inherit; }
     .product { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 8px; text-align: center; font-size: 14px; }
     .product span { display: block; font-size: 40px; margin-bottom: 6px; }
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-    .action { background: #2f9e44; color: white; border: none; border-radius: 14px; padding: 18px; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .action { background: var(--brand); color: white; border: none; border-radius: 14px; padding: 18px; font-size: 15px; font-weight: bold; cursor: pointer; }
     .action span { display: block; font-size: 34px; }
     form { text-align: left; }
     form label { display: block; margin: 12px 0 4px; }
     form input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--line2); border-radius: 10px; font-size: 16px; }
-    .save { width: 100%; margin-top: 18px; background: #2f9e44; color: white; border: none; border-radius: 10px; padding: 12px; font-size: 16px; }
+    .save { width: 100%; margin-top: 18px; background: var(--brand); color: white; border: none; border-radius: 10px; padding: 12px; font-size: 16px; }
     .row { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 8px; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .row span { white-space: pre-line; line-height: 1.5; }
     .row button { background: none; border: none; color: var(--red); cursor: pointer; }
@@ -47,8 +49,8 @@
     .datebox .shown { display: flex; justify-content: space-between; background: var(--card); border: 1px solid var(--line2); border-radius: 10px; padding: 12px; font-size: 16px; }
     .datebox input { position: absolute; inset: 0; height: 100%; opacity: 0; cursor: pointer; }
     .person { width: 100%; font-size: 17px; font-weight: bold; cursor: pointer; font-family: inherit; color: var(--text); }
-    .row .amount { color: #2f9e44; white-space: nowrap; }
-    .row .pay { background: #2f9e44; color: white; border-radius: 12px; padding: 12px 18px; font-size: 15px; font-weight: bold; }
+    .row .amount { color: var(--brand); white-space: nowrap; }
+    .row .pay { background: var(--brand); color: white; border-radius: 12px; padding: 12px 18px; font-size: 15px; font-weight: bold; }
     #payForm { margin-bottom: 16px; }
     select { width: 100%; padding: 12px; border: 1px solid var(--line2); border-radius: 10px; font-size: 16px; background: var(--card); }
     .totals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
@@ -57,12 +59,13 @@
 
     .month { display: flex; justify-content: space-between; font-weight: bold; font-size: 16px; margin: 18px 4px 10px; }
     .namerow { display: flex; gap: 8px; }
-    .camera { background: #2f9e44; border: none; border-radius: 10px; padding: 0 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .camera { background: var(--brand); border: none; border-radius: 10px; padding: 0 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .preview { width: 100px; height: 100px; object-fit: cover; border-radius: 10px; margin-top: 8px; cursor: pointer; }
     .preview[hidden] { display: none; }
     .row .thumb { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; cursor: pointer; }
     .row .details { flex: 1; }
     .homesearch { position: relative; margin-bottom: 14px; }
+    .homesearch[hidden] { display: none; }
     .homesearch svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; fill: none; stroke: #777; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
     .homesearch input { padding-left: 42px; }
     .sales { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 16px; }
@@ -73,13 +76,13 @@
     .paysale { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 8px; text-align: left; }
     .paysale b { display: block; font-size: 16px; overflow-wrap: anywhere; }
     .paysale small { color: var(--muted); }
-    .paysale .amt { color: #2f9e44; font-weight: bold; font-size: 17px; white-space: nowrap; }
+    .paysale .amt { color: var(--brand); font-weight: bold; font-size: 17px; white-space: nowrap; }
     #salesTotal { text-align: left; font-weight: bold; font-size: 16px; margin: 10px 2px; color: var(--gdark); }
-    .addpill { position: fixed; bottom: 76px; right: max(16px, calc(50% - 234px)); z-index: 4; background: #2f9e44; color: white; border: none; border-radius: 30px; padding: 14px 22px; font-size: 16px; font-weight: bold; font-family: inherit; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .addpill { position: fixed; bottom: 76px; right: max(16px, calc(50% - 234px)); z-index: 4; background: var(--brand); color: white; border: none; border-radius: 30px; padding: 14px 22px; font-size: 16px; font-weight: bold; font-family: inherit; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
     .shelf { text-align: left; margin-bottom: 18px; }
     .shelfhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
     .shelfhead h3 { margin: 0; font-size: 18px; }
-    .seeall { background: none; border: none; color: #2f9e44; font-weight: bold; font-size: 15px; cursor: pointer; padding: 4px 0 4px 8px; white-space: nowrap; font-family: inherit; }
+    .seeall { background: none; border: none; color: var(--brand); font-weight: bold; font-size: 15px; cursor: pointer; padding: 4px 0 4px 8px; white-space: nowrap; font-family: inherit; }
     .hscroll { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
     .pbox { flex: none; width: 128px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: pointer; scroll-snap-align: start; }
     .pbox .pimg { width: 100%; height: 96px; object-fit: cover; display: flex; align-items: center; justify-content: center; font-size: 42px; background: var(--tint); }
@@ -103,7 +106,7 @@
     .switch input { opacity: 0; width: 100%; height: 100%; margin: 0; position: absolute; inset: 0; cursor: pointer; z-index: 1; }
     .switch i { position: absolute; inset: 0; background: #bbb; border-radius: 14px; transition: background .2s; }
     .switch i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; background: var(--card); border-radius: 50%; transition: transform .2s; }
-    .switch input:checked + i { background: #2f9e44; }
+    .switch input:checked + i { background: var(--brand); }
     .switch input:checked + i::after { transform: translateX(22px); }
     .menu .logoutbtn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--card); color: var(--red); border: 1px solid var(--red); border-radius: 10px; padding: 11px; font-size: 16px; font-weight: bold; cursor: pointer; font-family: inherit; }
     .notice { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 8px; text-align: left; display: flex; gap: 10px; align-items: center; }
@@ -132,8 +135,8 @@
     .pwrow input { padding-right: 48px; }
     .eye { position: absolute; right: 4px; top: 4px; width: 40px; height: 40px; border: none; background: none; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
     .eye svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .eye.on { color: #2f9e44; }
-    .save.outline { background: var(--card); color: #2f9e44; border: 2px solid #2f9e44; }
+    .eye.on { color: var(--brand); }
+    .save.outline { background: var(--card); color: var(--brand); border: 2px solid var(--brand); }
     .googlebtn { width: 100%; margin-top: 12px; padding: 12px; background: var(--card); color: var(--text); border: 1px solid var(--line2); border-radius: 10px; font-size: 16px; font-weight: bold; font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
     #login { text-align: left; }
     #login h2 { text-align: center; }
@@ -142,7 +145,7 @@
     .sheet[hidden], #cameraView[hidden] { display: none; }
     .sheetbox { width: 100%; max-width: 500px; box-sizing: border-box; background: var(--card); border-radius: 16px 16px 0 0; padding: 14px 14px 22px; }
     .sheetbtn { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 15px; margin-bottom: 10px; background: var(--tint); color: var(--text); border: 1px solid var(--gline); border-radius: 12px; font-size: 16px; font-weight: bold; font-family: inherit; cursor: pointer; text-align: left; }
-    .sheetbtn svg { width: 24px; height: 24px; flex: none; fill: none; stroke: #2f9e44; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sheetbtn svg { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .sheetbtn.cancel { justify-content: center; background: var(--card); border-color: var(--line2); color: var(--muted); margin-bottom: 0; }
     #cameraView { position: fixed; inset: 0; background: #000; z-index: 30; display: flex; flex-direction: column; }
     #camVideo { flex: 1; min-height: 0; width: 100%; object-fit: cover; transform: scaleX(-1); }
@@ -152,8 +155,8 @@
     .shutter { width: 68px; height: 68px; border-radius: 50%; background: white; border: 5px solid #bbb; cursor: pointer; padding: 0; }
     .photobox { position: relative; width: 84px; height: 84px; flex: none; }
     .photobox .thumb { width: 84px; height: 84px; }
-    .photobox .badge { position: absolute; right: -6px; bottom: -6px; width: 30px; height: 30px; border-radius: 50%; background: #2f9e44; color: white; display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.25); }
-    .photobox .empty { width: 84px; height: 84px; box-sizing: border-box; border: 2px dashed #2f9e44; border-radius: 8px; color: #2f9e44; font-size: 12px; font-weight: bold; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; padding: 4px; }
+    .photobox .badge { position: absolute; right: -6px; bottom: -6px; width: 30px; height: 30px; border-radius: 50%; background: var(--brand); color: white; display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.25); }
+    .photobox .empty { width: 84px; height: 84px; box-sizing: border-box; border: 2px dashed var(--brand); border-radius: 8px; color: var(--brand); font-size: 12px; font-weight: bold; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; padding: 4px; }
     .photobox .empty span { display: block; line-height: 0; margin-bottom: 4px; white-space: normal; }
     .camera svg, .photobox svg, .micbtn svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .camera svg { width: 26px; height: 26px; color: white; display: block; }
@@ -161,19 +164,19 @@
     .photobox .empty span svg { width: 30px; height: 30px; }
     .taskcard { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 8px; text-align: left; }
     .taskcard .top { display: flex; align-items: center; gap: 10px; }
-    .taskcard .tpic { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; flex: none; background: var(--tint); color: #2f9e44; font-size: 24px; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+    .taskcard .tpic { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; flex: none; background: var(--tint); color: var(--brand); font-size: 24px; font-weight: bold; display: flex; align-items: center; justify-content: center; }
     .taskcard .info { flex: 1; min-width: 0; cursor: pointer; line-height: 1.4; }
     .taskcard .info b { display: block; font-size: 17px; overflow-wrap: anywhere; }
     .taskcard .info small { display: block; color: var(--red); }
     .taskcard .info .q { color: var(--muted); font-size: 14px; }
-    .taskcard .reorder { background: #2f9e44; color: white; border: none; border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: bold; cursor: pointer; flex: none; }
+    .taskcard .reorder { background: var(--brand); color: white; border: none; border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: bold; cursor: pointer; flex: none; }
     .taskcard .del { display: block; margin: 10px 0 0 auto; background: none; border: none; color: var(--red); font-size: 14px; cursor: pointer; padding: 4px 2px; }
     #viewer { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; z-index: 10; }
     #viewer[hidden] { display: none; }
     #viewer img { max-width: 95%; max-height: 95%; }
     .namerow input { flex: 1; min-width: 0; }
     .product { cursor: pointer; }
-    .product small { display: block; color: #2f9e44; font-weight: bold; margin-top: 4px; }
+    .product small { display: block; color: var(--brand); font-weight: bold; margin-top: 4px; }
     .today { text-align: left; margin-bottom: 12px; }
     .today h2 { margin: 0 0 4px; }
     .today span { color: var(--muted); }
@@ -184,7 +187,7 @@
     body.locked nav { display: none; }
     .welcome { display: flex; align-items: center; gap: 12px; text-align: left; margin-bottom: 20px; }
     .welcome img, .welcome .letter { width: 60px; height: 60px; flex: none; border-radius: 50%; object-fit: cover; }
-    .welcome .letter { background: #2f9e44; color: white; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: bold; }
+    .welcome .letter { background: var(--brand); color: white; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: bold; }
     .welcome img[hidden], .welcome .letter[hidden] { display: none; }
     .welcome b { display: block; font-size: 19px; }
     .welcome span { color: var(--muted); }
@@ -194,33 +197,245 @@
     #home .action span { display: inline; font-size: 20px; margin-right: 6px; vertical-align: -1px; }
     #products .product { font-size: 17px; font-weight: bold; padding: 24px 8px; }
     #category { padding-bottom: 70px; }
-    .fab { position: fixed; bottom: 76px; left: 37.5%; transform: translateX(-50%); width: 56px; height: 56px; border-radius: 50%; border: none; background: #2f9e44; color: white; font-size: 32px; line-height: 1; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.25); }
+    .fab { position: fixed; bottom: 76px; left: 37.5%; transform: translateX(-50%); width: 56px; height: 56px; border-radius: 50%; border: none; background: var(--brand); color: white; font-size: 32px; line-height: 1; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.25); }
     #productForm { margin-top: 16px; }
     #productForm[hidden] { display: none; }
     .avatarbox { position: relative; width: 110px; margin: 0 auto 16px; }
     .avatarbox .avatar { margin: 0; }
-    .avatar.letter2 { display: flex; align-items: center; justify-content: center; background: #2f9e44; color: white; font-size: 44px; font-weight: bold; }
+    .avatar.letter2 { display: flex; align-items: center; justify-content: center; background: var(--brand); color: white; font-size: 44px; font-weight: bold; }
     .avatar.letter2[hidden] { display: none; }
-    .pencil { background: none; border: none; color: #2f9e44; cursor: pointer; padding: 6px; display: flex; align-items: center; }
+    .pencil { background: none; border: none; color: var(--brand); cursor: pointer; padding: 6px; display: flex; align-items: center; }
     .pencil svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .row .pencil { color: #2f9e44; }
-    .pencil.photo { position: absolute; right: -6px; bottom: 4px; width: 36px; height: 36px; padding: 0; justify-content: center; background: #2f9e44; color: white; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+    .row .pencil { color: var(--brand); }
+    .pencil.photo { position: absolute; right: -6px; bottom: 4px; width: 36px; height: 36px; padding: 0; justify-content: center; background: var(--brand); color: white; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
     .fieldtext { flex: 1; min-width: 0; overflow-wrap: anywhere; }
     .lab { color: var(--muted); }
-    .editbox { background: var(--card); border: 1px solid #2f9e44; border-radius: 10px; padding: 12px; margin-bottom: 8px; text-align: left; }
+    .editbox { background: var(--card); border: 1px solid var(--brand); border-radius: 10px; padding: 12px; margin-bottom: 8px; text-align: left; }
     .editbox .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .editbox .save { margin-top: 12px; }
     .editbox .save.logout { color: var(--muted); border-color: var(--line2); }
     .langrow label { font-weight: bold; }
     .langrow select { width: auto; max-width: 55%; }
+
+    /* ===== Modern look (clean cards, soft shadows, rounded) ===== */
+    body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Nirmala UI", "Noto Sans", sans-serif; text-align: left; -webkit-font-smoothing: antialiased; }
+    header { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 10px; background: var(--card); color: var(--brand); padding: 10px max(16px, calc(50% - 236px)); font-size: 22px; font-weight: 800; letter-spacing: -.02em; border-bottom: 1px solid var(--line); text-align: left; }
+    header img { width: 34px; height: 34px; border-radius: 10px; display: block; }
+    main { padding: 14px 14px 110px; }
+    h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin: 8px 0 14px; }
+    #login h2 { text-align: center; font-size: 26px; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .page.active { animation: rise .22s ease; }
+    button { font-family: inherit; }
+    .save, .row .pay, .taskcard .reorder, .addpill, .sales button, .sheetbtn { transition: transform .12s ease, box-shadow .12s ease; }
+    .save:active, .row .pay:active, .taskcard .reorder:active, .addpill:active, .sales button:active { transform: scale(.97); }
+
+    /* search pill */
+    .search { background: var(--soft); border: 1px solid transparent; border-radius: 26px; padding: 13px 18px; font-size: 16px; color: var(--text); transition: background .15s, border-color .15s, box-shadow .15s; }
+    .homesearch input { padding-left: 46px; }
+    .homesearch svg { left: 16px; stroke: var(--muted); }
+    .search:focus, form input:focus, select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(15,118,110,.18); }
+    .search:focus { background: var(--card); }
+    #borrowSearch { margin-bottom: 12px; }
+
+    /* welcome row */
+    .welcome { gap: 12px; margin-bottom: 14px; }
+    .welcome img, .welcome .letter { width: 50px; height: 50px; font-size: 22px; box-shadow: var(--shadow); }
+    .welcome b { font-size: 18px; letter-spacing: -.01em; }
+    .welcome span { font-size: 14px; }
+    .bell { width: 44px; height: 44px; border: none; background: var(--card); box-shadow: var(--shadow); }
+    .bell .badge { top: -3px; right: -3px; border: 2px solid var(--bg); }
+
+    /* sales cards */
+    .sales { gap: 10px; margin: 14px 0 20px; }
+    .sales button { background: var(--card); border: none; border-radius: 16px; padding: 13px 12px; box-shadow: var(--shadow); }
+    .sales span { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .sales b { color: var(--text); font-size: 19px; letter-spacing: -.02em; margin-top: 6px; }
+    .sales button:nth-child(3) { background: linear-gradient(135deg, var(--brand), #15803d); box-shadow: 0 6px 16px rgba(15,118,110,.3); }
+    .sales button:nth-child(3) span { color: rgba(255,255,255,.85); }
+    .sales button:nth-child(3) b { color: #fff; }
+
+    .today { margin-bottom: 10px; }
+    .today h2 { font-size: 20px; margin: 4px 0 2px; }
+    .today span { font-size: 14px; }
+
+    /* cards and rows */
+    .taskcard, .row, .paysale, .notice, .editbox, .totals div, .welldone { border: none; border-radius: 16px; box-shadow: var(--shadow); }
+    .taskcard { padding: 14px; margin-bottom: 10px; }
+    .taskcard .tpic { border-radius: 14px; background: var(--tint); }
+    .taskcard .info b { font-size: 16px; letter-spacing: -.01em; }
+    .taskcard .reorder { background: var(--brand); border-radius: 22px; padding: 9px 18px; font-size: 14px; }
+    .taskcard .del { color: var(--muted); font-size: 13px; margin-top: 8px; }
+    .row { padding: 14px; margin-bottom: 10px; }
+    .welldone { background: var(--tint); color: var(--gdark); box-shadow: none; }
+    .editbox { border: 1.5px solid var(--brand); }
+
+    /* borrow list, like a chat list */
+    .row.person { display: flex; align-items: center; gap: 12px; text-align: left; }
+    .person .av { width: 46px; height: 46px; border-radius: 50%; background: var(--tint); color: var(--gdark); font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; flex: none; }
+    .person .pt { flex: 1; min-width: 0; text-align: left; }
+    .person .pt b { display: block; font-size: 16px; letter-spacing: -.01em; overflow-wrap: anywhere; }
+    .person .pt small { display: block; font-size: 13px; font-weight: 600; margin-top: 2px; }
+    .person .bad, .row .amount.bad { color: var(--red); }
+    .person .good, .row .amount.good { color: var(--brand); }
+    .row .amount { font-size: 17px; font-weight: 800; }
+    .totals { gap: 10px; margin-bottom: 14px; }
+    .totals div { padding: 14px; text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .totals b { font-size: 22px; letter-spacing: -.02em; color: var(--text); margin-top: 6px; }
+    .month { font-size: 14px; font-weight: 700; color: var(--muted); margin: 18px 4px 10px; }
+    .paysale .amt { font-size: 17px; }
+
+    /* item shelves, like a feed */
+    .shelf { margin-bottom: 22px; }
+    .shelfhead h3 { font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+    .seeall { font-size: 14px; }
+    .hscroll { gap: 12px; padding: 2px 2px 10px; }
+    .pbox { width: 142px; border: none; border-radius: 18px; box-shadow: var(--shadow); }
+    .pbox .pimg { height: 110px; font-size: 46px; }
+    .pbox .pname { font-size: 14px; font-weight: 700; margin: 10px 10px 2px; }
+    .pbox .pqty { margin: 0 10px 12px; }
+    .product { border: none; border-radius: 18px; box-shadow: var(--shadow); }
+
+    /* forms */
+    .page > form, #loginBlock form, #signupBlock form { background: var(--card); border-radius: 20px; padding: 6px 16px 18px; box-shadow: var(--shadow); }
+    form label { font-size: 13px; font-weight: 700; color: var(--muted); margin: 14px 0 6px; }
+    form input, select, .datebox .shown { border: 1px solid var(--line2); border-radius: 12px; padding: 13px 14px; }
+    .save { border-radius: 14px; padding: 14px; font-size: 16px; font-weight: 700; box-shadow: 0 6px 16px rgba(15,118,110,.28); }
+    .save.outline, .save.logout, .editbox .save.logout { box-shadow: none; }
+    .back { font-size: 15px; font-weight: 700; padding: 4px 0 10px; }
+    .googlebtn { border-radius: 14px; padding: 13px; }
+
+    /* floating buttons */
+    .addpill { bottom: 86px; border-radius: 28px; padding: 14px 22px; box-shadow: 0 8px 22px rgba(15,118,110,.4); }
+    .menu { border: none; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+    .menubtn { border: none; box-shadow: var(--shadow); border-radius: 50%; }
+    .sheetbox { border-radius: 22px 22px 0 0; }
+
+    /* bottom bar */
+    nav { background: var(--card); border-top: 1px solid var(--line); padding: 6px 0 max(6px, env(safe-area-inset-bottom)); box-shadow: 0 -4px 16px rgba(0,0,0,.04); }
+    nav button { padding: 6px 0 4px; font-size: 11px; font-weight: 600; }
+    nav svg { width: 24px; height: 24px; margin: 0 auto 3px; }
+    nav button.active { font-weight: 700; }
+    nav button.active svg { box-sizing: content-box; padding: 5px 20px; margin: -5px auto -2px; border-radius: 16px; background: var(--tint); }
+    #qrbox img, .qrbox img { border-radius: 16px; }
+
+    /* ===== Teal home (ExpiryCheck Pro look) ===== */
+    body:has(#home.active) > header { display: none; }
+    .hero { background: var(--brand); color: #fff; border-radius: 0 0 28px 28px; margin: -14px -14px 0; padding: 20px 20px 22px; }
+    .hero .welcome { margin: 0; }
+    .hero .welcome b { color: #fff; }
+    .hero .welcome span { color: #ccfbf1; font-size: 13px; }
+    .hero .welcome .letter { background: #fbbf24; color: #1f2933; box-shadow: none; }
+    .hero .welcome img { box-shadow: none; }
+    .hero .bell { background: rgba(255,255,255,.16); box-shadow: none; }
+    .hero .bell svg { color: #fff; }
+    .hero .bell .badge { border-color: var(--brand); }
+    .herolabel { margin-top: 20px; font-size: 13px; font-weight: 600; color: #99f6e4; }
+    .herorow { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 2px; }
+    .heroamt { background: none; border: 0; color: #fff; padding: 0; cursor: pointer; text-align: left; font-family: inherit; }
+    .heroamt b { font-size: 36px; line-height: 44px; font-weight: 800; letter-spacing: -.02em; }
+    .herochip { background: rgba(255,255,255,.16); border: 0; color: #fff; border-radius: 12px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; margin-bottom: 8px; font-family: inherit; }
+    .herochip b { font-weight: 800; }
+    .statcards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 0; }
+    .statcards[hidden] { display: none; }
+    .statcards button { background: var(--card); border: 0; border-radius: 16px; padding: 14px; text-align: left; box-shadow: var(--shadow); cursor: pointer; font-family: inherit; color: var(--text); min-width: 0; }
+    .statcards span { display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .statcards b { display: block; font-size: 22px; font-weight: 800; margin-top: 4px; letter-spacing: -.01em; overflow-wrap: anywhere; }
+    .statcards button:nth-child(2) b { color: #b45309; }
+    body.dark .statcards button:nth-child(2) b { color: #fbbf24; }
+    .quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
+    .quick button { height: 76px; border-radius: 16px; border: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; transition: transform .12s ease; }
+    .quick button:active { transform: scale(.97); }
+    .quick svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .quick .q1 { background: var(--brand); color: #fff; box-shadow: 0 4px 12px rgba(15,118,110,.25); }
+    .quick .q2 { background: var(--card); color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
+    body.dark .quick .q2 { color: #5eead4; box-shadow: inset 0 0 0 1.5px #5eead4; }
+    .quick .q3 { background: #fbbf24; color: #1f2933; box-shadow: 0 4px 12px rgba(251,191,36,.35); }
+    #todayHead { margin-top: 22px; }
+    .taskcard .info .sbadge, .notice .sbadge { display: inline-block; border-radius: 10px; padding: 3px 10px; font-size: 12px; font-weight: 700; margin: 3px 0 4px; }
+    .sbadge.red { background: #fee2e2; color: #b91c1c; }
+    .sbadge.orange { background: #ffedd5; color: #c2410c; }
+    .sbadge.yellow { background: #fef3c7; color: #92400e; }
+    .sbadge.ok { background: var(--tint); color: var(--gdark); }
+    body.dark .sbadge.red { background: #4a1f1f; color: #ffb4ab; }
+    body.dark .sbadge.orange { background: #4a2e17; color: #fdba74; }
+    body.dark .sbadge.yellow { background: #453a14; color: #fde68a; }
+    .taskcard .tpic { background: var(--tint); color: var(--gdark); }
+
+
     #account .save.logout { margin-top: 16px; }
-  </style>
+  
+/* No sales boxes on Home */
+.herolabel[hidden], .herorow[hidden], .statcards button[hidden] { display: none !important; }
+.hero { padding-bottom: 26px; }
+.statcards { grid-template-columns: 1fr !important; }
+/* Hygiene pie */
+.hygiene { display: flex; align-items: center; gap: 16px; background: var(--card); color: var(--text); border-radius: 20px; padding: 14px 16px; margin-top: 18px; box-shadow: 0 6px 18px rgba(0,0,0,.14); }
+.donut { width: 96px; height: 96px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--line); }
+.donut > div { width: 62px; height: 62px; border-radius: 50%; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+.donut b { font-size: 18px; font-weight: 800; color: var(--text); }
+.donut span { font-size: 10px; color: var(--muted); font-weight: 600; }
+.hygtext { flex: 1; min-width: 0; }
+.hygtext h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--text); }
+.hygtext small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+.hygtext ul { list-style: none; margin: 0; padding: 0; }
+.hygtext li { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 2px 0; color: var(--text); }
+.hygtext li span { flex: 1; }
+.hygtext li b { font-weight: 800; }
+.hygtext li i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.hygtext li i.g { background: #22c55e; } .hygtext li i.o { background: #f59e0b; } .hygtext li i.r { background: #ef4444; }
+.slidein { animation: slidein .25s ease-out; }
+@keyframes slidein { from { opacity: .3; transform: translateX(var(--from, 30px)); } to { opacity: 1; transform: none; } }
+html.swiping, html.swiping body { overflow-x: hidden; }
+main { position: relative; }
+/* Sales tab */
+nav button { min-width: 0; }
+.salesHero { background: var(--brand); color: #fff; border-radius: 24px; padding: 22px 20px; margin-bottom: 12px; box-shadow: var(--shadow); }
+.salesHero span { display: block; font-size: 13px; font-weight: 600; opacity: .85; }
+.salesHero b { display: block; font-size: 44px; font-weight: 800; letter-spacing: -1px; margin: 4px 0; }
+.salesHero small { font-size: 13px; opacity: .85; }
+.salesMini { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.salesMini div { background: var(--card); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); }
+.salesMini span { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+.salesMini b { display: block; font-size: 22px; font-weight: 800; margin-top: 2px; color: var(--text); }
+.soundrow { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 16px; padding: 12px; margin-bottom: 12px; box-shadow: var(--shadow); }
+.sricon { width: 40px; height: 40px; border-radius: 12px; background: var(--tint); display: grid; place-items: center; flex: none; }
+.sricon svg { width: 22px; height: 22px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.srtext { flex: 1; min-width: 0; }
+.srtext b { display: block; font-size: 14px; color: var(--text); }
+.srtext small { display: block; font-size: 11px; color: var(--muted); line-height: 1.3; }
+.srtest { border: 1px solid var(--brand); background: transparent; color: var(--brand); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 12px; font-family: inherit; cursor: pointer; }
+.srswitch { position: relative; width: 46px; height: 26px; flex: none; }
+.srswitch input { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
+.srswitch i { position: absolute; inset: 0; background: var(--line2); border-radius: 999px; transition: background .2s; }
+.srswitch i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: transform .2s; }
+.srswitch input:checked + i { background: var(--brand); }
+.srswitch input:checked + i::after { transform: translateX(20px); }
+.histhead { margin: 18px 0 8px; font-size: 18px; }
+.hgroup { background: var(--card); border-radius: 16px; padding: 4px 14px 6px; margin-bottom: 12px; box-shadow: var(--shadow); }
+.hghead { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 6px; font-size: 13px; color: var(--muted); font-weight: 700; border-bottom: 1px solid var(--line); }
+.hghead b { color: var(--text); }
+.hrow { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.hrow:last-child { border-bottom: 0; }
+.hav { width: 38px; height: 38px; border-radius: 50%; background: var(--tint); color: var(--brand); display: grid; place-items: center; font-weight: 800; flex: none; }
+.hwho { flex: 1; min-width: 0; }
+.hwho b { display: block; font-size: 15px; color: var(--text); }
+.hwho small { color: var(--muted); font-size: 12px; }
+.hamt { font-weight: 800; color: #16a34a; font-size: 16px; }
+body.dark .hamt { color: #4ade80; }
+.herolabel { margin-top: 14px; }
+.herolabel[hidden], .herorow[hidden] { display: revert; }
+.herochip[hidden] { display: none !important; }
+.hero .hygiene { margin-top: 16px; }
+.mrow .srtest { margin-left: auto; margin-right: 10px; }
+</style>
 </head>
 <body>
-  <header>ExpiryCheck</header>
+  <header><img src="icon-192.png" alt="" onerror="this.style.display='none'"><span>ExpiryCheck</span></header>
 
   <main>
     <section id="home" class="page active">
+      <div class="hero">
       <div class="welcome">
         <img id="welcomePhoto" alt="Profile photo" hidden>
         <div id="welcomeLetter" class="letter"></div>
@@ -233,14 +448,36 @@
           <span class="badge" id="bellBadge" hidden></span>
         </button>
       </div>
-      <div class="homesearch">
+        <div class="herolabel">Today's Sale</div>
+        <div class="herorow">
+          <button class="heroamt" onclick="document.querySelector('nav button:nth-child(2)').click()"><b id="daySale"></b></button>
+          <button class="herochip" hidden onclick="openSales('total')"><span>Total Sales</span> <b id="totalSale"></b> &rsaquo;</button>
+        </div>
+        <div class="hygiene">
+          <div class="donut" id="hygDonut"><div><b id="hygScore">0%</b><span>Fresh</span></div></div>
+          <div class="hygtext">
+            <h3>Shop Hygiene</h3>
+            <small>Freshness of your stock</small>
+            <ul>
+              <li><i class="g"></i><span>Fresh</span><b id="hygFresh">0</b></li>
+              <li><i class="o"></i><span>Expiring Soon</span><b id="hygSoon">0</b></li>
+              <li><i class="r"></i><span>Expired</span><b id="hygExp">0</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="homesearch" hidden>
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
         <input class="search" id="homeSearch" type="search" placeholder="Search items..." oninput="showItems()">
       </div>
-      <div class="sales" id="salesRow">
-        <button onclick="openSales('total')"><span>Total Sales</span><b id="totalSale"></b></button>
-        <button onclick="openSales('month')"><span>Monthly Sales</span><b id="monthSale"></b></button>
-        <button onclick="openSales('day')"><span>Today's Sale</span><b id="daySale"></b></button>
+      <div class="statcards" id="salesRow">
+        <button hidden onclick="openSales('month')"><span>Monthly Sales</span><b id="monthSale"></b></button>
+        <button onclick="document.querySelector('nav button:nth-child(4)').click()"><span>Pending udhaar</span><b id="pendingSale"></b></button>
+      </div>
+      <div class="quick">
+        <button class="q1" onclick="openForm('addItem')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add Item</span></button>
+        <button class="q2" onclick="openReceive()"><svg viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5c5 0 6 2 6 4s-2 4-6 4l8 6"/></svg><span>Add sale</span></button>
+        <button class="q3" onclick="document.querySelector('nav button:nth-child(4)').click()"><svg viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span>Get paid</span></button>
       </div>
       <div class="today" id="todayHead">
         <h2>Today's Task</h2>
@@ -254,8 +491,22 @@
       <div id="soonList"></div>
     </section>
 
+    <section id="sales" class="page">
+      <div class="salesHero">
+        <span>Today's Sale</span>
+        <b id="sTodayAmt">₹0</b>
+        <small id="sTodayCnt"></small>
+      </div>
+      <div class="salesMini">
+        <div><span>Monthly Sales</span><b id="sMonthAmt">₹0</b></div>
+        <div><span>Total Sales</span><b id="sTotalAmt">₹0</b></div>
+      </div>
+      <h2 class="histhead">History</h2>
+      <div id="salesHist"></div>
+    </section>
+
     <section id="borrowDetail" class="page">
-      <button class="back" onclick="document.querySelector('nav button:nth-child(3)').click()">&larr; Back</button>
+      <button class="back" onclick="document.querySelector('nav button:nth-child(4)').click()">&larr; Back</button>
       <div class="row" style="margin-top: 14px">
         <span id="detailInfo"></span>
         <button class="pay" id="payButton">₹ Pay</button>
@@ -276,7 +527,7 @@
     </section>
 
     <section id="addItem" class="page">
-      <button class="back" onclick="document.querySelector('nav button:nth-child(2)').click()">&larr; Back</button>
+      <button class="back" onclick="document.querySelector('nav button:nth-child(3)').click()">&larr; Back</button>
       <h2>Add Item</h2>
       <form onsubmit="saveItem(event)">
         <label>Product name</label>
@@ -299,7 +550,7 @@
     </section>
 
     <section id="addBorrow" class="page">
-      <button class="back" onclick="document.querySelector('nav button:nth-child(3)').click()">&larr; Back</button>
+      <button class="back" onclick="document.querySelector('nav button:nth-child(4)').click()">&larr; Back</button>
       <h2>Add Borrow</h2>
       <form onsubmit="saveBorrow(event)">
         <label>Person's name</label><input id="borrowPerson" required>
@@ -333,7 +584,7 @@
     </section>
 
     <section id="receivePage" class="page">
-      <button class="back" onclick="openSales('day')">&larr; Back</button>
+      <button class="back" onclick="document.querySelector('nav button:nth-child(2)').click()">&larr; Back</button>
       <h2>Receive payment</h2>
       <form id="receiveForm" onsubmit="saveReceive(event)">
         <label>Amount (₹)</label><input id="recvAmount" type="number" min="0.01" step="0.01" required oninput="qrBlock(recvQR, Number(this.value))">
@@ -387,6 +638,11 @@
         <div class="mrow">
           <label for="darkSwitch">Dark mode</label>
           <span class="switch"><input type="checkbox" id="darkSwitch" onchange="setDark(this.checked)"><i></i></span>
+        </div>
+        <div class="mrow">
+          <label for="sbToggle">Soundbox voice</label>
+          <button class="srtest" type="button" onclick="sbSpeak(200, true)">Test</button>
+          <span class="switch"><input type="checkbox" id="sbToggle" onchange="sbSet(this.checked)"><i></i></span>
         </div>
         <hr>
         <button class="logoutbtn" onclick="logout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</button>
@@ -470,6 +726,10 @@
     <button class="active" onclick="showPage('home', this)">
       <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>
       Home
+    </button>
+    <button onclick="showPage('sales', this)">
+      <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+      Sales
     </button>
     <button onclick="showPage('item', this)">
       <svg viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></svg>
@@ -2766,7 +3026,7 @@ var qrcode = function() {
       ['ml', 'മലയാളം', 'ml-IN'], ['pa', 'ਪੰਜਾਬੀ', 'pa-IN'], ['or', 'ଓଡ଼ିଆ', 'or-IN']
     ];
     // Each row: the English text, then Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, Malayalam, Punjabi, Odia.
-    const ROWS = [["Product name", "उत्पाद का नाम", "उत्पादनाचे नाव", "ઉત્પાદનનું નામ", "পণ্যের নাম", "பொருளின் பெயர்", "ఉత్పత్తి పేరు", "ಉತ್ಪನ್ನದ ಹೆಸರು", "ഉൽപ്പന്നത്തിന്റെ പേര്", "ਉਤਪਾਦ ਦਾ ਨਾਮ", "ଉତ୍ପାଦର ନାମ"],["Company name", "कंपनी का नाम", "कंपनीचे नाव", "કંપનીનું નામ", "কোম্পানির নাম", "நிறுவனத்தின் பெயர்", "కంపెనీ పేరు", "ಕಂಪನಿಯ ಹೆಸರು", "കമ്പനിയുടെ പേര്", "ਕੰਪਨੀ ਦਾ ਨਾਮ", "କମ୍ପାନୀର ନାମ"],["Company", "कंपनी", "कंपनी", "કંપની", "কোম্পানি", "நிறுவனம்", "కంపెనీ", "ಕಂಪನಿ", "കമ്പനി", "ਕੰਪਨੀ", "କମ୍ପାନୀ"],["Home", "होम", "होम", "હોમ", "হোম", "முகப்பு", "హోమ్", "ಮುಖಪುಟ", "ഹോം", "ਹੋਮ", "ହୋମ"], ["Item", "सामान", "वस्तू", "વસ્તુ", "পণ্য", "பொருள்", "వస్తువు", "ವಸ್ತು", "ഇനം", "ਸਮਾਨ", "ସାମଗ୍ରୀ"], ["Borrow", "उधार", "उधार", "ઉધાર", "বাকি", "கடன்", "అప్పు", "ಸಾಲ", "കടം", "ਉਧਾਰ", "ଧାର"], ["Account", "अकाउंट", "खाते", "ખાતું", "অ্যাকাউন্ট", "கணக்கு", "ఖాతా", "ಖಾತೆ", "അക്കൗണ്ട്", "ਖਾਤਾ", "ଖାତା"], ["Back", "वापस", "मागे", "પાછળ", "পিছনে", "பின்னால்", "వెనుకకు", "ಹಿಂದೆ", "പിന്നോട്ട്", "ਪਿੱਛੇ", "ପଛକୁ"], ["Delete", "हटाएं", "हटवा", "કાઢી નાખો", "মুছুন", "நீக்கு", "తొలగించు", "ಅಳಿಸಿ", "ഇല്ലാതാക്കുക", "ਹਟਾਓ", "ବିଲୋପ କରନ୍ତୁ"], ["Save", "सेव करें", "जतन करा", "સાચવો", "সংরক্ষণ করুন", "சேமி", "సేవ్ చేయండి", "ಉಳಿಸಿ", "സേവ് ചെയ്യുക", "ਸੇਵ ਕਰੋ", "ସେଭ୍ କରନ୍ତୁ"], ["Cancel", "रद्द करें", "रद्द करा", "રદ કરો", "বাতিল", "ரத்து செய்", "రద్దు చేయి", "ರದ್ದುಮಾಡಿ", "റദ്ദാക്കുക", "ਰੱਦ ਕਰੋ", "ବାତିଲ୍ କରନ୍ତୁ"], ["Add", "जोड़ें", "जोडा", "ઉમેરો", "যোগ করুন", "சேர்", "జోడించు", "ಸೇರಿಸಿ", "ചേർക്കുക", "ਜੋੜੋ", "ଯୋଡନ୍ତୁ"], ["Logout", "लॉगआउट", "लॉगआउट", "લોગઆઉટ", "লগআউট", "வெளியேறு", "లాగ్ అవుట్", "ಲಾಗ್ ಔಟ್", "ലോഗ് ഔട്ട്", "ਲਾਗਆਉਟ", "ଲଗ୍ ଆଉଟ୍"], ["Login", "लॉगिन", "लॉगिन", "લોગિન", "লগইন", "உள்நுழை", "లాగిన్", "ಲಾಗಿನ್", "ലോഗിൻ", "ਲਾਗਇਨ", "ଲଗଇନ୍"], ["Language", "भाषा", "भाषा", "ભાષા", "ভাষা", "மொழி", "భాష", "ಭಾಷೆ", "ഭാഷ", "ਭਾਸ਼ਾ", "ଭାଷା"], ["optional", "वैकल्पिक", "ऐच्छिक", "વૈકલ્પિક", "ঐচ্ছিক", "விருப்பத்திற்குரியது", "ఐచ్ఛికం", "ಐಚ್ಛಿಕ", "ഓപ്ഷണൽ", "ਵਿਕਲਪਿਕ", "ବୈକଳ୍ପିକ"], ["Nothing added yet.", "अभी कुछ नहीं जोड़ा गया।", "अजून काहीही जोडलेले नाही.", "હજી કંઈ ઉમેર્યું નથી.", "এখনও কিছু যোগ করা হয়নি।", "இன்னும் எதுவும் சேர்க்கப்படவில்லை.", "ఇంకా ఏమీ జోడించలేదు.", "ಇನ್ನೂ ಏನನ್ನೂ ಸೇರಿಸಿಲ್ಲ.", "ഇതുവരെ ഒന്നും ചേർത്തിട്ടില്ല.", "ਹਾਲੇ ਕੁਝ ਨਹੀਂ ਜੋੜਿਆ ਗਿਆ।", "ଏପର୍ଯ୍ୟନ୍ତ କିଛି ଯୋଡ଼ାଯାଇ ନାହିଁ।"], ["Welcome", "स्वागत है", "स्वागत आहे", "સ્વાગત છે", "স্বাগতম", "வரவேற்கிறோம்", "స్వాగతం", "ಸ್ವಾಗತ", "സ്വാഗതം", "ਜੀ ਆਇਆਂ ਨੂੰ", "ସ୍ୱାଗତ"], ["Today's Task", "आज का काम", "आजचे काम", "આજનું કામ", "আজকের কাজ", "இன்றைய பணி", "నేటి పని", "ಇಂದಿನ ಕೆಲಸ", "ഇന്നത്തെ ജോലി", "ਅੱਜ ਦਾ ਕੰਮ", "ଆଜିର କାମ"], ["Expiring Soon", "जल्द समाप्त होने वाले", "लवकरच कालबाह्य होणारे", "ટૂંક સમયમાં સમાપ્ત થનાર", "শীঘ্রই মেয়াদ শেষ", "விரைவில் காலாவதி", "త్వరలో గడువు ముగిసేవి", "ಶೀಘ್ರದಲ್ಲೇ ಅವಧಿ ಮುಗಿಯುವವು", "ഉടൻ കാലഹരണപ്പെടുന്നവ", "ਜਲਦੀ ਮਿਆਦ ਪੁੱਗਣ ਵਾਲੇ", "ଶୀଘ୍ର ମ୍ୟାଦ ସରିବାକୁ ଥିବା"], ["Tomorrow and the day after", "कल और परसों", "उद्या आणि परवा", "કાલે અને પરમ દિવસે", "আগামীকাল ও পরশু", "நாளை மற்றும் நாளை மறுநாள்", "రేపు మరియు ఎల్లుండి", "ನಾಳೆ ಮತ್ತು ನಾಡಿದ್ದು", "നാളെയും മറ്റന്നാളും", "ਕੱਲ੍ਹ ਅਤੇ ਪਰਸੋਂ", "ଆସନ୍ତାକାଲି ଓ ପରଦିନ"], ["Add Item", "सामान जोड़ें", "वस्तू जोडा", "વસ્તુ ઉમેરો", "পণ্য যোগ করুন", "பொருள் சேர்", "వస్తువు జోడించండి", "ವಸ್ತು ಸೇರಿಸಿ", "ഇനം ചേർക്കുക", "ਸਮਾਨ ਜੋੜੋ", "ସାମଗ୍ରୀ ଯୋଡନ୍ତୁ"], ["Add Borrow", "उधार जोड़ें", "उधार जोडा", "ઉધાર ઉમેરો", "বাকি যোগ করুন", "கடன் சேர்", "అప్పు జోడించండి", "ಸಾಲ ಸೇರಿಸಿ", "കടം ചേർക്കുക", "ਉਧਾਰ ਜੋੜੋ", "ଧାର ଯୋଡନ୍ତୁ"], ["Expired", "समाप्त हो चुका", "कालबाह्य झाले", "સમાપ્ત થઈ ગયું", "মেয়াদ শেষ", "காலாவதியானது", "గడువు ముగిసింది", "ಅವಧಿ ಮುಗಿದಿದೆ", "കാലഹരണപ്പെട്ടു", "ਮਿਆਦ ਪੁੱਗ ਗਈ", "ମ୍ୟାଦ ସରିଯାଇଛି"], ["Expires today", "आज समाप्त होगा", "आज कालबाह्य होईल", "આજે સમાપ્ત થશે", "আজ মেয়াদ শেষ", "இன்று காலாவதி", "ఈరోజు గడువు ముగుస్తుంది", "ಇಂದು ಅವಧಿ ಮುಗಿಯುತ್ತದೆ", "ഇന്ന് കാലഹരണപ്പെടും", "ਅੱਜ ਮਿਆਦ ਪੁੱਗੇਗੀ", "ଆଜି ମ୍ୟାଦ ସରିବ"], ["Expires tomorrow", "कल समाप्त होगा", "उद्या कालबाह्य होईल", "કાલે સમાપ્ત થશે", "আগামীকাল মেয়াদ শেষ", "நாளை காலாவதி", "రేపు గడువు ముగుస్తుంది", "ನಾಳೆ ಅವಧಿ ಮುಗಿಯುತ್ತದೆ", "നാളെ കാലഹരണപ്പെടും", "ਕੱਲ੍ਹ ਮਿਆਦ ਪੁੱਗੇਗੀ", "ଆସନ୍ତାକାଲି ମ୍ୟାଦ ସରିବ"], ["Expires day after tomorrow", "परसों समाप्त होगा", "परवा कालबाह्य होईल", "પરમ દિવસે સમાપ્ત થશે", "পরশু মেয়াদ শেষ", "நாளை மறுநாள் காலாவதி", "ఎల్లుండి గడువు ముగుస్తుంది", "ನಾಡಿದ್ದು ಅವಧಿ ಮುಗಿಯುತ್ತದೆ", "മറ്റന്നാൾ കാലഹരണപ്പെടും", "ਪਰਸੋਂ ਮਿਆਦ ਪੁੱਗੇਗੀ", "ପରଦିନ ମ୍ୟାଦ ସରିବ"], ["Qty", "मात्रा", "प्रमाण", "જથ્થો", "পরিমাণ", "அளவு", "పరిమాణం", "ಪ್ರಮಾಣ", "അളവ്", "ਮਾਤਰਾ", "ପରିମାଣ"], ["No expired products today.", "आज कोई उत्पाद समाप्त नहीं हुआ।", "आज कोणतेही उत्पादन कालबाह्य नाही.", "આજે કોઈ ઉત્પાદન સમાપ્ત થયું નથી.", "আজ কোনো পণ্যের মেয়াদ শেষ হয়নি।", "இன்று காலாவதியான பொருட்கள் இல்லை.", "ఈరోజు గడువు ముగిసిన ఉత్పత్తులు లేవు.", "ಇಂದು ಅವಧಿ ಮುಗಿದ ಉತ್ಪನ್ನಗಳಿಲ್ಲ.", "ഇന്ന് കാലഹരണപ്പെട്ട ഉൽപ്പന്നങ്ങളില്ല.", "ਅੱਜ ਕੋਈ ਉਤਪਾਦ ਮਿਆਦ ਪੁੱਗਿਆ ਨਹੀਂ।", "ଆଜି କୌଣସି ଉତ୍ପାଦର ମ୍ୟାଦ ସରିନାହିଁ।"], ["Nothing expiring soon.", "जल्द कुछ समाप्त नहीं हो रहा।", "लवकरच काहीही कालबाह्य होत नाही.", "ટૂંક સમયમાં કંઈ સમાપ્ત થતું નથી.", "শীঘ্রই কিছুর মেয়াদ শেষ হচ্ছে না।", "விரைவில் காலாவதியாவது எதுவும் இல்லை.", "త్వరలో గడువు ముగిసేవి ఏవీ లేవు.", "ಶೀಘ್ರದಲ್ಲಿ ಅವಧಿ ಮುಗಿಯುವುದು ಏನೂ ಇಲ್ಲ.", "ഉടൻ കാലഹരണപ്പെടുന്നവയില്ല.", "ਜਲਦੀ ਮਿਆਦ ਪੁੱਗਣ ਵਾਲਾ ਕੁਝ ਨਹੀਂ।", "ଶୀଘ୍ର ମ୍ୟାଦ ସରିବାକୁ କିଛି ନାହିଁ।"], ["day(s) left", "दिन बाकी", "दिवस शिल्लक", "દિવસ બાકી", "দিন বাকি", "நாட்கள் உள்ளன", "రోజులు మిగిలి ఉన్నాయి", "ದಿನ ಬಾಕಿ", "ദിവസം ബാക്കി", "ਦਿਨ ਬਾਕੀ", "ଦିନ ବାକି"], ["Item name", "सामान का नाम", "वस्तूचे नाव", "વસ્તુનું નામ", "পণ্যের নাম", "பொருளின் பெயர்", "వస్తువు పేరు", "ವಸ್ತುವಿನ ಹೆಸರು", "ഇനത്തിന്റെ പേര്", "ਸਮਾਨ ਦਾ ਨਾਮ", "ସାମଗ୍ରୀର ନାମ"], ["Show in section", "किस सेक्शन में दिखाएं", "कोणत्या विभागात दाखवायचे", "કયા વિભાગમાં બતાવવું", "কোন বিভাগে দেখাবেন", "எந்த பிரிவில் காட்ட வேண்டும்", "ఏ విభాగంలో చూపాలి", "ಯಾವ ವಿಭಾಗದಲ್ಲಿ ತೋರಿಸಬೇಕು", "ഏത് വിഭാഗത്തിൽ കാണിക്കണം", "ਕਿਸ ਭਾਗ ਵਿੱਚ ਦਿਖਾਉਣਾ ਹੈ", "କେଉଁ ବିଭାଗରେ ଦେଖାଇବେ"], ["Not selected", "चुना नहीं गया", "निवडलेले नाही", "પસંદ કર્યું નથી", "নির্বাচন করা হয়নি", "தேர்ந்தெடுக்கப்படவில்லை", "ఎంచుకోలేదు", "ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ", "തിരഞ്ഞെടുത്തിട്ടില്ല", "ਚੁਣਿਆ ਨਹੀਂ ਗਿਆ", "ବଛାଯାଇ ନାହିଁ"], ["Price", "कीमत", "किंमत", "કિંમત", "দাম", "விலை", "ధర", "ಬೆಲೆ", "വില", "ਕੀਮਤ", "ମୂଲ୍ୟ"], ["Quantity", "मात्रा", "प्रमाण", "જથ્થો", "পরিমাণ", "அளவு", "పరిమాణం", "ಪ್ರಮಾಣ", "അളവ്", "ਮਾਤਰਾ", "ପରିମାଣ"], ["Buying date", "खरीद की तारीख", "खरेदीची तारीख", "ખરીદીની તારીખ", "কেনার তারিখ", "வாங்கிய தேதி", "కొన్న తేదీ", "ಖರೀದಿ ದಿನಾಂಕ", "വാങ്ങിയ തീയതി", "ਖਰੀਦ ਦੀ ਤਾਰੀਖ", "କିଣିବା ତାରିଖ"], ["Expiry date", "समाप्ति तिथि", "कालबाह्य तारीख", "સમાપ્તિ તારીખ", "মেয়াদ শেষের তারিখ", "காலாவதி தேதி", "గడువు తేదీ", "ಅವಧಿ ಮುಗಿಯುವ ದಿನಾಂಕ", "കാലാവധി തീയതി", "ਮਿਆਦ ਪੁੱਗਣ ਦੀ ਤਾਰੀਖ", "ମ୍ୟାଦ ସରିବା ତାରିଖ"], ["Distributor", "वितरक", "वितरक", "વિતરક", "পরিবেশক", "விநியோகஸ்தர்", "పంపిణీదారు", "ವಿತರಕ", "വിതരണക്കാരൻ", "ਵਿਤਰਕ", "ବିତରକ"], ["Distributor name", "वितरक का नाम", "वितरकाचे नाव", "વિતરકનું નામ", "পরিবেশকের নাম", "விநியோகஸ்தர் பெயர்", "పంపిణీదారు పేరు", "ವಿತರಕರ ಹೆಸರು", "വിതരണക്കാരന്റെ പേര്", "ਵਿਤਰਕ ਦਾ ਨਾਮ", "ବିତରକଙ୍କ ନାମ"], ["Distributor contact", "वितरक का संपर्क", "वितरकाचा संपर्क", "વિતરકનો સંપર્ક", "পরিবেশকের যোগাযোগ", "விநியோகஸ்தர் தொடர்பு", "పంపిణీదారు సంప్రదింపు", "ವಿತರಕರ ಸಂಪರ್ಕ", "വിതരണക്കാരന്റെ ഫോൺ നമ്പർ", "ਵਿਤਰਕ ਦਾ ਸੰਪਰਕ", "ବିତରକଙ୍କ ଯୋଗାଯୋଗ"], ["Enter a 10-digit number", "10 अंकों का नंबर दर्ज करें", "10 अंकी क्रमांक टाका", "10 અંકનો નંબર દાખલ કરો", "10 সংখ্যার নম্বর লিখুন", "10 இலக்க எண்ணை உள்ளிடவும்", "10 అంకెల నంబర్ నమోదు చేయండి", "10 ಅಂಕಿಯ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ", "10 അക്ക നമ്പർ നൽകുക", "10 ਅੰਕਾਂ ਦਾ ਨੰਬਰ ਦਰਜ ਕਰੋ", "10 ଅଙ୍କର ନମ୍ବର ଦିଅନ୍ତୁ"], ["Take photo", "फोटो लें", "फोटो काढा", "ફોટો લો", "ছবি তুলুন", "புகைப்படம் எடு", "ఫోటో తీయండి", "ಫೋಟೋ ತೆಗೆಯಿರಿ", "ഫോട്ടോ എടുക്കുക", "ਫੋਟੋ ਖਿੱਚੋ", "ଫଟୋ ଉଠାନ୍ତୁ"], ["Add product", "उत्पाद जोड़ें", "उत्पादन जोडा", "ઉત્પાદન ઉમેરો", "পণ্য যোগ করুন", "பொருளைச் சேர்", "ఉత్పత్తి జోడించండి", "ಉತ್ಪನ್ನ ಸೇರಿಸಿ", "ഉൽപ്പന്നം ചേർക്കുക", "ਉਤਪਾਦ ਜੋੜੋ", "ଉତ୍ପାଦ ଯୋଡନ୍ତୁ"], ["Person's name", "व्यक्ति का नाम", "व्यक्तीचे नाव", "વ્યક્તિનું નામ", "ব্যক্তির নাম", "நபரின் பெயர்", "వ్యక్తి పేరు", "ವ್ಯಕ್ತಿಯ ಹೆಸರು", "വ്യക്തിയുടെ പേര്", "ਵਿਅਕਤੀ ਦਾ ਨਾਮ", "ବ୍ୟକ୍ତିଙ୍କ ନାମ"], ["Contact number", "संपर्क नंबर", "संपर्क क्रमांक", "સંપર્ક નંબર", "যোগাযোগ নম্বর", "தொடர்பு எண்", "సంప్రదింపు నంబర్", "ಸಂಪರ್ಕ ಸಂಖ್ಯೆ", "ബന്ധപ്പെടാനുള്ള നമ്പർ", "ਸੰਪਰਕ ਨੰਬਰ", "ଯୋଗାଯୋଗ ନମ୍ବର"], ["Address", "पता", "पत्ता", "સરનામું", "ঠিকানা", "முகவரி", "చిరునామా", "ವಿಳಾಸ", "വിലാസം", "ਪਤਾ", "ଠିକଣା"], ["Return date", "वापसी की तारीख", "परतीची तारीख", "પરત તારીખ", "ফেরতের তারিখ", "திரும்பும் தேதி", "తిరిగి ఇచ్చే తేదీ", "ಹಿಂತಿರುಗಿಸುವ ದಿನಾಂಕ", "തിരികെ നൽകേണ്ട തീയതി", "ਵਾਪਸੀ ਦੀ ਤਾਰੀਖ", "ଫେରସ୍ତ ତାରିଖ"], ["What was borrowed", "उधार में क्या लिया", "उधारीत काय घेतले", "ઉધારમાં શું લીધું", "বাকিতে কী নিয়েছেন", "கடனில் என்ன வாங்கினார்", "అప్పుగా ఏమి తీసుకున్నారు", "ಸಾಲದಲ್ಲಿ ಏನು ತೆಗೆದುಕೊಂಡರು", "കടത്തിൽ എന്താണ് വാങ്ങിയത്", "ਉਧਾਰ ਵਿੱਚ ਕੀ ਲਿਆ", "ଧାରରେ କ'ଣ ନେଲେ"], ["Total bill", "कुल बिल", "एकूण बिल", "કુલ બિલ", "মোট বিল", "மொத்த பில்", "మొత్తం బిల్లు", "ಒಟ್ಟು ಬಿಲ್", "ആകെ ബിൽ", "ਕੁੱਲ ਬਿੱਲ", "ମୋଟ ବିଲ୍"], ["Search name or number...", "नाम या नंबर खोजें...", "नाव किंवा क्रमांक शोधा...", "નામ અથવા નંબર શોધો...", "নাম বা নম্বর খুঁজুন...", "பெயர் அல்லது எண்ணைத் தேடுங்கள்...", "పేరు లేదా నంబర్ వెతకండి...", "ಹೆಸರು ಅಥವಾ ಸಂಖ್ಯೆ ಹುಡುಕಿ...", "പേര് അല്ലെങ്കിൽ നമ്പർ തിരയുക...", "ਨਾਮ ਜਾਂ ਨੰਬਰ ਖੋਜੋ...", "ନାମ ବା ନମ୍ବର ଖୋଜନ୍ତୁ..."], ["Total Amount", "कुल राशि", "एकूण रक्कम", "કુલ રકમ", "মোট টাকা", "மொத்த தொகை", "మొత్తం సొమ్ము", "ಒಟ್ಟು ಮೊತ್ತ", "ആകെ തുക", "ਕੁੱਲ ਰਕਮ", "ମୋଟ ରାଶି"], ["Pending", "बकाया", "बाकी", "બાકી", "বকেয়া", "நிலுவை", "బకాయి", "ಬಾಕಿ", "കുടിശ്ശിക", "ਬਕਾਇਆ", "ବକେୟା"], ["No customer found.", "कोई ग्राहक नहीं मिला।", "कोणताही ग्राहक सापडला नाही.", "કોઈ ગ્રાહક મળ્યો નથી.", "কোনো গ্রাহক পাওয়া যায়নি।", "வாடிக்கையாளர் எவரும் இல்லை.", "కస్టమర్ ఎవరూ కనబడలేదు.", "ಯಾವ ಗ್ರಾಹಕರೂ ಕಂಡುಬಂದಿಲ್ಲ.", "ഉപഭോക്താവിനെ കണ്ടെത്തിയില്ല.", "ਕੋਈ ਗਾਹਕ ਨਹੀਂ ਮਿਲਿਆ।", "କୌଣସି ଗ୍ରାହକ ମିଳିଲେ ନାହିଁ।"], ["Name", "नाम", "नाव", "નામ", "নাম", "பெயர்", "పేరు", "ಹೆಸರು", "പേര്", "ਨਾਮ", "ନାମ"], ["Contact", "संपर्क", "संपर्क", "સંપર્ક", "যোগাযোগ", "தொடர்பு", "సంప్రదింపు", "ಸಂಪರ್ಕ", "കോൺടാക്റ്റ്", "ਸੰਪਰਕ", "ଯୋଗାଯୋଗ"], ["Paid", "चुकाया", "भरले", "ચૂકવ્યું", "পরিশোধিত", "செலுத்தியது", "చెల్లించినది", "ಪಾವತಿಸಿದ್ದು", "അടച്ചത്", "ਅਦਾ ਕੀਤਾ", "ଦେଇଥିବା"], ["Balance", "शेष", "शिल्लक", "બાકી રકમ", "অবশিষ্ট", "மீதி", "మిగిలినది", "ಉಳಿದ ಮೊತ್ತ", "ബാക്കി", "ਬਾਕੀ", "ଅବଶିଷ୍ଟ"], ["Pay", "भुगतान करें", "भरणा करा", "ચૂકવો", "পরিশোধ করুন", "செலுத்து", "చెల్లించు", "ಪಾವತಿಸಿ", "അടയ്ക്കുക", "ਭੁਗਤਾਨ ਕਰੋ", "ଦିଅନ୍ତୁ"], ["Money", "रुपये", "पैसे", "પૈસા", "টাকা", "பணம்", "డబ్బు", "ಹಣ", "പണം", "ਪੈਸੇ", "ଟଙ୍କା"], ["Payment method", "भुगतान का तरीका", "देयकाची पद्धत", "ચુકવણીની રીત", "পরিশোধের পদ্ধতি", "செலுத்தும் முறை", "చెల్లింపు విధానం", "ಪಾವತಿ ವಿಧಾನ", "പേയ്മെന്റ് രീതി", "ਭੁਗਤਾਨ ਦਾ ਤਰੀਕਾ", "ଦେୟ ପଦ୍ଧତି"], ["Choose one", "एक चुनें", "एक निवडा", "એક પસંદ કરો", "একটি বেছে নিন", "ஒன்றைத் தேர்ந்தெடுக்கவும்", "ఒకటి ఎంచుకోండి", "ಒಂದನ್ನು ಆರಿಸಿ", "ഒന്ന് തിരഞ്ഞെടുക്കുക", "ਇੱਕ ਚੁਣੋ", "ଗୋଟିଏ ବାଛନ୍ତୁ"], ["Cash", "नकद", "रोख", "રોકડ", "নগদ", "ரொக்கம்", "నగదు", "ನಗದು", "ക്യാഷ്", "ਨਕਦ", "ନଗଦ"], ["Online", "ऑनलाइन", "ऑनलाइन", "ઓનલાઇન", "অনলাইন", "ஆன்லைன்", "ఆన్‌లైన్", "ಆನ್‌ಲೈನ್", "ഓൺലൈൻ", "ਔਨਲਾਈਨ", "ଅନଲାଇନ୍"], ["Save Payment", "भुगतान सेव करें", "भरणा जतन करा", "ચુકવણી સાચવો", "পরিশোধ সংরক্ষণ করুন", "கட்டணத்தைச் சேமி", "చెల్లింపును సేవ్ చేయండి", "ಪಾವತಿಯನ್ನು ಉಳಿಸಿ", "പേയ്മെന്റ് സേവ് ചെയ്യുക", "ਭੁਗਤਾਨ ਸੇਵ ਕਰੋ", "ଦେୟ ସେଭ୍ କରନ୍ତୁ"], ["Add Purchase", "खरीद जोड़ें", "खरेदी जोडा", "ખરીદી ઉમેરો", "কেনাকাটা যোগ করুন", "கொள்முதல் சேர்", "కొనుగోలు జోడించండి", "ಖರೀದಿ ಸೇರಿಸಿ", "വാങ്ങൽ ചേർക്കുക", "ਖਰੀਦ ਜੋੜੋ", "କ୍ରୟ ଯୋଡନ୍ତୁ"], ["Not set", "तय नहीं", "ठरवलेले नाही", "નક્કી નથી", "নির্ধারিত নয়", "அமைக்கப்படவில்லை", "సెట్ చేయలేదు", "ಹೊಂದಿಸಿಲ್ಲ", "നിശ്ചയിച്ചിട്ടില്ല", "ਤੈਅ ਨਹੀਂ", "ସ୍ଥିର ହୋଇନାହିଁ"], ["Paid ₹{0} by {1} on {2}", "{2} को {1} से ₹{0} चुकाए", "{2} रोजी {1} ने ₹{0} भरले", "{2} ના રોજ {1} થી ₹{0} ચૂકવ્યા", "{2} তারিখে {1} দিয়ে ₹{0} পরিশোধ", "{2} அன்று {1} மூலம் ₹{0} செலுத்தப்பட்டது", "{2} న {1} ద్వారా ₹{0} చెల్లించారు", "{2} ರಂದು {1} ಮೂಲಕ ₹{0} ಪಾವತಿಸಲಾಗಿದೆ", "{2}-ന് {1} വഴി ₹{0} അടച്ചു", "{2} ਨੂੰ {1} ਰਾਹੀਂ ₹{0} ਅਦਾ ਕੀਤੇ", "{2} ରେ {1} ଦ୍ୱାରା ₹{0} ଦିଆଗଲା"], ["Delete this purchase?", "क्या यह खरीद हटाएं?", "ही खरेदी हटवायची का?", "આ ખરીદી કાઢી નાખવી છે?", "এই কেনাকাটা মুছবেন?", "இந்த கொள்முதலை நீக்கவா?", "ఈ కొనుగోలును తొలగించాలా?", "ಈ ಖರೀದಿಯನ್ನು ಅಳಿಸಬೇಕೇ?", "ഈ വാങ്ങൽ ഇല്ലാതാക്കണോ?", "ਕੀ ਇਹ ਖਰੀਦ ਹਟਾਉਣੀ ਹੈ?", "ଏହି କ୍ରୟ ବିଲୋପ କରିବେ?"], ["Delete this item?", "क्या यह सामान हटाएं?", "ही वस्तू हटवायची का?", "આ વસ્તુ કાઢી નાખવી છે?", "এই পণ্যটি মুছবেন?", "இந்த பொருளை நீக்கவா?", "ఈ వస్తువును తొలగించాలా?", "ಈ ವಸ್ತುವನ್ನು ಅಳಿಸಬೇಕೇ?", "ഈ ഇനം ഇല്ലാതാക്കണോ?", "ਕੀ ਇਹ ਸਮਾਨ ਹਟਾਉਣਾ ਹੈ?", "ଏହି ସାମଗ୍ରୀ ବିଲୋପ କରିବେ?"], ["Search for atta, dal, milk...", "आटा, दाल, दूध खोजें...", "पीठ, डाळ, दूध शोधा...", "લોટ, દાળ, દૂધ શોધો...", "আটা, ডাল, দুধ খুঁজুন...", "மாவு, பருப்பு, பால் தேடுங்கள்...", "పిండి, పప్పు, పాలు వెతకండి...", "ಹಿಟ್ಟು, ಬೇಳೆ, ಹಾಲು ಹುಡುಕಿ...", "ആട്ട, പരിപ്പ്, പാൽ തിരയുക...", "ਆਟਾ, ਦਾਲ, ਦੁੱਧ ਖੋਜੋ...", "ଅଟା, ଡାଲି, କ୍ଷୀର ଖୋଜନ୍ତୁ..."], ["Shop by Category", "श्रेणी के अनुसार खरीदें", "वर्गानुसार खरेदी करा", "શ્રેણી મુજબ ખરીદો", "বিভাগ অনুযায়ী কিনুন", "வகை வாரியாக வாங்குங்கள்", "వర్గం వారీగా కొనండి", "ವರ್ಗದ ಪ್ರಕಾರ ಖರೀದಿಸಿ", "വിഭാഗം അനുസരിച്ച് വാങ്ങുക", "ਸ਼੍ਰੇਣੀ ਅਨੁਸਾਰ ਖਰੀਦੋ", "ବିଭାଗ ଅନୁସାରେ କିଣନ୍ତୁ"], ["Dairy & Bakery", "डेयरी और बेकरी", "दुग्धजन्य व बेकरी", "ડેરી અને બેકરી", "ডেয়ারি ও বেকারি", "பால் மற்றும் பேக்கரி", "డైరీ & బేకరీ", "ಡೈರಿ ಮತ್ತು ಬೇಕರಿ", "ഡയറി & ബേക്കറി", "ਡੇਅਰੀ ਅਤੇ ਬੇਕਰੀ", "ଡେୟାରୀ ଓ ବେକେରୀ"], ["Snacks, Biscuits & Chocolates", "स्नैक्स, बिस्कुट और चॉकलेट", "स्नॅक्स, बिस्किटे व चॉकलेट", "નાસ્તા, બિસ્કિટ અને ચોકલેટ", "স্ন্যাকস, বিস্কুট ও চকোলেট", "சிற்றுண்டி, பிஸ்கட் மற்றும் சாக்லேட்", "స్నాక్స్, బిస్కెట్లు & చాక్లెట్లు", "ತಿಂಡಿ, ಬಿಸ್ಕತ್ತು ಮತ್ತು ಚಾಕೊಲೇಟ್", "സ്നാക്സ്, ബിസ്കറ്റ് & ചോക്ലേറ്റ്", "ਸਨੈਕਸ, ਬਿਸਕੁਟ ਅਤੇ ਚਾਕਲੇਟ", "ସ୍ନାକ୍ସ, ବିସ୍କୁଟ୍ ଓ ଚକୋଲେଟ୍"], ["Grocery & Staples", "किराना और राशन", "किराणा व धान्य", "કરિયાણું અને અનાજ", "মুদি ও রেশন", "மளிகை மற்றும் அடிப்படை பொருட்கள்", "కిరాణా & నిత్యావసరాలు", "ದಿನಸಿ ಮತ್ತು ಪಡಿತರ", "പലചരക്ക് & അവശ്യവസ്തുക്കൾ", "ਕਰਿਆਨਾ ਅਤੇ ਰਾਸ਼ਨ", "ମୁଦି ଓ ରାସନ"], ["Beauty & Personal Care", "सौंदर्य और पर्सनल केयर", "सौंदर्य व वैयक्तिक काळजी", "બ્યુટી અને પર્સનલ કેર", "সৌন্দর্য ও ব্যক্তিগত যত্ন", "அழகு மற்றும் தனிப்பட்ட பராமரிப்பு", "బ్యూటీ & పర్సనల్ కేర్", "ಸೌಂದರ್ಯ ಮತ್ತು ವೈಯಕ್ತಿಕ ಆರೈಕೆ", "സൗന്ദര്യം & വ്യക്തിഗത പരിചരണം", "ਸੁੰਦਰਤਾ ਅਤੇ ਨਿੱਜੀ ਦੇਖਭਾਲ", "ସୌନ୍ଦର୍ଯ୍ୟ ଓ ବ୍ୟକ୍ତିଗତ ଯତ୍ନ"], ["Home Care & Cleaning", "होम केयर और सफाई", "घरगुती निगा व स्वच्छता", "હોમ કેર અને સફાઈ", "হোম কেয়ার ও পরিষ্কার", "வீட்டுப் பராமரிப்பு மற்றும் சுத்தம்", "హోమ్ కేర్ & శుభ్రత", "ಮನೆ ಆರೈಕೆ ಮತ್ತು ಸ್ವಚ್ಛತೆ", "ഹോം കെയർ & ശുചീകരണം", "ਹੋਮ ਕੇਅਰ ਅਤੇ ਸਫ਼ਾਈ", "ଘର ଯତ୍ନ ଓ ସଫେଇ"], ["Beverages", "पेय पदार्थ", "पेये", "પીણાં", "পানীয়", "பானங்கள்", "పానీయాలు", "ಪಾನೀಯಗಳು", "പാനീയങ്ങൾ", "ਪੀਣ ਵਾਲੇ ਪਦਾਰਥ", "ପାନୀୟ"], ["Puja & Daily Essentials", "पूजा और दैनिक आवश्यकताएं", "पूजा व दैनंदिन गरजा", "પૂજા અને દૈનિક જરૂરિયાતો", "পূজা ও দৈনন্দিন প্রয়োজনীয়", "பூஜை மற்றும் அன்றாடத் தேவைகள்", "పూజ & నిత్యావసరాలు", "ಪೂಜೆ ಮತ್ತು ದೈನಂದಿನ ಅಗತ್ಯಗಳು", "പൂജ & ദൈനംദിന അവശ്യവസ്തുക്കൾ", "ਪੂਜਾ ਅਤੇ ਰੋਜ਼ਾਨਾ ਲੋੜਾਂ", "ପୂଜା ଓ ଦୈନନ୍ଦିନ ଆବଶ୍ୟକତା"], ["Fruits & Vegetables", "फल और सब्जियां", "फळे व भाज्या", "ફળો અને શાકભાજી", "ফল ও সবজি", "பழங்கள் மற்றும் காய்கறிகள்", "పండ్లు & కూరగాయలు", "ಹಣ್ಣುಗಳು ಮತ್ತು ತರಕಾರಿಗಳು", "പഴങ്ങൾ & പച്ചക്കറികൾ", "ਫਲ ਅਤੇ ਸਬਜ਼ੀਆਂ", "ଫଳ ଓ ପନିପରିବା"], ["Milk, Bread & Butter", "दूध, ब्रेड और मक्खन", "दूध, ब्रेड व लोणी", "દૂધ, બ્રેડ અને માખણ", "দুধ, পাউরুটি ও মাখন", "பால், ரொட்டி மற்றும் வெண்ணெய்", "పాలు, బ్రెడ్ & వెన్న", "ಹಾಲು, ಬ್ರೆಡ್ ಮತ್ತು ಬೆಣ್ಣೆ", "പാൽ, ബ്രെഡ് & വെണ്ണ", "ਦੁੱਧ, ਬਰੈੱਡ ਅਤੇ ਮੱਖਣ", "କ୍ଷୀର, ପାଉଁରୁଟି ଓ ଲହୁଣୀ"], ["Chips, Cookies & Bars", "चिप्स, कुकीज़ और बार", "चिप्स, कुकीज व बार", "ચિપ્સ, કૂકીઝ અને બાર", "চিপস, কুকিজ ও বার", "சிப்ஸ், குக்கீஸ் மற்றும் பார்கள்", "చిప్స్, కుకీలు & బార్లు", "ಚಿಪ್ಸ್, ಕುಕೀಸ್ ಮತ್ತು ಬಾರ್‌ಗಳು", "ചിപ്സ്, കുക്കീസ് & ബാറുകൾ", "ਚਿਪਸ, ਕੁਕੀਜ਼ ਅਤੇ ਬਾਰ", "ଚିପ୍ସ୍, କୁକିଜ୍ ଓ ବାର୍"], ["Atta, Rice & Oil", "आटा, चावल और तेल", "पीठ, तांदूळ व तेल", "લોટ, ચોખા અને તેલ", "আটা, চাল ও তেল", "மாவு, அரிசி மற்றும் எண்ணெய்", "పిండి, బియ్యం & నూనె", "ಹಿಟ್ಟು, ಅಕ್ಕಿ ಮತ್ತು ಎಣ್ಣೆ", "ആട്ട, അരി & എണ്ണ", "ਆਟਾ, ਚੌਲ ਅਤੇ ਤੇਲ", "ଅଟା, ଚାଉଳ ଓ ତେଲ"], ["Bathing Soap & Lotion", "नहाने का साबुन और लोशन", "आंघोळीचा साबण व लोशन", "નહાવાનો સાબુ અને લોશન", "স্নানের সাবান ও লোশন", "குளியல் சோப்பு மற்றும் லோஷன்", "స్నానపు సబ్బు & లోషన్", "ಸ್ನಾನದ ಸಾಬೂನು ಮತ್ತು ಲೋಷನ್", "കുളിക്കാനുള്ള സോപ്പ് & ലോഷൻ", "ਨਹਾਉਣ ਦਾ ਸਾਬਣ ਅਤੇ ਲੋਸ਼ਨ", "ସ୍ନାନ ସାବୁନ୍ ଓ ଲୋସନ୍"], ["Floor Cleaner & Cleaner", "फ़र्श क्लीनर और क्लीनर", "फरशी क्लीनर व क्लीनर", "ફ્લોર ક્લીનર અને ક્લીનર", "ফ্লোর ক্লিনার ও ক্লিনার", "தரை சுத்தப்படுத்தி மற்றும் கிளீனர்", "ఫ్లోర్ క్లీనర్ & క్లీనర్", "ಫ್ಲೋರ್ ಕ್ಲೀನರ್ ಮತ್ತು ಕ್ಲೀನರ್", "ഫ്ലോർ ക്ലീനർ & ക്ലീനർ", "ਫ਼ਰਸ਼ ਕਲੀਨਰ ਅਤੇ ਕਲੀਨਰ", "ଫ୍ଲୋର୍ କ୍ଲିନର୍ ଓ କ୍ଲିନର୍"], ["Cold Drinks & Beverages", "कोल्ड ड्रिंक और पेय", "कोल्ड ड्रिंक्स व पेये", "કોલ્ડ ડ્રિંક અને પીણાં", "কোল্ড ড্রিংক ও পানীয়", "குளிர்பானங்கள் மற்றும் பானங்கள்", "కూల్ డ్రింక్స్ & పానీయాలు", "ಕೋಲ್ಡ್ ಡ್ರಿಂಕ್ಸ್ ಮತ್ತು ಪಾನೀಯಗಳು", "ശീതളപാനീയങ്ങൾ & പാനീയങ്ങൾ", "ਕੋਲਡ ਡ੍ਰਿੰਕ ਅਤੇ ਪੀਣ ਵਾਲੇ ਪਦਾਰਥ", "କୋଲ୍ଡ ଡ୍ରିଙ୍କ୍ସ ଓ ପାନୀୟ"], ["Puja, Bandage & More", "पूजा, पट्टी और बहुत कुछ", "पूजा, पट्टी व बरेच काही", "પૂજા, પટ્ટી અને વધુ", "পূজা, ব্যান্ডেজ ও আরও", "பூஜை, கட்டு மற்றும் பல", "పూజ, బ్యాండేజ్ & మరిన్ని", "ಪೂಜೆ, ಬ್ಯಾಂಡೇಜ್ ಮತ್ತು ಇನ್ನಷ್ಟು", "പൂജ, ബാൻഡേജ് & കൂടുതൽ", "ਪੂਜਾ, ਪੱਟੀ ਅਤੇ ਹੋਰ", "ପୂଜା, ବ୍ୟାଣ୍ଡେଜ୍ ଓ ଅଧିକ"], ["Fresh Fruits, Carrots & Coriander", "ताज़े फल, गाजर और धनिया", "ताजी फळे, गाजर व कोथिंबीर", "તાજા ફળો, ગાજર અને કોથમીર", "তাজা ফল, গাজর ও ধনিয়া", "புதிய பழங்கள், கேரட் மற்றும் கொத்தமல்லி", "తాజా పండ్లు, క్యారెట్ & కొత్తిమీర", "ತಾಜಾ ಹಣ್ಣುಗಳು, ಕ್ಯಾರೆಟ್ ಮತ್ತು ಕೊತ್ತಂಬರಿ", "പുതിയ പഴങ്ങൾ, കാരറ്റ് & മല്ലിയില", "ਤਾਜ਼ੇ ਫਲ, ਗਾਜਰ ਅਤੇ ਧਨੀਆ", "ତାଜା ଫଳ, ଗାଜର ଓ ଧନିଆ"], ["Milk", "दूध", "दूध", "દૂધ", "দুধ", "பால்", "పాలు", "ಹಾಲು", "പാൽ", "ਦੁੱਧ", "କ୍ଷୀର"], ["Bread", "ब्रेड", "ब्रेड", "બ્રેડ", "পাউরুটি", "ரொட்டி", "బ్రెడ్", "ಬ್ರೆಡ್", "ബ്രെഡ്", "ਬਰੈੱਡ", "ପାଉଁରୁଟି"], ["Paneer", "पनीर", "पनीर", "પનીર", "পনির", "பன்னீர்", "పనీర్", "ಪನೀರ್", "പനീർ", "ਪਨੀਰ", "ପନିର"], ["Curd", "दही", "दही", "દહીં", "দই", "தயிர்", "పెరుగు", "ಮೊಸರು", "തൈര്", "ਦਹੀਂ", "ଦହି"], ["Butter", "मक्खन", "लोणी", "માખણ", "মাখন", "வெண்ணெய்", "వెన్న", "ಬೆಣ್ಣೆ", "വെണ്ണ", "ਮੱਖਣ", "ଲହୁଣୀ"], ["Cheese", "चीज़", "चीज", "ચીઝ", "চিজ", "பாலாடைக்கட்டி", "చీజ్", "ಚೀಸ್", "ചീസ്", "ਚੀਜ਼", "ଚିଜ୍"], ["Chips", "चिप्स", "चिप्स", "ચિપ્સ", "চিপস", "சிப்ஸ்", "చిప్స్", "ಚಿಪ್ಸ್", "ചിപ്സ്", "ਚਿਪਸ", "ଚିପ୍ସ୍"], ["Namkeen", "नमकीन", "नमकीन", "નમકીન", "নমকিন", "நம்கீன்", "నమ్‌కీన్", "ನಮ್ಕೀನ್", "നംകീൻ", "ਨਮਕੀਨ", "ନମକିନ୍"], ["Biscuits", "बिस्कुट", "बिस्किटे", "બિસ્કિટ", "বিস্কুট", "பிஸ்கட்", "బిస్కెట్లు", "ಬಿಸ್ಕತ್ತು", "ബിസ്കറ്റ്", "ਬਿਸਕੁਟ", "ବିସ୍କୁଟ୍"], ["Chocolates", "चॉकलेट", "चॉकलेट", "ચોકલેટ", "চকোলেট", "சாக்லேட்", "చాక్లెట్లు", "ಚಾಕೊಲೇಟ್", "ചോക്ലേറ്റ്", "ਚਾਕਲੇਟ", "ଚକୋଲେଟ୍"], ["Atta", "आटा", "पीठ", "લોટ", "আটা", "மாவு", "పిండి", "ಹಿಟ್ಟು", "ആട്ട", "ਆਟਾ", "ଅଟା"], ["Dal", "दाल", "डाळ", "દાળ", "ডাল", "பருப்பு", "పప్పు", "ಬೇಳೆ", "പരിപ്പ്", "ਦਾਲ", "ଡାଲି"], ["Rice", "चावल", "तांदूळ", "ચોખા", "চাল", "அரிசி", "బియ్యం", "ಅಕ್ಕಿ", "അരി", "ਚੌਲ", "ଚାଉଳ"], ["Oil", "तेल", "तेल", "તેલ", "তেল", "எண்ணெய்", "నూనె", "ಎಣ್ಣೆ", "എണ്ണ", "ਤੇਲ", "ତେଲ"], ["Soap", "साबुन", "साबण", "સાબુ", "সাবান", "சோப்பு", "సబ్బు", "ಸಾಬೂನು", "സോപ്പ്", "ਸਾਬਣ", "ସାବୁନ୍"], ["Shampoo", "शैंपू", "शॅम्पू", "શેમ્પૂ", "শ্যাম্পু", "ஷாம்பு", "షాంపూ", "ಶಾಂಪೂ", "ഷാംപൂ", "ਸ਼ੈਂਪੂ", "ସ୍ୟାମ୍ପୁ"], ["Cream", "क्रीम", "क्रीम", "ક્રીમ", "ক্রিম", "கிரீம்", "క్రీమ్", "ಕ್ರೀಮ್", "ക്രീം", "ਕਰੀਮ", "କ୍ରିମ୍"], ["Makeup", "मेकअप", "मेकअप", "મેકઅપ", "মেকআপ", "ஒப்பனை", "మేకప్", "ಮೇಕಪ್", "മേക്കപ്പ്", "ਮੇਕਅੱਪ", "ମେକଅପ୍"], ["Detergent", "डिटर्जेंट", "डिटर्जंट", "ડિટર્જન્ટ", "ডিটারজেন্ট", "சலவைத் தூள்", "డిటర్జెంట్", "ಡಿಟರ್ಜೆಂಟ್", "ഡിറ്റർജന്റ്", "ਡਿਟਰਜੈਂਟ", "ଡିଟର୍ଜେଣ୍ଟ୍"], ["Floor Cleaner", "फ़र्श क्लीनर", "फरशी क्लीनर", "ફ્લોર ક્લીનર", "ফ্লোর ক্লিনার", "தரை சுத்தப்படுத்தி", "ఫ్లోర్ క్లీనర్", "ಫ್ಲೋರ್ ಕ್ಲೀನರ್", "ഫ്ലോർ ക്ലീനർ", "ਫ਼ਰਸ਼ ਕਲੀਨਰ", "ଫ୍ଲୋର୍ କ୍ଲିନର୍"], ["Scrubber", "स्क्रबर", "स्क्रबर", "સ્ક્રબર", "স্ক্রাবার", "ஸ்க்ரப்பர்", "స్క్రబ్బర్", "ಸ್ಕ್ರಬ್ಬರ್", "സ്ക്രബ്ബർ", "ਸਕਰਬਰ", "ସ୍କ୍ରବର୍"], ["Broom", "झाड़ू", "झाडू", "ઝાડુ", "ঝাড়ু", "துடைப்பம்", "చీపురు", "ಪೊರಕೆ", "ചൂല്", "ਝਾੜੂ", "ଝାଡ଼ୁ"], ["Cold Drinks", "कोल्ड ड्रिंक", "कोल्ड ड्रिंक्स", "કોલ્ડ ડ્રિંક", "কোল্ড ড্রিংক", "குளிர்பானம்", "కూల్ డ్రింక్స్", "ಕೋಲ್ಡ್ ಡ್ರಿಂಕ್ಸ್", "ശീതളപാനീയം", "ਕੋਲਡ ਡ੍ਰਿੰਕ", "କୋଲ୍ଡ ଡ୍ରିଙ୍କ୍ସ"], ["Juice", "जूस", "ज्यूस", "જ્યુસ", "জুস", "பழச்சாறு", "జ్యూస్", "ಜ್ಯೂಸ್", "ജ്യൂസ്", "ਜੂਸ", "ଜୁସ୍"], ["Tea", "चाय", "चहा", "ચા", "চা", "தேநீர்", "టీ", "ಚಹಾ", "ചായ", "ਚਾਹ", "ଚା'"], ["Coffee", "कॉफ़ी", "कॉफी", "કોફી", "কফি", "காபி", "కాఫీ", "ಕಾಫಿ", "കാപ്പി", "ਕੌਫ਼ੀ", "କଫି"], ["Puja Items", "पूजा सामग्री", "पूजा साहित्य", "પૂજા સામગ્રી", "পূজার সামগ্রী", "பூஜை பொருட்கள்", "పూజా సామాగ్రి", "ಪೂಜಾ ಸಾಮಗ್ರಿ", "പൂജാ സാധനങ്ങൾ", "ਪੂਜਾ ਸਮੱਗਰੀ", "ପୂଜା ସାମଗ୍ରୀ"], ["Agarbatti", "अगरबत्ती", "अगरबत्ती", "અગરબત્તી", "ধূপকাঠি", "ஊதுபத்தி", "అగరబత్తి", "ಊದುಬತ್ತಿ", "ചന്ദനത്തിരി", "ਅਗਰਬੱਤੀ", "ଅଗରବତୀ"], ["Stationery", "स्टेशनरी", "स्टेशनरी", "સ્ટેશનરી", "স্টেশনারি", "எழுதுபொருட்கள்", "స్టేషనరీ", "ಸ್ಟೇಷನರಿ", "സ്റ്റേഷനറി", "ਸਟੇਸ਼ਨਰੀ", "ଷ୍ଟେସନାରୀ"], ["Medicines", "दवाइयां", "औषधे", "દવાઓ", "ওষুধ", "மருந்துகள்", "మందులు", "ಔಷಧಗಳು", "മരുന്നുകൾ", "ਦਵਾਈਆਂ", "ଔଷଧ"], ["Apple", "सेब", "सफरचंद", "સફરજન", "আপেল", "ஆப்பிள்", "ఆపిల్", "ಸೇಬು", "ആപ്പിൾ", "ਸੇਬ", "ସେଓ"], ["Banana", "केला", "केळे", "કેળું", "কলা", "வாழைப்பழம்", "అరటిపండు", "ಬಾಳೆಹಣ್ಣು", "വാഴപ്പഴം", "ਕੇਲਾ", "କଦଳୀ"], ["Tomato", "टमाटर", "टोमॅटो", "ટામેટું", "টমেটো", "தக்காளி", "టమాటా", "ಟೊಮೆಟೊ", "തക്കാളി", "ਟਮਾਟਰ", "ଟମାଟୋ"], ["Potato", "आलू", "बटाटा", "બટાકા", "আলু", "உருளைக்கிழங்கு", "బంగాళాదుంప", "ಆಲೂಗಡ್ಡೆ", "ഉരുളക്കിഴങ്ങ്", "ਆਲੂ", "ଆଳୁ"], ["Onion", "प्याज़", "कांदा", "ડુંગળી", "পেঁয়াজ", "வெங்காயம்", "ఉల్లిపాయ", "ಈರುಳ್ಳಿ", "സവാള", "ਪਿਆਜ਼", "ପିଆଜ"], ["Carrot", "गाजर", "गाजर", "ગાજર", "গাজর", "கேரட்", "క్యారెట్", "ಕ್ಯಾರೆಟ್", "കാരറ്റ്", "ਗਾਜਰ", "ଗାଜର"], ["stored", "संग्रहीत", "साठवलेले", "સંગ્રહિત", "সংরক্ষিত", "சேமிக்கப்பட்டது", "నిల్వ ఉంది", "ಸಂಗ್ರಹಿಸಲಾಗಿದೆ", "സൂക്ഷിച്ചത്", "ਸਟੋਰ ਕੀਤੇ", "ସଞ୍ଚିତ"], ["Product name", "उत्पाद का नाम", "उत्पादनाचे नाव", "ઉત્પાદનનું નામ", "পণ্যের নাম", "பொருளின் பெயர்", "ఉత్పత్తి పేరు", "ಉತ್ಪನ್ನದ ಹೆಸರು", "ഉൽപ്പന്നത്തിന്റെ പേര്", "ਉਤਪਾਦ ਦਾ ਨਾਮ", "ଉତ୍ପାଦର ନାମ"], ["{0} is already in this section.", "{0} पहले से इस सेक्शन में है।", "{0} आधीच या विभागात आहे.", "{0} પહેલેથી આ વિભાગમાં છે.", "{0} ইতিমধ্যে এই বিভাগে আছে।", "{0} ஏற்கனவே இந்தப் பிரிவில் உள்ளது.", "{0} ఇప్పటికే ఈ విభాగంలో ఉంది.", "{0} ಈಗಾಗಲೇ ಈ ವಿಭಾಗದಲ್ಲಿದೆ.", "{0} ഇതിനകം ഈ വിഭാഗത്തിൽ ഉണ്ട്.", "{0} ਪਹਿਲਾਂ ਹੀ ਇਸ ਭਾਗ ਵਿੱਚ ਹੈ।", "{0} ଆଗରୁ ଏହି ବିଭାଗରେ ଅଛି।"], ["Mobile", "मोबाइल", "मोबाइल", "મોબાઇલ", "মোবাইল", "மொபைல்", "మొబైల్", "ಮೊಬೈಲ್", "മൊബൈൽ", "ਮੋਬਾਈਲ", "ମୋବାଇଲ୍"], ["Email", "ईमेल", "ईमेल", "ઇમેઇલ", "ইমেইল", "மின்னஞ்சல்", "ఇమెయిల్", "ಇಮೇಲ್", "ഇമെയിൽ", "ਈਮੇਲ", "ଇମେଲ୍"], ["Shop name", "दुकान का नाम", "दुकानाचे नाव", "દુકાનનું નામ", "দোকানের নাম", "கடையின் பெயர்", "దుకాణం పేరు", "ಅಂಗಡಿಯ ಹೆಸರು", "കടയുടെ പേര്", "ਦੁਕਾਨ ਦਾ ਨਾਮ", "ଦୋକାନର ନାମ"], ["Shop address", "दुकान का पता", "दुकानाचा पत्ता", "દુકાનનું સરનામું", "দোকানের ঠিকানা", "கடையின் முகவரி", "దుకాణం చిరునామా", "ಅಂಗಡಿಯ ವಿಳಾಸ", "കടയുടെ വിലാസം", "ਦੁਕਾਨ ਦਾ ਪਤਾ", "ଦୋକାନର ଠିକଣା"], ["City, State", "शहर, राज्य", "शहर, राज्य", "શહેર, રાજ્ય", "শহর, রাজ্য", "நகரம், மாநிலம்", "నగరం, రాష్ట్రం", "ನಗರ, ರಾಜ್ಯ", "നഗരം, സംസ്ഥാനം", "ਸ਼ਹਿਰ, ਰਾਜ", "ସହର, ରାଜ୍ୟ"], ["Country", "देश", "देश", "દેશ", "দেশ", "நாடு", "దేశం", "ದೇಶ", "രാജ്യം", "ਦੇਸ਼", "ଦେଶ"], ["Edit", "बदलें", "बदला", "ફેરફાર કરો", "সম্পাদনা", "திருத்து", "సవరించు", "ತಿದ್ದಿ", "എഡിറ്റ്", "ਸੋਧੋ", "ସମ୍ପାଦନା"], ["Account Setup", "अकाउंट सेटअप", "अकाउंट सेटअप", "એકાઉન્ટ સેટઅપ", "অ্যাকাউন্ট সেটআপ", "கணக்கு அமைப்பு", "ఖాతా సెటప్", "ಖಾತೆ ಸೆಟಪ್", "അക്കൗണ്ട് സെറ്റപ്പ്", "ਖਾਤਾ ਸੈੱਟਅੱਪ", "ଖାତା ସେଟଅପ୍"], ["Mobile number", "मोबाइल नंबर", "मोबाइल क्रमांक", "મોબાઇલ નંબર", "মোবাইল নম্বর", "மொபைல் எண்", "మొబైల్ నంబర్", "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ", "മൊബൈൽ നമ്പർ", "ਮੋਬਾਈਲ ਨੰਬਰ", "ମୋବାଇଲ୍ ନମ୍ବର"], ["Profile photo", "प्रोफ़ाइल फ़ोटो", "प्रोफाइल फोटो", "પ્રોફાઇલ ફોટો", "প্রোফাইল ছবি", "சுயவிவரப் படம்", "ప్రొఫైల్ ఫోటో", "ಪ್ರೊಫೈಲ್ ಫೋಟೋ", "പ്രൊഫൈൽ ഫോട്ടോ", "ਪ੍ਰੋਫਾਈਲ ਫੋਟੋ", "ପ୍ରୋଫାଇଲ୍ ଫଟୋ"], ["Type your city, e.g. Nagpur", "अपना शहर लिखें, जैसे नागपुर", "तुमचे शहर लिहा, उदा. नागपूर", "તમારું શહેર લખો, દા.ત. નાગપુર", "আপনার শহর লিখুন, যেমন নাগপুর", "உங்கள் நகரத்தை உள்ளிடவும், எ.கா. நாக்பூர்", "మీ నగరాన్ని టైప్ చేయండి, ఉదా. నాగ్‌పూర్", "ನಿಮ್ಮ ನಗರವನ್ನು ಟೈಪ್ ಮಾಡಿ, ಉದಾ. ನಾಗ್ಪುರ", "നിങ്ങളുടെ നഗരം ടൈപ്പ് ചെയ്യുക, ഉദാ. നാഗ്പൂർ", "ਆਪਣਾ ਸ਼ਹਿਰ ਲਿਖੋ, ਜਿਵੇਂ ਨਾਗਪੁਰ", "ଆପଣଙ୍କ ସହର ଲେଖନ୍ତୁ, ଯଥା ନାଗପୁର"], ["You are logged out", "आप लॉग आउट हैं", "तुम्ही लॉग आउट आहात", "તમે લોગ આઉટ છો", "আপনি লগ আউট আছেন", "நீங்கள் வெளியேறிவிட்டீர்கள்", "మీరు లాగ్ అవుట్ అయ్యారు", "ನೀವು ಲಾಗ್ ಔಟ್ ಆಗಿದ್ದೀರಿ", "നിങ്ങൾ ലോഗ് ഔട്ട് ചെയ്തു", "ਤੁਸੀਂ ਲਾਗ ਆਊਟ ਹੋ", "ଆପଣ ଲଗ୍ ଆଉଟ୍ ହୋଇଛନ୍ତି"], ["Registered mobile number", "पंजीकृत मोबाइल नंबर", "नोंदणीकृत मोबाइल क्रमांक", "નોંધાયેલ મોબાઇલ નંબર", "নিবন্ধিত মোবাইল নম্বর", "பதிவு செய்த மொபைல் எண்", "నమోదైన మొబైల్ నంబర్", "ನೋಂದಾಯಿತ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ", "രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പർ", "ਰਜਿਸਟਰ ਕੀਤਾ ਮੋਬਾਈਲ ਨੰਬਰ", "ପଞ୍ଜିକୃତ ମୋବାଇଲ୍ ନମ୍ବର"], ["Do you want to logout? Your data will stay saved.", "क्या आप लॉगआउट करना चाहते हैं? आपका डेटा सुरक्षित रहेगा।", "तुम्हाला लॉगआउट करायचे आहे का? तुमचा डेटा जतन राहील.", "શું તમે લોગઆઉટ કરવા માંગો છો? તમારો ડેટા સાચવેલો રહેશે.", "আপনি কি লগআউট করতে চান? আপনার ডেটা সংরক্ষিত থাকবে।", "வெளியேற விரும்புகிறீர்களா? உங்கள் தரவு பாதுகாப்பாக இருக்கும்.", "మీరు లాగ్ అవుట్ చేయాలనుకుంటున్నారా? మీ డేటా భద్రంగా ఉంటుంది.", "ನೀವು ಲಾಗ್ ಔಟ್ ಮಾಡಲು ಬಯಸುವಿರಾ? ನಿಮ್ಮ ಡೇಟಾ ಉಳಿಯುತ್ತದೆ.", "ലോഗ് ഔട്ട് ചെയ്യണോ? നിങ്ങളുടെ ഡാറ്റ സൂക്ഷിക്കപ്പെടും.", "ਕੀ ਤੁਸੀਂ ਲਾਗਆਉਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ? ਤੁਹਾਡਾ ਡਾਟਾ ਸੁਰੱਖਿਅਤ ਰਹੇਗਾ।", "ଆପଣ ଲଗ୍ ଆଉଟ୍ କରିବାକୁ ଚାହାଁନ୍ତି କି? ଆପଣଙ୍କ ତଥ୍ୟ ସୁରକ୍ଷିତ ରହିବ।"], ["This mobile number does not match.", "यह मोबाइल नंबर मेल नहीं खाता।", "हा मोबाइल क्रमांक जुळत नाही.", "આ મોબાઇલ નંબર મેળ ખાતો નથી.", "এই মোবাইল নম্বরটি মেলেনি।", "இந்த மொபைல் எண் பொருந்தவில்லை.", "ఈ మొబైల్ నంబర్ సరిపోలలేదు.", "ಈ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.", "ഈ മൊബൈൽ നമ്പർ പൊരുത്തപ്പെടുന്നില്ല.", "ਇਹ ਮੋਬਾਈਲ ਨੰਬਰ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।", "ଏହି ମୋବାଇଲ୍ ନମ୍ବର ମେଳ ଖାଉନାହିଁ।"], ["Storage is full. Delete some old items and try again.", "स्टोरेज भर गया है। कुछ पुराने सामान हटाकर फिर कोशिश करें।", "साठवण भरली आहे. काही जुन्या वस्तू हटवून पुन्हा प्रयत्न करा.", "સ્ટોરેજ ભરાઈ ગયું છે. કેટલીક જૂની વસ્તુઓ કાઢી નાખીને ફરી પ્રયાસ કરો.", "স্টোরেজ ভরে গেছে। কিছু পুরনো পণ্য মুছে আবার চেষ্টা করুন।", "சேமிப்பிடம் நிரம்பிவிட்டது. சில பழைய பொருட்களை நீக்கிவிட்டு மீண்டும் முயலவும்.", "స్టోరేజ్ నిండిపోయింది. కొన్ని పాత వస్తువులను తొలగించి మళ్లీ ప్రయత్నించండి.", "ಸಂಗ್ರಹಣೆ ತುಂಬಿದೆ. ಕೆಲವು ಹಳೆಯ ವಸ್ತುಗಳನ್ನು ಅಳಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.", "സ്റ്റോറേജ് നിറഞ്ഞു. ചില പഴയ ഇനങ്ങൾ ഇല്ലാതാക്കി വീണ്ടും ശ്രമിക്കുക.", "ਸਟੋਰੇਜ ਭਰ ਗਈ ਹੈ। ਕੁਝ ਪੁਰਾਣੇ ਸਮਾਨ ਹਟਾ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।", "ଷ୍ଟୋରେଜ୍ ପୂର୍ଣ୍ଣ ହୋଇଯାଇଛି। କିଛି ପୁରୁଣା ସାମଗ୍ରୀ ବିଲୋପ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"], ["This photo could not be opened. Please try another.", "यह फ़ोटो नहीं खुल सका। कृपया दूसरी चुनें।", "हा फोटो उघडता आला नाही. कृपया दुसरा निवडा.", "આ ફોટો ખુલી શક્યો નથી. કૃપા કરીને બીજો પસંદ કરો.", "এই ছবিটি খোলা যায়নি। অনুগ্রহ করে অন্যটি বেছে নিন।", "இந்தப் படத்தைத் திறக்க முடியவில்லை. வேறொன்றைத் தேர்ந்தெடுக்கவும்.", "ఈ ఫోటోను తెరవలేకపోయాం. దయచేసి మరొకటి ఎంచుకోండి.", "ಈ ಫೋಟೋ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಬೇರೆಯದನ್ನು ಆರಿಸಿ.", "ഈ ഫോട്ടോ തുറക്കാനായില്ല. മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.", "ਇਹ ਫੋਟੋ ਖੁੱਲ੍ਹ ਨਹੀਂ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਹੋਰ ਚੁਣੋ।", "ଏହି ଫଟୋ ଖୋଲିପାରିଲା ନାହିଁ। ଦୟାକରି ଅନ୍ୟଟି ବାଛନ୍ତୁ।"], ["Reorder", "दोबारा ऑर्डर", "पुन्हा ऑर्डर", "ફરી ઓર્ડર", "আবার অর্ডার", "மீண்டும் ஆர்டர்", "మళ్లీ ఆర్డర్", "ಮರು ಆರ್ಡರ್", "വീണ്ടും ഓർഡർ", "ਦੁਬਾਰਾ ਆਰਡਰ", "ପୁନଃ ଅର୍ଡର"], ["Add photo", "फोटो जोड़ें", "फोटो जोडा", "ફોટો ઉમેરો", "ছবি যোগ করুন", "புகைப்படம் சேர்", "ఫోటో జోడించండి", "ಫೋಟೋ ಸೇರಿಸಿ", "ഫോട്ടോ ചേർക്കുക", "ਫੋਟੋ ਜੋੜੋ", "ଫଟୋ ଯୋଡନ୍ତୁ"], ["Search items...", "सामान खोजें...", "वस्तू शोधा...", "વસ્તુ શોધો...", "পণ্য খুঁজুন...", "பொருளைத் தேடுங்கள்...", "వస్తువు వెతకండి...", "ವಸ್ತು ಹುಡುಕಿ...", "ഇനം തിരയുക...", "ਸਮਾਨ ਖੋਜੋ...", "ସାମଗ୍ରୀ ଖୋଜନ୍ତୁ..."], ["Monthly Sales", "मासिक बिक्री", "मासिक विक्री", "માસિક વેચાણ", "মাসিক বিক্রি", "மாத விற்பனை", "నెలవారీ అమ్మకాలు", "ಮಾಸಿಕ ಮಾರಾಟ", "പ്രതിമാസ വിൽപ്പന", "ਮਹੀਨਾਵਾਰ ਵਿਕਰੀ", "ମାସିକ ବିକ୍ରି"], ["Today's Sale", "आज की बिक्री", "आजची विक्री", "આજનું વેચાણ", "আজকের বিক্রি", "இன்றைய விற்பனை", "నేటి అమ్మకాలు", "ಇಂದಿನ ಮಾರಾಟ", "ഇന്നത്തെ വിൽപ്പന", "ਅੱਜ ਦੀ ਵਿਕਰੀ", "ଆଜିର ବିକ୍ରି"], ["Received", "प्राप्त", "मिळाले", "મળ્યા", "পাওয়া গেছে", "பெறப்பட்டது", "అందింది", "ಸ್ವೀಕರಿಸಿದ್ದು", "ലഭിച്ചത്", "ਪ੍ਰਾਪਤ", "ମିଳିଲା"], ["No items found.", "कोई सामान नहीं मिला।", "कोणतीही वस्तू सापडली नाही.", "કોઈ વસ્તુ મળી નથી.", "কোনো পণ্য পাওয়া যায়নি।", "பொருள் எதுவும் இல்லை.", "వస్తువు ఏదీ కనబడలేదు.", "ಯಾವ ವಸ್ತುವೂ ಕಂಡುಬಂದಿಲ್ಲ.", "ഇനം കണ്ടെത്തിയില്ല.", "ਕੋਈ ਸਮਾਨ ਨਹੀਂ ਮਿਲਿਆ।", "କୌଣସି ସାମଗ୍ରୀ ମିଳିଲା ନାହିଁ।"], ["Total Sales", "कुल बिक्री", "एकूण विक्री", "કુલ વેચાણ", "মোট বিক্রি", "மொத்த விற்பனை", "మొత్తం అమ్మకాలు", "ಒಟ್ಟು ಮಾರಾಟ", "ആകെ വിൽപ്പന", "ਕੁੱਲ ਵਿਕਰੀ", "ମୋଟ ବିକ୍ରି"], ["No payments yet.", "अभी कोई भुगतान नहीं।", "अजून कोणताही भरणा नाही.", "હજી કોઈ ચુકવણી નથી.", "এখনও কোনো পরিশোধ নেই।", "இன்னும் கட்டணம் எதுவும் இல்லை.", "ఇంకా చెల్లింపులు లేవు.", "ಇನ್ನೂ ಯಾವುದೇ ಪಾವತಿ ಇಲ್ಲ.", "ഇതുവരെ പേയ്മെന്റുകളില്ല.", "ਹਾਲੇ ਕੋਈ ਭੁਗਤਾਨ ਨਹੀਂ।", "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଦେୟ ନାହିଁ।"], ["See all", "सभी देखें", "सर्व पहा", "બધા જુઓ", "সব দেখুন", "அனைத்தும்", "అన్నీ చూడండి", "ಎಲ್ಲಾ ನೋಡಿ", "എല്ലാം കാണുക", "ਸਭ ਵੇਖੋ", "ସବୁ ଦେଖନ୍ତୁ"], ["Other items", "अन्य सामान", "इतर वस्तू", "અન્ય વસ્તુઓ", "অন্যান্য পণ্য", "மற்ற பொருட்கள்", "ఇతర వస్తువులు", "ಇತರ ವಸ್ತುಗಳು", "മറ്റ് ഇനങ്ങൾ", "ਹੋਰ ਸਮਾਨ", "ଅନ୍ୟ ସାମଗ୍ରୀ"], ["Notifications", "सूचनाएं", "सूचना", "સૂચનાઓ", "বিজ্ঞপ্তি", "அறிவிப்புகள்", "నోటిఫికేషన్లు", "ಅಧಿಸೂಚನೆಗಳು", "അറിയിപ്പുകൾ", "ਸੂਚਨਾਵਾਂ", "ବିଜ୍ଞପ୍ତି"], ["Notifications are off.", "सूचनाएं बंद हैं।", "सूचना बंद आहेत.", "સૂચનાઓ બંધ છે.", "বিজ্ঞপ্তি বন্ধ আছে।", "அறிவிப்புகள் அணைக்கப்பட்டுள்ளன.", "నోటిఫికేషన్లు ఆఫ్‌లో ఉన్నాయి.", "ಅಧಿಸೂಚನೆಗಳು ಆಫ್ ಆಗಿವೆ.", "അറിയിപ്പുകൾ ഓഫ് ആണ്.", "ਸੂਚਨਾਵਾਂ ਬੰਦ ਹਨ।", "ବିଜ୍ଞପ୍ତି ବନ୍ଦ ଅଛି।"], ["No notifications.", "कोई सूचना नहीं।", "कोणतीही सूचना नाही.", "કોઈ સૂચના નથી.", "কোনো বিজ্ঞপ্তি নেই।", "அறிவிப்புகள் இல்லை.", "నోటిఫికేషన్లు లేవు.", "ಯಾವುದೇ ಅಧಿಸೂಚನೆ ಇಲ್ಲ.", "അറിയിപ്പുകളില്ല.", "ਕੋਈ ਸੂਚਨਾ ਨਹੀਂ।", "କୌଣସି ବିଜ୍ଞପ୍ତି ନାହିଁ।"], ["Dark mode", "डार्क मोड", "डार्क मोड", "ડાર્ક મોડ", "ডার্ক মোড", "டார்க் மோடு", "డార్క్ మోడ్", "ಡಾರ್ಕ್ ಮೋಡ್", "ഡാർക്ക് മോഡ്", "ਡਾਰਕ ਮੋਡ", "ଡାର୍କ ମୋଡ୍"], ["My QR code", "मेरा QR कोड", "माझा QR कोड", "મારો QR કોડ", "আমার QR কোড", "எனது QR குறியீடு", "నా QR కోడ్", "ನನ್ನ QR ಕೋಡ್", "എന്റെ QR കോഡ്", "ਮੇਰਾ QR ਕੋਡ", "ମୋର QR କୋଡ୍"], ["Receive payment", "भुगतान प्राप्त करें", "भरणा स्वीकारा", "ચુકવણી મેળવો", "পেমেন্ট নিন", "பணம் பெறு", "చెల్లింపు స్వీకరించండి", "ಪಾವತಿ ಸ್ವೀಕರಿಸಿ", "പേയ്മെന്റ് സ്വീകരിക്കുക", "ਭੁਗਤਾਨ ਲਓ", "ଦେୟ ଗ୍ରହଣ କରନ୍ତୁ"], ["Amount", "राशि", "रक्कम", "રકમ", "টাকার পরিমাণ", "தொகை", "మొత్తం", "ಮೊತ್ತ", "തുക", "ਰਕਮ", "ରାଶି"], ["Customer name", "ग्राहक का नाम", "ग्राहकाचे नाव", "ગ્રાહકનું નામ", "গ্রাহকের নাম", "வாடிக்கையாளர் பெயர்", "కస్టమర్ పేరు", "ಗ್ರಾಹಕರ ಹೆಸರು", "ഉപഭോക്താവിന്റെ പേര്", "ਗਾਹਕ ਦਾ ਨਾਮ", "ଗ୍ରାହକଙ୍କ ନାମ"], ["Scan to pay", "भुगतान के लिए स्कैन करें", "भरण्यासाठी स्कॅन करा", "ચૂકવવા સ્કેન કરો", "পেমেন্টের জন্য স্ক্যান করুন", "செலுத்த ஸ்கேன் செய்யவும்", "చెల్లించడానికి స్కాన్ చేయండి", "ಪಾವತಿಸಲು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ", "പണമടയ്ക്കാൻ സ്കാൻ ചെയ്യുക", "ਭੁਗਤਾਨ ਲਈ ਸਕੈਨ ਕਰੋ", "ଦେବା ପାଇଁ ସ୍କାନ୍ କରନ୍ତୁ"], ["Payment received", "भुगतान मिल गया", "भरणा मिळाला", "ચુકવણી મળી", "পেমেন্ট পেয়েছি", "பணம் வந்தது", "చెల్లింపు అందింది", "ಪಾವತಿ ಬಂದಿದೆ", "പേയ്മെന്റ് ലഭിച്ചു", "ਭੁਗਤਾਨ ਮਿਲ ਗਿਆ", "ଦେୟ ମିଳିଲା"], ["Add your UPI ID or QR code in Account first.", "पहले अकाउंट में अपना UPI ID या QR कोड जोड़ें।", "आधी खात्यात तुमचा UPI ID किंवा QR कोड जोडा.", "પહેલા ખાતામાં તમારો UPI ID અથવા QR કોડ ઉમેરો.", "আগে অ্যাকাউন্টে আপনার UPI ID বা QR কোড যোগ করুন।", "முதலில் கணக்கில் உங்கள் UPI ID அல்லது QR குறியீட்டைச் சேர்க்கவும்.", "ముందుగా ఖాతాలో మీ UPI ID లేదా QR కోడ్ జోడించండి.", "ಮೊದಲು ಖಾತೆಯಲ್ಲಿ ನಿಮ್ಮ UPI ID ಅಥವಾ QR ಕೋಡ್ ಸೇರಿಸಿ.", "ആദ്യം അക്കൗണ്ടിൽ നിങ്ങളുടെ UPI ID അല്ലെങ്കിൽ QR കോഡ് ചേർക്കുക.", "ਪਹਿਲਾਂ ਖਾਤੇ ਵਿੱਚ ਆਪਣਾ UPI ID ਜਾਂ QR ਕੋਡ ਜੋੜੋ।", "ପ୍ରଥମେ ଖାତାରେ ଆପଣଙ୍କ UPI ID ବା QR କୋଡ୍ ଯୋଡନ୍ତୁ।"], ["Walk-in customer", "सामान्य ग्राहक", "थेट ग्राहक", "સામાન્ય ગ્રાહક", "সাধারণ গ্রাহক", "நேரடி வாடிக்கையாளர்", "వాక్-ఇన్ కస్టమర్", "ಸಾಮಾನ್ಯ ಗ್ರಾಹಕ", "നേരിട്ടുള്ള ഉപഭോക്താവ്", "ਆਮ ਗਾਹਕ", "ସାଧାରଣ ଗ୍ରାହକ"], ["Well done! Today's task is done.", "शाबाश! आज का काम पूरा हो गया।", "शाबास! आजचे काम पूर्ण झाले.", "શાબાશ! આજનું કામ પૂરું થયું.", "চমৎকার! আজকের কাজ শেষ।", "நன்று! இன்றைய பணி முடிந்தது.", "బాగుంది! ఈ రోజు పని పూర్తయింది.", "ಭೇಷ್! ಇಂದಿನ ಕೆಲಸ ಮುಗಿದಿದೆ.", "നന്നായി! ഇന്നത്തെ ജോലി കഴിഞ്ഞു.", "ਸ਼ਾਬਾਸ਼! ਅੱਜ ਦਾ ਕੰਮ ਪੂਰਾ ਹੋ ਗਿਆ।", "ବାହ୍! ଆଜିର କାମ ସରିଲା।"], ["Voice search is not supported here.", "यहाँ आवाज़ से खोज उपलब्ध नहीं है।", "येथे आवाजाने शोध उपलब्ध नाही.", "અહીં અવાજથી શોધ ઉપલબ્ધ નથી.", "এখানে ভয়েস সার্চ সমর্থিত নয়।", "இங்கே குரல் தேடல் ஆதரிக்கப்படவில்லை.", "ఇక్కడ వాయిస్ సెర్చ్ అందుబాటులో లేదు.", "ಇಲ್ಲಿ ಧ್ವನಿ ಹುಡುಕಾಟ ಲಭ್ಯವಿಲ್ಲ.", "ഇവിടെ വോയ്സ് സെർച്ച് ലഭ്യമല്ല.", "ਇੱਥੇ ਆਵਾਜ਼ ਨਾਲ ਖੋਜ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।", "ଏଠାରେ ଭଏସ୍ ସର୍ଚ୍ଚ ଉପଲବ୍ଧ ନାହିଁ।"], ["Mobile number or email", "मोबाइल नंबर या ईमेल", "मोबाइल नंबर किंवा ईमेल", "મોબાઇલ નંબર અથવા ઇમેઇલ", "মোবাইল নম্বর বা ইমেইল", "மொபைல் எண் அல்லது மின்னஞ்சல்", "మొబైల్ నంబర్ లేదా ఇమెయిల్", "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಥವಾ ಇಮೇಲ್", "മൊബൈൽ നമ്പർ അല്ലെങ്കിൽ ഇമെയിൽ", "ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂ ਈਮੇਲ", "ମୋବାଇଲ୍ ନମ୍ବର ବା ଇମେଲ୍"], ["Password", "पासवर्ड", "पासवर्ड", "પાસવર્ડ", "পাসওয়ার্ড", "கடவுச்சொல்", "పాస్‌వర్డ్", "ಪಾಸ್‌ವರ್ಡ್", "പാസ്‌വേഡ്", "ਪਾਸਵਰਡ", "ପାସ୍‌ୱାର୍ଡ"], ["Confirm password", "पासवर्ड की पुष्टि करें", "पासवर्डची पुष्टी करा", "પાસવર્ડની પુષ્ટિ કરો", "পাসওয়ার্ড নিশ্চিত করুন", "கடவுச்சொல்லை உறுதிப்படுத்துக", "పాస్‌వర్డ్ నిర్ధారించండి", "ಪಾಸ್‌ವರ್ಡ್ ಖಚಿತಪಡಿಸಿ", "പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക", "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ", "ପାସ୍‌ୱାର୍ଡ ନିଶ୍ଚିତ କରନ୍ତୁ"], ["Create an account", "खाता बनाएं", "खाते तयार करा", "ખાતું બનાવો", "অ্যাকাউন্ট তৈরি করুন", "கணக்கை உருவாக்குங்கள்", "ఖాతా సృష్టించండి", "ಖಾತೆ ರಚಿಸಿ", "അക്കൗണ്ട് ഉണ്ടാക്കുക", "ਖਾਤਾ ਬਣਾਓ", "ଖାତା ତିଆରି କରନ୍ତୁ"], ["Create account", "खाता बनाएं", "खाते तयार करा", "ખાતું બનાવો", "অ্যাকাউন্ট তৈরি করুন", "கணக்கை உருவாக்குங்கள்", "ఖాతా సృష్టించండి", "ಖಾತೆ ರಚಿಸಿ", "അക്കൗണ്ട് ഉണ്ടാക്കുക", "ਖਾਤਾ ਬਣਾਓ", "ଖାତା ତିଆରି କରନ୍ତୁ"], ["I already have an account", "मेरे पास पहले से खाता है", "माझे आधीच खाते आहे", "મારી પાસે પહેલેથી ખાતું છે", "আমার ইতিমধ্যে অ্যাকাউন্ট আছে", "என்னிடம் ஏற்கனவே கணக்கு உள்ளது", "నాకు ఇప్పటికే ఖాతా ఉంది", "ನನಗೆ ಈಗಾಗಲೇ ಖಾತೆ ಇದೆ", "എനിക്ക് ഇതിനകം അക്കൗണ്ട് ഉണ്ട്", "ਮੇਰਾ ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ", "ମୋର ଆଗରୁ ଖାତା ଅଛି"], ["Sign up with Google", "Google से साइन अप करें", "Google सह साइन अप करा", "Google સાથે સાઇન અપ કરો", "Google দিয়ে সাইন আপ করুন", "Google மூலம் பதிவு செய்யுங்கள்", "Googleతో సైన్ అప్ చేయండి", "Google ನೊಂದಿಗೆ ಸೈನ್ ಅಪ್ ಮಾಡಿ", "Google ഉപയോഗിച്ച് സൈൻ അപ്പ് ചെയ്യുക", "Google ਨਾਲ ਸਾਈਨ ਅੱਪ ਕਰੋ", "Google ସହ ସାଇନ୍ ଅପ୍ କରନ୍ତୁ"], ["or", "या", "किंवा", "અથવા", "অথবা", "அல்லது", "లేదా", "ಅಥವಾ", "അല്ലെങ്കിൽ", "ਜਾਂ", "କିମ୍ବା"], ["No account found. Please create an account.", "खाता नहीं मिला। कृपया खाता बनाएं।", "खाते सापडले नाही. कृपया खाते तयार करा.", "ખાતું મળ્યું નથી. કૃપા કરી ખાતું બનાવો.", "অ্যাকাউন্ট পাওয়া যায়নি। অনুগ্রহ করে অ্যাকাউন্ট তৈরি করুন।", "கணக்கு கிடைக்கவில்லை. கணக்கை உருவாக்கவும்.", "ఖాతా కనబడలేదు. దయచేసి ఖాతా సృష్టించండి.", "ಖಾತೆ ಸಿಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಖಾತೆ ರಚಿಸಿ.", "അക്കൗണ്ട് കണ്ടെത്തിയില്ല. ദയവായി അക്കൗണ്ട് ഉണ്ടാക്കുക.", "ਖਾਤਾ ਨਹੀਂ ਮਿਲਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਖਾਤਾ ਬਣਾਓ।", "ଖାତା ମିଳିଲା ନାହିଁ। ଦୟାକରି ଖାତା ତିଆରି କରନ୍ତୁ।"], ["Wrong password.", "गलत पासवर्ड।", "चुकीचा पासवर्ड.", "ખોટો પાસવર્ડ.", "ভুল পাসওয়ার্ড।", "தவறான கடவுச்சொல்.", "తప్పు పాస్‌వర్డ్.", "ತಪ್ಪು ಪಾಸ್‌ವರ್ಡ್.", "തെറ്റായ പാസ്‌വേഡ്.", "ਗਲਤ ਪਾਸਵਰਡ।", "ଭୁଲ ପାସ୍‌ୱାର୍ଡ।"], ["Enter a 10-digit mobile number or a valid email.", "10 अंकों का मोबाइल नंबर या सही ईमेल लिखें।", "10 अंकी मोबाइल नंबर किंवा योग्य ईमेल टाका.", "10 અંકનો મોબાઇલ નંબર અથવા સાચો ઇમેઇલ લખો.", "১০ সংখ্যার মোবাইল নম্বর বা সঠিক ইমেইল দিন।", "10 இலக்க மொபைல் எண் அல்லது சரியான மின்னஞ்சலை உள்ளிடவும்.", "10 అంకెల మొబైల్ నంబర్ లేదా సరైన ఇమెయిల్ ఇవ్వండి.", "10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಥವಾ ಸರಿಯಾದ ಇಮೇಲ್ ನಮೂದಿಸಿ.", "10 അക്ക മൊബൈൽ നമ്പറോ ശരിയായ ഇമെയിലോ നൽകുക.", "10 ਅੰਕਾਂ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂ ਸਹੀ ਈਮੇਲ ਲਿਖੋ।", "୧୦ ଅଙ୍କର ମୋବାଇଲ୍ ନମ୍ବର ବା ସଠିକ୍ ଇମେଲ୍ ଲେଖନ୍ତୁ।"], ["Password must be at least 6 characters.", "पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।", "पासवर्ड किमान 6 अक्षरांचा असावा.", "પાસવર્ડ ઓછામાં ઓછો 6 અક્ષરનો હોવો જોઈએ.", "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।", "கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.", "పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి.", "ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳಿರಬೇಕು.", "പാസ്‌വേഡിൽ കുറഞ്ഞത് 6 അക്ഷരങ്ങൾ വേണം.", "ਪਾਸਵਰਡ ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।", "ପାସ୍‌ୱାର୍ଡ କମ୍ ସେ କମ୍ ୬ ଅକ୍ଷରର ହେବା ଉଚିତ।"], ["Passwords do not match.", "पासवर्ड मेल नहीं खाते।", "पासवर्ड जुळत नाहीत.", "પાસવર્ડ મેળ ખાતા નથી.", "পাসওয়ার্ড মেলেনি।", "கடவுச்சொற்கள் பொருந்தவில்லை.", "పాస్‌వర్డ్‌లు సరిపోలలేదు.", "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.", "പാസ്‌വേഡുകൾ പൊരുത്തപ്പെടുന്നില്ല.", "ਪਾਸਵਰਡ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।", "ପାସ୍‌ୱାର୍ଡ ମେଳ ଖାଉନାହିଁ।"], ["This account already exists. Please login.", "यह खाता पहले से मौजूद है। कृपया लॉगिन करें।", "हे खाते आधीच अस्तित्वात आहे. कृपया लॉगिन करा.", "આ ખાતું પહેલેથી છે. કૃપા કરી લૉગિન કરો.", "এই অ্যাকাউন্ট আগে থেকেই আছে। অনুগ্রহ করে লগইন করুন।", "இந்தக் கணக்கு ஏற்கனவே உள்ளது. உள்நுழையவும்.", "ఈ ఖాతా ఇప్పటికే ఉంది. దయచేసి లాగిన్ అవ్వండి.", "ಈ ಖಾತೆ ಈಗಾಗಲೇ ಇದೆ. ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಮಾಡಿ.", "ഈ അക്കൗണ്ട് ഇതിനകം ഉണ്ട്. ദയവായി ലോഗിൻ ചെയ്യുക.", "ਇਹ ਖਾਤਾ ਪਹਿਲਾਂ ਤੋਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਲਾਗਇਨ ਕਰੋ।", "ଏହି ଖାତା ଆଗରୁ ଅଛି। ଦୟାକରି ଲଗ୍ଇନ୍ କରନ୍ତୁ।"], ["Google sign-in is not set up yet.", "Google साइन-इन अभी सेट नहीं है।", "Google साइन-इन अजून सेट केलेले नाही.", "Google સાઇન-ઇન હજી સેટ નથી.", "Google সাইন-ইন এখনও সেট করা হয়নি।", "Google உள்நுழைவு இன்னும் அமைக்கப்படவில்லை.", "Google సైన్-ఇన్ ఇంకా సెటప్ కాలేదు.", "Google ಸೈನ್-ಇನ್ ಇನ್ನೂ ಸೆಟ್ ಆಗಿಲ್ಲ.", "Google സൈൻ-ഇൻ ഇതുവരെ സജ്ജീകരിച്ചിട്ടില്ല.", "Google ਸਾਈਨ-ਇਨ ਹਾਲੇ ਸੈੱਟ ਨਹੀਂ ਹੈ।", "Google ସାଇନ୍-ଇନ୍ ଏପର୍ଯ୍ୟନ୍ତ ସେଟ୍ ହୋଇନାହିଁ।"], ["Google sign-in failed. Please try again.", "Google साइन-इन नहीं हो सका। फिर कोशिश करें।", "Google साइन-इन अयशस्वी. पुन्हा प्रयत्न करा.", "Google સાઇન-ઇન નિષ્ફળ. ફરી પ્રયાસ કરો.", "Google সাইন-ইন ব্যর্থ। আবার চেষ্টা করুন।", "Google உள்நுழைவு தோல்வி. மீண்டும் முயலவும்.", "Google సైన్-ఇన్ విఫలమైంది. మళ్లీ ప్రయత్నించండి.", "Google ಸೈನ್-ಇನ್ ವಿಫಲವಾಯಿತು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.", "Google സൈൻ-ഇൻ പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക.", "Google ਸਾਈਨ-ਇਨ ਅਸਫਲ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।", "Google ସାଇନ୍-ଇନ୍ ବିଫଳ। ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ।"], ["Take a photo", "फोटो खींचें", "फोटो काढा", "ફોટો પાડો", "ছবি তুলুন", "புகைப்படம் எடு", "ఫోటో తీయండి", "ಫೋಟೋ ತೆಗೆಯಿರಿ", "ഫോട്ടോ എടുക്കുക", "ਫੋਟੋ ਖਿੱਚੋ", "ଫଟୋ ଉଠାନ୍ତୁ"], ["Upload from gallery", "गैलरी से अपलोड करें", "गॅलरीतून अपलोड करा", "ગેલેરીમાંથી અપલોડ કરો", "গ্যালারি থেকে আপলোড করুন", "கேலரியிலிருந்து பதிவேற்றவும்", "గ్యాలరీ నుండి అప్‌లోడ్ చేయండి", "ಗ್ಯಾಲರಿಯಿಂದ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ", "ഗാലറിയിൽ നിന്ന് അപ്‌ലോഡ് ചെയ്യുക", "ਗੈਲਰੀ ਤੋਂ ਅੱਪਲੋਡ ਕਰੋ", "ଗ୍ୟାଲେରୀରୁ ଅପଲୋଡ୍ କରନ୍ତୁ"]];
+    const ROWS = [["Sales", "बिक्री", "विक्री", "વેચાણ", "বিক্রি", "விற்பனை", "అమ్మకాలు", "ಮಾರಾಟ", "വിൽപ്പന", "ਵਿਕਰੀ", "ବିକ୍ରୟ"],["Soundbox voice", "साउंडबॉक्स आवाज़", "साउंडबॉक्स आवाज", "સાઉન્ડબોક્સ અવાજ", "সাউন্ডবক্স ভয়েস", "சவுண்ட்பாக்ஸ் குரல்", "సౌండ్‌బాక్స్ వాయిస్", "ಸೌಂಡ್‌ಬಾಕ್ಸ್ ಧ್ವನಿ", "സൗണ്ട്ബോക്സ് ശബ്ദം", "ਸਾਊਂਡਬਾਕਸ ਆਵਾਜ਼", "ସାଉଣ୍ଡବକ୍ସ ସ୍ୱର"],["Test", "जांचें", "तपासा", "ચકાસો", "পরীক্ষা", "சோதி", "పరీక్షించు", "ಪರೀಕ್ಷಿಸಿ", "പരിശോധിക്കുക", "ਜਾਂਚੋ", "ପରୀକ୍ଷା"],["Speaks the amount aloud when a payment is recorded", "भुगतान दर्ज होने पर रकम बोलकर बताता है", "पेमेंट नोंदवल्यावर रक्कम बोलून सांगते", "ચુકવણી નોંધાય ત્યારે રકમ બોલીને જણાવે છે", "পেমেন্ট নথিভুক্ত হলে পরিমাণ বলে", "கட்டணம் பதிவானதும் தொகையை உரக்கச் சொல்லும்", "చెల్లింపు నమోదు అయినప్పుడు మొత్తాన్ని చెబుతుంది", "ಪಾವತಿ ದಾಖಲಾದಾಗ ಮೊತ್ತವನ್ನು ಹೇಳುತ್ತದೆ", "പേയ്മെന്റ് രേഖപ്പെടുത്തുമ്പോൾ തുക പറയും", "ਭੁਗਤਾਨ ਦਰਜ ਹੋਣ ਤੇ ਰਕਮ ਬੋਲਦਾ ਹੈ", "ଦେୟ ଦର୍ଜ ହେଲେ ରାଶି କହେ"],["History", "इतिहास", "इतिहास", "ઇતિહાસ", "ইতিহাস", "வரலாறு", "చరిత్ర", "ಇತಿಹಾಸ", "ചരിത്രം", "ਇਤਿਹਾਸ", "ଇତିହାସ"],["Today", "आज", "आज", "આજે", "আজ", "இன்று", "ఈరోజు", "ಇಂದು", "ഇന്ന്", "ਅੱਜ", "ଆଜି"],["Yesterday", "कल", "काल", "ગઈકાલે", "গতকাল", "நேற்று", "నిన్న", "ನಿನ್ನೆ", "ഇന്നലെ", "ਕੱਲ੍ਹ", "ଗତକାଲି"],["payment", "भुगतान", "पेमेंट", "ચુકવણી", "পেমেন্ট", "கட்டணம்", "చెల్లింపు", "ಪಾವತಿ", "പേയ്മെന്റ്", "ਭੁਗਤਾਨ", "ଦେୟ"],["payments", "भुगतान", "पेमेंट", "ચુકવણી", "পেমেন্ট", "கட்டணங்கள்", "చెల్లింపులు", "ಪಾವತಿಗಳು", "പേയ്മെന്റുകൾ", "ਭੁਗਤਾਨ", "ଦେୟ"],["Shop Hygiene", "दुकान की सफाई", "दुकानाची स्वच्छता", "દુકાનની સ્વચ્છતા", "দোকানের স্বাস্থ্যবিধি", "கடை சுகாதாரம்", "దుకాణ పరిశుభ్రత", "ಅಂಗಡಿ ನೈರ್ಮಲ್ಯ", "കടയുടെ ശുചിത്വം", "ਦੁਕਾਨ ਦੀ ਸਫ਼ਾਈ", "ଦୋକାନ ସ୍ୱଚ୍ଛତା"],["Freshness of your stock", "आपके स्टॉक की ताज़गी", "तुमच्या मालाची ताजेपणा", "તમારા સ્ટોકની તાજગી", "আপনার মজুতের তাজাভাব", "உங்கள் இருப்பின் புத்துணர்ச்சி", "మీ స్టాక్ తాజాదనం", "ನಿಮ್ಮ ಸ್ಟಾಕ್‌ನ ತಾಜಾತನ", "നിങ്ങളുടെ സ്റ്റോക്കിന്റെ പുതുമ", "ਤੁਹਾਡੇ ਸਟਾਕ ਦੀ ਤਾਜ਼ਗੀ", "ଆପଣଙ୍କ ଷ୍ଟକର ତାଜା ଅବସ୍ଥା"],["Fresh", "ताज़ा", "ताजे", "તાજું", "তাজা", "புதியது", "తాజా", "ತಾಜಾ", "പുതിയത്", "ਤਾਜ਼ਾ", "ତାଜା"],["Pending udhaar", "उधार बाकी", "उधार बाकी", "ઉધાર બાકી", "বাকি পাওনা", "நிலுவை கடன்", "బకాయి అప్పు", "ಬಾಕಿ ಸಾಲ", "ബാക്കി കടം", "ਬਕਾਇਆ ਉਧਾਰ", "ବାକି ଧାର"],["Add sale", "बिक्री जोड़ें", "विक्री जोडा", "વેચાણ ઉમેરો", "বিক্রি যোগ করুন", "விற்பனை சேர்", "అమ్మకం జోడించండి", "ಮಾರಾಟ ಸೇರಿಸಿ", "വിൽപ്പന ചേർക്കുക", "ਵਿਕਰੀ ਜੋੜੋ", "ବିକ୍ରୟ ଯୋଡନ୍ତୁ"],["Get paid", "भुगतान पाएं", "पैसे वसूल करा", "ચુકવણી મેળવો", "টাকা আদায়", "பணம் பெறு", "డబ్బు వసూలు", "ಹಣ ವಸೂಲಿ", "പണം വാങ്ങുക", "ਪੈਸੇ ਵਸੂਲੋ", "ଟଙ୍କା ଆଦାୟ"],["Product name", "उत्पाद का नाम", "उत्पादनाचे नाव", "ઉત્પાદનનું નામ", "পণ্যের নাম", "பொருளின் பெயர்", "ఉత్పత్తి పేరు", "ಉತ್ಪನ್ನದ ಹೆಸರು", "ഉൽപ്പന്നത്തിന്റെ പേര്", "ਉਤਪਾਦ ਦਾ ਨਾਮ", "ଉତ୍ପାଦର ନାମ"],["Company name", "कंपनी का नाम", "कंपनीचे नाव", "કંપનીનું નામ", "কোম্পানির নাম", "நிறுவனத்தின் பெயர்", "కంపెనీ పేరు", "ಕಂಪನಿಯ ಹೆಸರು", "കമ്പനിയുടെ പേര്", "ਕੰਪਨੀ ਦਾ ਨਾਮ", "କମ୍ପାନୀର ନାମ"],["Company", "कंपनी", "कंपनी", "કંપની", "কোম্পানি", "நிறுவனம்", "కంపెనీ", "ಕಂಪನಿ", "കമ്പനി", "ਕੰਪਨੀ", "କମ୍ପାନୀ"],["Home", "होम", "होम", "હોમ", "হোম", "முகப்பு", "హోమ్", "ಮುಖಪುಟ", "ഹോം", "ਹੋਮ", "ହୋମ"], ["Item", "सामान", "वस्तू", "વસ્તુ", "পণ্য", "பொருள்", "వస్తువు", "ವಸ್ತು", "ഇനം", "ਸਮਾਨ", "ସାମଗ୍ରୀ"], ["Borrow", "उधार", "उधार", "ઉધાર", "বাকি", "கடன்", "అప్పు", "ಸಾಲ", "കടം", "ਉਧਾਰ", "ଧାର"], ["Account", "अकाउंट", "खाते", "ખાતું", "অ্যাকাউন্ট", "கணக்கு", "ఖాతా", "ಖಾತೆ", "അക്കൗണ്ട്", "ਖਾਤਾ", "ଖାତା"], ["Back", "वापस", "मागे", "પાછળ", "পিছনে", "பின்னால்", "వెనుకకు", "ಹಿಂದೆ", "പിന്നോട്ട്", "ਪਿੱਛੇ", "ପଛକୁ"], ["Delete", "हटाएं", "हटवा", "કાઢી નાખો", "মুছুন", "நீக்கு", "తొలగించు", "ಅಳಿಸಿ", "ഇല്ലാതാക്കുക", "ਹਟਾਓ", "ବିଲୋପ କରନ୍ତୁ"], ["Save", "सेव करें", "जतन करा", "સાચવો", "সংরক্ষণ করুন", "சேமி", "సేవ్ చేయండి", "ಉಳಿಸಿ", "സേവ് ചെയ്യുക", "ਸੇਵ ਕਰੋ", "ସେଭ୍ କରନ୍ତୁ"], ["Cancel", "रद्द करें", "रद्द करा", "રદ કરો", "বাতিল", "ரத்து செய்", "రద్దు చేయి", "ರದ್ದುಮಾಡಿ", "റദ്ദാക്കുക", "ਰੱਦ ਕਰੋ", "ବାତିଲ୍ କରନ୍ତୁ"], ["Add", "जोड़ें", "जोडा", "ઉમેરો", "যোগ করুন", "சேர்", "జోడించు", "ಸೇರಿಸಿ", "ചേർക്കുക", "ਜੋੜੋ", "ଯୋଡନ୍ତୁ"], ["Logout", "लॉगआउट", "लॉगआउट", "લોગઆઉટ", "লগআউট", "வெளியேறு", "లాగ్ అవుట్", "ಲಾಗ್ ಔಟ್", "ലോഗ് ഔട്ട്", "ਲਾਗਆਉਟ", "ଲଗ୍ ଆଉଟ୍"], ["Login", "लॉगिन", "लॉगिन", "લોગિન", "লগইন", "உள்நுழை", "లాగిన్", "ಲಾಗಿನ್", "ലോഗിൻ", "ਲਾਗਇਨ", "ଲଗଇନ୍"], ["Language", "भाषा", "भाषा", "ભાષા", "ভাষা", "மொழி", "భాష", "ಭಾಷೆ", "ഭാഷ", "ਭਾਸ਼ਾ", "ଭାଷା"], ["optional", "वैकल्पिक", "ऐच्छिक", "વૈકલ્પિક", "ঐচ্ছিক", "விருப்பத்திற்குரியது", "ఐచ్ఛికం", "ಐಚ್ಛಿಕ", "ഓപ്ഷണൽ", "ਵਿਕਲਪਿਕ", "ବୈକଳ୍ପିକ"], ["Nothing added yet.", "अभी कुछ नहीं जोड़ा गया।", "अजून काहीही जोडलेले नाही.", "હજી કંઈ ઉમેર્યું નથી.", "এখনও কিছু যোগ করা হয়নি।", "இன்னும் எதுவும் சேர்க்கப்படவில்லை.", "ఇంకా ఏమీ జోడించలేదు.", "ಇನ್ನೂ ಏನನ್ನೂ ಸೇರಿಸಿಲ್ಲ.", "ഇതുവരെ ഒന്നും ചേർത്തിട്ടില്ല.", "ਹਾਲੇ ਕੁਝ ਨਹੀਂ ਜੋੜਿਆ ਗਿਆ।", "ଏପର୍ଯ୍ୟନ୍ତ କିଛି ଯୋଡ଼ାଯାଇ ନାହିଁ।"], ["Welcome", "स्वागत है", "स्वागत आहे", "સ્વાગત છે", "স্বাগতম", "வரவேற்கிறோம்", "స్వాగతం", "ಸ್ವಾಗತ", "സ്വാഗതം", "ਜੀ ਆਇਆਂ ਨੂੰ", "ସ୍ୱାଗତ"], ["Today's Task", "आज का काम", "आजचे काम", "આજનું કામ", "আজকের কাজ", "இன்றைய பணி", "నేటి పని", "ಇಂದಿನ ಕೆಲಸ", "ഇന്നത്തെ ജോലി", "ਅੱਜ ਦਾ ਕੰਮ", "ଆଜିର କାମ"], ["Expiring Soon", "जल्द समाप्त होने वाले", "लवकरच कालबाह्य होणारे", "ટૂંક સમયમાં સમાપ્ત થનાર", "শীঘ্রই মেয়াদ শেষ", "விரைவில் காலாவதி", "త్వరలో గడువు ముగిసేవి", "ಶೀಘ್ರದಲ್ಲೇ ಅವಧಿ ಮುಗಿಯುವವು", "ഉടൻ കാലഹരണപ്പെടുന്നവ", "ਜਲਦੀ ਮਿਆਦ ਪੁੱਗਣ ਵਾਲੇ", "ଶୀଘ୍ର ମ୍ୟାଦ ସରିବାକୁ ଥିବା"], ["Tomorrow and the day after", "कल और परसों", "उद्या आणि परवा", "કાલે અને પરમ દિવસે", "আগামীকাল ও পরশু", "நாளை மற்றும் நாளை மறுநாள்", "రేపు మరియు ఎల్లుండి", "ನಾಳೆ ಮತ್ತು ನಾಡಿದ್ದು", "നാളെയും മറ്റന്നാളും", "ਕੱਲ੍ਹ ਅਤੇ ਪਰਸੋਂ", "ଆସନ୍ତାକାଲି ଓ ପରଦିନ"], ["Add Item", "सामान जोड़ें", "वस्तू जोडा", "વસ્તુ ઉમેરો", "পণ্য যোগ করুন", "பொருள் சேர்", "వస్తువు జోడించండి", "ವಸ್ತು ಸೇರಿಸಿ", "ഇനം ചേർക്കുക", "ਸਮਾਨ ਜੋੜੋ", "ସାମଗ୍ରୀ ଯୋଡନ୍ତୁ"], ["Add Borrow", "उधार जोड़ें", "उधार जोडा", "ઉધાર ઉમેરો", "বাকি যোগ করুন", "கடன் சேர்", "అప్పు జోడించండి", "ಸಾಲ ಸೇರಿಸಿ", "കടം ചേർക്കുക", "ਉਧਾਰ ਜੋੜੋ", "ଧାର ଯୋଡନ୍ତୁ"], ["Expired", "समाप्त हो चुका", "कालबाह्य झाले", "સમાપ્ત થઈ ગયું", "মেয়াদ শেষ", "காலாவதியானது", "గడువు ముగిసింది", "ಅವಧಿ ಮುಗಿದಿದೆ", "കാലഹരണപ്പെട്ടു", "ਮਿਆਦ ਪੁੱਗ ਗਈ", "ମ୍ୟାଦ ସରିଯାଇଛି"], ["Expires today", "आज समाप्त होगा", "आज कालबाह्य होईल", "આજે સમાપ્ત થશે", "আজ মেয়াদ শেষ", "இன்று காலாவதி", "ఈరోజు గడువు ముగుస్తుంది", "ಇಂದು ಅವಧಿ ಮುಗಿಯುತ್ತದೆ", "ഇന്ന് കാലഹരണപ്പെടും", "ਅੱਜ ਮਿਆਦ ਪੁੱਗੇਗੀ", "ଆଜି ମ୍ୟାଦ ସରିବ"], ["Expires tomorrow", "कल समाप्त होगा", "उद्या कालबाह्य होईल", "કાલે સમાપ્ત થશે", "আগামীকাল মেয়াদ শেষ", "நாளை காலாவதி", "రేపు గడువు ముగుస్తుంది", "ನಾಳೆ ಅವಧಿ ಮುಗಿಯುತ್ತದೆ", "നാളെ കാലഹരണപ്പെടും", "ਕੱਲ੍ਹ ਮਿਆਦ ਪੁੱਗੇਗੀ", "ଆସନ୍ତାକାଲି ମ୍ୟାଦ ସରିବ"], ["Expires day after tomorrow", "परसों समाप्त होगा", "परवा कालबाह्य होईल", "પરમ દિવસે સમાપ્ત થશે", "পরশু মেয়াদ শেষ", "நாளை மறுநாள் காலாவதி", "ఎల్లుండి గడువు ముగుస్తుంది", "ನಾಡಿದ್ದು ಅವಧಿ ಮುಗಿಯುತ್ತದೆ", "മറ്റന്നാൾ കാലഹരണപ്പെടും", "ਪਰਸੋਂ ਮਿਆਦ ਪੁੱਗੇਗੀ", "ପରଦିନ ମ୍ୟାଦ ସରିବ"], ["Qty", "मात्रा", "प्रमाण", "જથ્થો", "পরিমাণ", "அளவு", "పరిమాణం", "ಪ್ರಮಾಣ", "അളവ്", "ਮਾਤਰਾ", "ପରିମାଣ"], ["No expired products today.", "आज कोई उत्पाद समाप्त नहीं हुआ।", "आज कोणतेही उत्पादन कालबाह्य नाही.", "આજે કોઈ ઉત્પાદન સમાપ્ત થયું નથી.", "আজ কোনো পণ্যের মেয়াদ শেষ হয়নি।", "இன்று காலாவதியான பொருட்கள் இல்லை.", "ఈరోజు గడువు ముగిసిన ఉత్పత్తులు లేవు.", "ಇಂದು ಅವಧಿ ಮುಗಿದ ಉತ್ಪನ್ನಗಳಿಲ್ಲ.", "ഇന്ന് കാലഹരണപ്പെട്ട ഉൽപ്പന്നങ്ങളില്ല.", "ਅੱਜ ਕੋਈ ਉਤਪਾਦ ਮਿਆਦ ਪੁੱਗਿਆ ਨਹੀਂ।", "ଆଜି କୌଣସି ଉତ୍ପାଦର ମ୍ୟାଦ ସରିନାହିଁ।"], ["Nothing expiring soon.", "जल्द कुछ समाप्त नहीं हो रहा।", "लवकरच काहीही कालबाह्य होत नाही.", "ટૂંક સમયમાં કંઈ સમાપ્ત થતું નથી.", "শীঘ্রই কিছুর মেয়াদ শেষ হচ্ছে না।", "விரைவில் காலாவதியாவது எதுவும் இல்லை.", "త్వరలో గడువు ముగిసేవి ఏవీ లేవు.", "ಶೀಘ್ರದಲ್ಲಿ ಅವಧಿ ಮುಗಿಯುವುದು ಏನೂ ಇಲ್ಲ.", "ഉടൻ കാലഹരണപ്പെടുന്നവയില്ല.", "ਜਲਦੀ ਮਿਆਦ ਪੁੱਗਣ ਵਾਲਾ ਕੁਝ ਨਹੀਂ।", "ଶୀଘ୍ର ମ୍ୟାଦ ସରିବାକୁ କିଛି ନାହିଁ।"], ["day(s) left", "दिन बाकी", "दिवस शिल्लक", "દિવસ બાકી", "দিন বাকি", "நாட்கள் உள்ளன", "రోజులు మిగిలి ఉన్నాయి", "ದಿನ ಬಾಕಿ", "ദിവസം ബാക്കി", "ਦਿਨ ਬਾਕੀ", "ଦିନ ବାକି"], ["Item name", "सामान का नाम", "वस्तूचे नाव", "વસ્તુનું નામ", "পণ্যের নাম", "பொருளின் பெயர்", "వస్తువు పేరు", "ವಸ್ತುವಿನ ಹೆಸರು", "ഇനത്തിന്റെ പേര്", "ਸਮਾਨ ਦਾ ਨਾਮ", "ସାମଗ୍ରୀର ନାମ"], ["Show in section", "किस सेक्शन में दिखाएं", "कोणत्या विभागात दाखवायचे", "કયા વિભાગમાં બતાવવું", "কোন বিভাগে দেখাবেন", "எந்த பிரிவில் காட்ட வேண்டும்", "ఏ విభాగంలో చూపాలి", "ಯಾವ ವಿಭಾಗದಲ್ಲಿ ತೋರಿಸಬೇಕು", "ഏത് വിഭാഗത്തിൽ കാണിക്കണം", "ਕਿਸ ਭਾਗ ਵਿੱਚ ਦਿਖਾਉਣਾ ਹੈ", "କେଉଁ ବିଭାଗରେ ଦେଖାଇବେ"], ["Not selected", "चुना नहीं गया", "निवडलेले नाही", "પસંદ કર્યું નથી", "নির্বাচন করা হয়নি", "தேர்ந்தெடுக்கப்படவில்லை", "ఎంచుకోలేదు", "ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ", "തിരഞ്ഞെടുത്തിട്ടില്ല", "ਚੁਣਿਆ ਨਹੀਂ ਗਿਆ", "ବଛାଯାଇ ନାହିଁ"], ["Price", "कीमत", "किंमत", "કિંમત", "দাম", "விலை", "ధర", "ಬೆಲೆ", "വില", "ਕੀਮਤ", "ମୂଲ୍ୟ"], ["Quantity", "मात्रा", "प्रमाण", "જથ્થો", "পরিমাণ", "அளவு", "పరిమాణం", "ಪ್ರಮಾಣ", "അളവ്", "ਮਾਤਰਾ", "ପରିମାଣ"], ["Buying date", "खरीद की तारीख", "खरेदीची तारीख", "ખરીદીની તારીખ", "কেনার তারিখ", "வாங்கிய தேதி", "కొన్న తేదీ", "ಖರೀದಿ ದಿನಾಂಕ", "വാങ്ങിയ തീയതി", "ਖਰੀਦ ਦੀ ਤਾਰੀਖ", "କିଣିବା ତାରିଖ"], ["Expiry date", "समाप्ति तिथि", "कालबाह्य तारीख", "સમાપ્તિ તારીખ", "মেয়াদ শেষের তারিখ", "காலாவதி தேதி", "గడువు తేదీ", "ಅವಧಿ ಮುಗಿಯುವ ದಿನಾಂಕ", "കാലാവധി തീയതി", "ਮਿਆਦ ਪੁੱਗਣ ਦੀ ਤਾਰੀਖ", "ମ୍ୟାଦ ସରିବା ତାରିଖ"], ["Distributor", "वितरक", "वितरक", "વિતરક", "পরিবেশক", "விநியோகஸ்தர்", "పంపిణీదారు", "ವಿತರಕ", "വിതരണക്കാരൻ", "ਵਿਤਰਕ", "ବିତରକ"], ["Distributor name", "वितरक का नाम", "वितरकाचे नाव", "વિતરકનું નામ", "পরিবেশকের নাম", "விநியோகஸ்தர் பெயர்", "పంపిణీదారు పేరు", "ವಿತರಕರ ಹೆಸರು", "വിതരണക്കാരന്റെ പേര്", "ਵਿਤਰਕ ਦਾ ਨਾਮ", "ବିତରକଙ୍କ ନାମ"], ["Distributor contact", "वितरक का संपर्क", "वितरकाचा संपर्क", "વિતરકનો સંપર્ક", "পরিবেশকের যোগাযোগ", "விநியோகஸ்தர் தொடர்பு", "పంపిణీదారు సంప్రదింపు", "ವಿತರಕರ ಸಂಪರ್ಕ", "വിതരണക്കാരന്റെ ഫോൺ നമ്പർ", "ਵਿਤਰਕ ਦਾ ਸੰਪਰਕ", "ବିତରକଙ୍କ ଯୋଗାଯୋଗ"], ["Enter a 10-digit number", "10 अंकों का नंबर दर्ज करें", "10 अंकी क्रमांक टाका", "10 અંકનો નંબર દાખલ કરો", "10 সংখ্যার নম্বর লিখুন", "10 இலக்க எண்ணை உள்ளிடவும்", "10 అంకెల నంబర్ నమోదు చేయండి", "10 ಅಂಕಿಯ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ", "10 അക്ക നമ്പർ നൽകുക", "10 ਅੰਕਾਂ ਦਾ ਨੰਬਰ ਦਰਜ ਕਰੋ", "10 ଅଙ୍କର ନମ୍ବର ଦିଅନ୍ତୁ"], ["Take photo", "फोटो लें", "फोटो काढा", "ફોટો લો", "ছবি তুলুন", "புகைப்படம் எடு", "ఫోటో తీయండి", "ಫೋಟೋ ತೆಗೆಯಿರಿ", "ഫോട്ടോ എടുക്കുക", "ਫੋਟੋ ਖਿੱਚੋ", "ଫଟୋ ଉଠାନ୍ତୁ"], ["Add product", "उत्पाद जोड़ें", "उत्पादन जोडा", "ઉત્પાદન ઉમેરો", "পণ্য যোগ করুন", "பொருளைச் சேர்", "ఉత్పత్తి జోడించండి", "ಉತ್ಪನ್ನ ಸೇರಿಸಿ", "ഉൽപ്പന്നം ചേർക്കുക", "ਉਤਪਾਦ ਜੋੜੋ", "ଉତ୍ପାଦ ଯୋଡନ୍ତୁ"], ["Person's name", "व्यक्ति का नाम", "व्यक्तीचे नाव", "વ્યક્તિનું નામ", "ব্যক্তির নাম", "நபரின் பெயர்", "వ్యక్తి పేరు", "ವ್ಯಕ್ತಿಯ ಹೆಸರು", "വ്യക്തിയുടെ പേര്", "ਵਿਅਕਤੀ ਦਾ ਨਾਮ", "ବ୍ୟକ୍ତିଙ୍କ ନାମ"], ["Contact number", "संपर्क नंबर", "संपर्क क्रमांक", "સંપર્ક નંબર", "যোগাযোগ নম্বর", "தொடர்பு எண்", "సంప్రదింపు నంబర్", "ಸಂಪರ್ಕ ಸಂಖ್ಯೆ", "ബന്ധപ്പെടാനുള്ള നമ്പർ", "ਸੰਪਰਕ ਨੰਬਰ", "ଯୋଗାଯୋଗ ନମ୍ବର"], ["Address", "पता", "पत्ता", "સરનામું", "ঠিকানা", "முகவரி", "చిరునామా", "ವಿಳಾಸ", "വിലാസം", "ਪਤਾ", "ଠିକଣା"], ["Return date", "वापसी की तारीख", "परतीची तारीख", "પરત તારીખ", "ফেরতের তারিখ", "திரும்பும் தேதி", "తిరిగి ఇచ్చే తేదీ", "ಹಿಂತಿರುಗಿಸುವ ದಿನಾಂಕ", "തിരികെ നൽകേണ്ട തീയതി", "ਵਾਪਸੀ ਦੀ ਤਾਰੀਖ", "ଫେରସ୍ତ ତାରିଖ"], ["What was borrowed", "उधार में क्या लिया", "उधारीत काय घेतले", "ઉધારમાં શું લીધું", "বাকিতে কী নিয়েছেন", "கடனில் என்ன வாங்கினார்", "అప్పుగా ఏమి తీసుకున్నారు", "ಸಾಲದಲ್ಲಿ ಏನು ತೆಗೆದುಕೊಂಡರು", "കടത്തിൽ എന്താണ് വാങ്ങിയത്", "ਉਧਾਰ ਵਿੱਚ ਕੀ ਲਿਆ", "ଧାରରେ କ'ଣ ନେଲେ"], ["Total bill", "कुल बिल", "एकूण बिल", "કુલ બિલ", "মোট বিল", "மொத்த பில்", "మొత్తం బిల్లు", "ಒಟ್ಟು ಬಿಲ್", "ആകെ ബിൽ", "ਕੁੱਲ ਬਿੱਲ", "ମୋଟ ବିଲ୍"], ["Search name or number...", "नाम या नंबर खोजें...", "नाव किंवा क्रमांक शोधा...", "નામ અથવા નંબર શોધો...", "নাম বা নম্বর খুঁজুন...", "பெயர் அல்லது எண்ணைத் தேடுங்கள்...", "పేరు లేదా నంబర్ వెతకండి...", "ಹೆಸರು ಅಥವಾ ಸಂಖ್ಯೆ ಹುಡುಕಿ...", "പേര് അല്ലെങ്കിൽ നമ്പർ തിരയുക...", "ਨਾਮ ਜਾਂ ਨੰਬਰ ਖੋਜੋ...", "ନାମ ବା ନମ୍ବର ଖୋଜନ୍ତୁ..."], ["Total Amount", "कुल राशि", "एकूण रक्कम", "કુલ રકમ", "মোট টাকা", "மொத்த தொகை", "మొత్తం సొమ్ము", "ಒಟ್ಟು ಮೊತ್ತ", "ആകെ തുക", "ਕੁੱਲ ਰਕਮ", "ମୋଟ ରାଶି"], ["Pending", "बकाया", "बाकी", "બાકી", "বকেয়া", "நிலுவை", "బకాయి", "ಬಾಕಿ", "കുടിശ്ശിക", "ਬਕਾਇਆ", "ବକେୟା"], ["No customer found.", "कोई ग्राहक नहीं मिला।", "कोणताही ग्राहक सापडला नाही.", "કોઈ ગ્રાહક મળ્યો નથી.", "কোনো গ্রাহক পাওয়া যায়নি।", "வாடிக்கையாளர் எவரும் இல்லை.", "కస్టమర్ ఎవరూ కనబడలేదు.", "ಯಾವ ಗ್ರಾಹಕರೂ ಕಂಡುಬಂದಿಲ್ಲ.", "ഉപഭോക്താവിനെ കണ്ടെത്തിയില്ല.", "ਕੋਈ ਗਾਹਕ ਨਹੀਂ ਮਿਲਿਆ।", "କୌଣସି ଗ୍ରାହକ ମିଳିଲେ ନାହିଁ।"], ["Name", "नाम", "नाव", "નામ", "নাম", "பெயர்", "పేరు", "ಹೆಸರು", "പേര്", "ਨਾਮ", "ନାମ"], ["Contact", "संपर्क", "संपर्क", "સંપર્ક", "যোগাযোগ", "தொடர்பு", "సంప్రదింపు", "ಸಂಪರ್ಕ", "കോൺടാക്റ്റ്", "ਸੰਪਰਕ", "ଯୋଗାଯୋଗ"], ["Paid", "चुकाया", "भरले", "ચૂકવ્યું", "পরিশোধিত", "செலுத்தியது", "చెల్లించినది", "ಪಾವತಿಸಿದ್ದು", "അടച്ചത്", "ਅਦਾ ਕੀਤਾ", "ଦେଇଥିବା"], ["Balance", "शेष", "शिल्लक", "બાકી રકમ", "অবশিষ্ট", "மீதி", "మిగిలినది", "ಉಳಿದ ಮೊತ್ತ", "ബാക്കി", "ਬਾਕੀ", "ଅବଶିଷ୍ଟ"], ["Pay", "भुगतान करें", "भरणा करा", "ચૂકવો", "পরিশোধ করুন", "செலுத்து", "చెల్లించు", "ಪಾವತಿಸಿ", "അടയ്ക്കുക", "ਭੁਗਤਾਨ ਕਰੋ", "ଦିଅନ୍ତୁ"], ["Money", "रुपये", "पैसे", "પૈસા", "টাকা", "பணம்", "డబ్బు", "ಹಣ", "പണം", "ਪੈਸੇ", "ଟଙ୍କା"], ["Payment method", "भुगतान का तरीका", "देयकाची पद्धत", "ચુકવણીની રીત", "পরিশোধের পদ্ধতি", "செலுத்தும் முறை", "చెల్లింపు విధానం", "ಪಾವತಿ ವಿಧಾನ", "പേയ്മെന്റ് രീതി", "ਭੁਗਤਾਨ ਦਾ ਤਰੀਕਾ", "ଦେୟ ପଦ୍ଧତି"], ["Choose one", "एक चुनें", "एक निवडा", "એક પસંદ કરો", "একটি বেছে নিন", "ஒன்றைத் தேர்ந்தெடுக்கவும்", "ఒకటి ఎంచుకోండి", "ಒಂದನ್ನು ಆರಿಸಿ", "ഒന്ന് തിരഞ്ഞെടുക്കുക", "ਇੱਕ ਚੁਣੋ", "ଗୋଟିଏ ବାଛନ୍ତୁ"], ["Cash", "नकद", "रोख", "રોકડ", "নগদ", "ரொக்கம்", "నగదు", "ನಗದು", "ക്യാഷ്", "ਨਕਦ", "ନଗଦ"], ["Online", "ऑनलाइन", "ऑनलाइन", "ઓનલાઇન", "অনলাইন", "ஆன்லைன்", "ఆన్‌లైన్", "ಆನ್‌ಲೈನ್", "ഓൺലൈൻ", "ਔਨਲਾਈਨ", "ଅନଲାଇନ୍"], ["Save Payment", "भुगतान सेव करें", "भरणा जतन करा", "ચુકવણી સાચવો", "পরিশোধ সংরক্ষণ করুন", "கட்டணத்தைச் சேமி", "చెల్లింపును సేవ్ చేయండి", "ಪಾವತಿಯನ್ನು ಉಳಿಸಿ", "പേയ്മെന്റ് സേവ് ചെയ്യുക", "ਭੁਗਤਾਨ ਸੇਵ ਕਰੋ", "ଦେୟ ସେଭ୍ କରନ୍ତୁ"], ["Add Purchase", "खरीद जोड़ें", "खरेदी जोडा", "ખરીદી ઉમેરો", "কেনাকাটা যোগ করুন", "கொள்முதல் சேர்", "కొనుగోలు జోడించండి", "ಖರೀದಿ ಸೇರಿಸಿ", "വാങ്ങൽ ചേർക്കുക", "ਖਰੀਦ ਜੋੜੋ", "କ୍ରୟ ଯୋଡନ୍ତୁ"], ["Not set", "तय नहीं", "ठरवलेले नाही", "નક્કી નથી", "নির্ধারিত নয়", "அமைக்கப்படவில்லை", "సెట్ చేయలేదు", "ಹೊಂದಿಸಿಲ್ಲ", "നിശ്ചയിച്ചിട്ടില്ല", "ਤੈਅ ਨਹੀਂ", "ସ୍ଥିର ହୋଇନାହିଁ"], ["Paid ₹{0} by {1} on {2}", "{2} को {1} से ₹{0} चुकाए", "{2} रोजी {1} ने ₹{0} भरले", "{2} ના રોજ {1} થી ₹{0} ચૂકવ્યા", "{2} তারিখে {1} দিয়ে ₹{0} পরিশোধ", "{2} அன்று {1} மூலம் ₹{0} செலுத்தப்பட்டது", "{2} న {1} ద్వారా ₹{0} చెల్లించారు", "{2} ರಂದು {1} ಮೂಲಕ ₹{0} ಪಾವತಿಸಲಾಗಿದೆ", "{2}-ന് {1} വഴി ₹{0} അടച്ചു", "{2} ਨੂੰ {1} ਰਾਹੀਂ ₹{0} ਅਦਾ ਕੀਤੇ", "{2} ରେ {1} ଦ୍ୱାରା ₹{0} ଦିଆଗଲା"], ["Delete this purchase?", "क्या यह खरीद हटाएं?", "ही खरेदी हटवायची का?", "આ ખરીદી કાઢી નાખવી છે?", "এই কেনাকাটা মুছবেন?", "இந்த கொள்முதலை நீக்கவா?", "ఈ కొనుగోలును తొలగించాలా?", "ಈ ಖರೀದಿಯನ್ನು ಅಳಿಸಬೇಕೇ?", "ഈ വാങ്ങൽ ഇല്ലാതാക്കണോ?", "ਕੀ ਇਹ ਖਰੀਦ ਹਟਾਉਣੀ ਹੈ?", "ଏହି କ୍ରୟ ବିଲୋପ କରିବେ?"], ["Delete this item?", "क्या यह सामान हटाएं?", "ही वस्तू हटवायची का?", "આ વસ્તુ કાઢી નાખવી છે?", "এই পণ্যটি মুছবেন?", "இந்த பொருளை நீக்கவா?", "ఈ వస్తువును తొలగించాలా?", "ಈ ವಸ್ತುವನ್ನು ಅಳಿಸಬೇಕೇ?", "ഈ ഇനം ഇല്ലാതാക്കണോ?", "ਕੀ ਇਹ ਸਮਾਨ ਹਟਾਉਣਾ ਹੈ?", "ଏହି ସାମଗ୍ରୀ ବିଲୋପ କରିବେ?"], ["Search for atta, dal, milk...", "आटा, दाल, दूध खोजें...", "पीठ, डाळ, दूध शोधा...", "લોટ, દાળ, દૂધ શોધો...", "আটা, ডাল, দুধ খুঁজুন...", "மாவு, பருப்பு, பால் தேடுங்கள்...", "పిండి, పప్పు, పాలు వెతకండి...", "ಹಿಟ್ಟು, ಬೇಳೆ, ಹಾಲು ಹುಡುಕಿ...", "ആട്ട, പരിപ്പ്, പാൽ തിരയുക...", "ਆਟਾ, ਦਾਲ, ਦੁੱਧ ਖੋਜੋ...", "ଅଟା, ଡାଲି, କ୍ଷୀର ଖୋଜନ୍ତୁ..."], ["Shop by Category", "श्रेणी के अनुसार खरीदें", "वर्गानुसार खरेदी करा", "શ્રેણી મુજબ ખરીદો", "বিভাগ অনুযায়ী কিনুন", "வகை வாரியாக வாங்குங்கள்", "వర్గం వారీగా కొనండి", "ವರ್ಗದ ಪ್ರಕಾರ ಖರೀದಿಸಿ", "വിഭാഗം അനുസരിച്ച് വാങ്ങുക", "ਸ਼੍ਰੇਣੀ ਅਨੁਸਾਰ ਖਰੀਦੋ", "ବିଭାଗ ଅନୁସାରେ କିଣନ୍ତୁ"], ["Dairy & Bakery", "डेयरी और बेकरी", "दुग्धजन्य व बेकरी", "ડેરી અને બેકરી", "ডেয়ারি ও বেকারি", "பால் மற்றும் பேக்கரி", "డైరీ & బేకరీ", "ಡೈರಿ ಮತ್ತು ಬೇಕರಿ", "ഡയറി & ബേക്കറി", "ਡੇਅਰੀ ਅਤੇ ਬੇਕਰੀ", "ଡେୟାରୀ ଓ ବେକେରୀ"], ["Snacks, Biscuits & Chocolates", "स्नैक्स, बिस्कुट और चॉकलेट", "स्नॅक्स, बिस्किटे व चॉकलेट", "નાસ્તા, બિસ્કિટ અને ચોકલેટ", "স্ন্যাকস, বিস্কুট ও চকোলেট", "சிற்றுண்டி, பிஸ்கட் மற்றும் சாக்லேட்", "స్నాక్స్, బిస్కెట్లు & చాక్లెట్లు", "ತಿಂಡಿ, ಬಿಸ್ಕತ್ತು ಮತ್ತು ಚಾಕೊಲೇಟ್", "സ്നാക്സ്, ബിസ്കറ്റ് & ചോക്ലേറ്റ്", "ਸਨੈਕਸ, ਬਿਸਕੁਟ ਅਤੇ ਚਾਕਲੇਟ", "ସ୍ନାକ୍ସ, ବିସ୍କୁଟ୍ ଓ ଚକୋଲେଟ୍"], ["Grocery & Staples", "किराना और राशन", "किराणा व धान्य", "કરિયાણું અને અનાજ", "মুদি ও রেশন", "மளிகை மற்றும் அடிப்படை பொருட்கள்", "కిరాణా & నిత్యావసరాలు", "ದಿನಸಿ ಮತ್ತು ಪಡಿತರ", "പലചരക്ക് & അവശ്യവസ്തുക്കൾ", "ਕਰਿਆਨਾ ਅਤੇ ਰਾਸ਼ਨ", "ମୁଦି ଓ ରାସନ"], ["Beauty & Personal Care", "सौंदर्य और पर्सनल केयर", "सौंदर्य व वैयक्तिक काळजी", "બ્યુટી અને પર્સનલ કેર", "সৌন্দর্য ও ব্যক্তিগত যত্ন", "அழகு மற்றும் தனிப்பட்ட பராமரிப்பு", "బ్యూటీ & పర్సనల్ కేర్", "ಸೌಂದರ್ಯ ಮತ್ತು ವೈಯಕ್ತಿಕ ಆರೈಕೆ", "സൗന്ദര്യം & വ്യക്തിഗത പരിചരണം", "ਸੁੰਦਰਤਾ ਅਤੇ ਨਿੱਜੀ ਦੇਖਭਾਲ", "ସୌନ୍ଦର୍ଯ୍ୟ ଓ ବ୍ୟକ୍ତିଗତ ଯତ୍ନ"], ["Home Care & Cleaning", "होम केयर और सफाई", "घरगुती निगा व स्वच्छता", "હોમ કેર અને સફાઈ", "হোম কেয়ার ও পরিষ্কার", "வீட்டுப் பராமரிப்பு மற்றும் சுத்தம்", "హోమ్ కేర్ & శుభ్రత", "ಮನೆ ಆರೈಕೆ ಮತ್ತು ಸ್ವಚ್ಛತೆ", "ഹോം കെയർ & ശുചീകരണം", "ਹੋਮ ਕੇਅਰ ਅਤੇ ਸਫ਼ਾਈ", "ଘର ଯତ୍ନ ଓ ସଫେଇ"], ["Beverages", "पेय पदार्थ", "पेये", "પીણાં", "পানীয়", "பானங்கள்", "పానీయాలు", "ಪಾನೀಯಗಳು", "പാനീയങ്ങൾ", "ਪੀਣ ਵਾਲੇ ਪਦਾਰਥ", "ପାନୀୟ"], ["Puja & Daily Essentials", "पूजा और दैनिक आवश्यकताएं", "पूजा व दैनंदिन गरजा", "પૂજા અને દૈનિક જરૂરિયાતો", "পূজা ও দৈনন্দিন প্রয়োজনীয়", "பூஜை மற்றும் அன்றாடத் தேவைகள்", "పూజ & నిత్యావసరాలు", "ಪೂಜೆ ಮತ್ತು ದೈನಂದಿನ ಅಗತ್ಯಗಳು", "പൂജ & ദൈനംദിന അവശ്യവസ്തുക്കൾ", "ਪੂਜਾ ਅਤੇ ਰੋਜ਼ਾਨਾ ਲੋੜਾਂ", "ପୂଜା ଓ ଦୈନନ୍ଦିନ ଆବଶ୍ୟକତା"], ["Fruits & Vegetables", "फल और सब्जियां", "फळे व भाज्या", "ફળો અને શાકભાજી", "ফল ও সবজি", "பழங்கள் மற்றும் காய்கறிகள்", "పండ్లు & కూరగాయలు", "ಹಣ್ಣುಗಳು ಮತ್ತು ತರಕಾರಿಗಳು", "പഴങ്ങൾ & പച്ചക്കറികൾ", "ਫਲ ਅਤੇ ਸਬਜ਼ੀਆਂ", "ଫଳ ଓ ପନିପରିବା"], ["Milk, Bread & Butter", "दूध, ब्रेड और मक्खन", "दूध, ब्रेड व लोणी", "દૂધ, બ્રેડ અને માખણ", "দুধ, পাউরুটি ও মাখন", "பால், ரொட்டி மற்றும் வெண்ணெய்", "పాలు, బ్రెడ్ & వెన్న", "ಹಾಲು, ಬ್ರೆಡ್ ಮತ್ತು ಬೆಣ್ಣೆ", "പാൽ, ബ്രെഡ് & വെണ്ണ", "ਦੁੱਧ, ਬਰੈੱਡ ਅਤੇ ਮੱਖਣ", "କ୍ଷୀର, ପାଉଁରୁଟି ଓ ଲହୁଣୀ"], ["Chips, Cookies & Bars", "चिप्स, कुकीज़ और बार", "चिप्स, कुकीज व बार", "ચિપ્સ, કૂકીઝ અને બાર", "চিপস, কুকিজ ও বার", "சிப்ஸ், குக்கீஸ் மற்றும் பார்கள்", "చిప్స్, కుకీలు & బార్లు", "ಚಿಪ್ಸ್, ಕುಕೀಸ್ ಮತ್ತು ಬಾರ್‌ಗಳು", "ചിപ്സ്, കുക്കീസ് & ബാറുകൾ", "ਚਿਪਸ, ਕੁਕੀਜ਼ ਅਤੇ ਬਾਰ", "ଚିପ୍ସ୍, କୁକିଜ୍ ଓ ବାର୍"], ["Atta, Rice & Oil", "आटा, चावल और तेल", "पीठ, तांदूळ व तेल", "લોટ, ચોખા અને તેલ", "আটা, চাল ও তেল", "மாவு, அரிசி மற்றும் எண்ணெய்", "పిండి, బియ్యం & నూనె", "ಹಿಟ್ಟು, ಅಕ್ಕಿ ಮತ್ತು ಎಣ್ಣೆ", "ആട്ട, അരി & എണ്ണ", "ਆਟਾ, ਚੌਲ ਅਤੇ ਤੇਲ", "ଅଟା, ଚାଉଳ ଓ ତେଲ"], ["Bathing Soap & Lotion", "नहाने का साबुन और लोशन", "आंघोळीचा साबण व लोशन", "નહાવાનો સાબુ અને લોશન", "স্নানের সাবান ও লোশন", "குளியல் சோப்பு மற்றும் லோஷன்", "స్నానపు సబ్బు & లోషన్", "ಸ್ನಾನದ ಸಾಬೂನು ಮತ್ತು ಲೋಷನ್", "കുളിക്കാനുള്ള സോപ്പ് & ലോഷൻ", "ਨਹਾਉਣ ਦਾ ਸਾਬਣ ਅਤੇ ਲੋਸ਼ਨ", "ସ୍ନାନ ସାବୁନ୍ ଓ ଲୋସନ୍"], ["Floor Cleaner & Cleaner", "फ़र्श क्लीनर और क्लीनर", "फरशी क्लीनर व क्लीनर", "ફ્લોર ક્લીનર અને ક્લીનર", "ফ্লোর ক্লিনার ও ক্লিনার", "தரை சுத்தப்படுத்தி மற்றும் கிளீனர்", "ఫ్లోర్ క్లీనర్ & క్లీనర్", "ಫ್ಲೋರ್ ಕ್ಲೀನರ್ ಮತ್ತು ಕ್ಲೀನರ್", "ഫ്ലോർ ക്ലീനർ & ക്ലീനർ", "ਫ਼ਰਸ਼ ਕਲੀਨਰ ਅਤੇ ਕਲੀਨਰ", "ଫ୍ଲୋର୍ କ୍ଲିନର୍ ଓ କ୍ଲିନର୍"], ["Cold Drinks & Beverages", "कोल्ड ड्रिंक और पेय", "कोल्ड ड्रिंक्स व पेये", "કોલ્ડ ડ્રિંક અને પીણાં", "কোল্ড ড্রিংক ও পানীয়", "குளிர்பானங்கள் மற்றும் பானங்கள்", "కూల్ డ్రింక్స్ & పానీయాలు", "ಕೋಲ್ಡ್ ಡ್ರಿಂಕ್ಸ್ ಮತ್ತು ಪಾನೀಯಗಳು", "ശീതളപാനീയങ്ങൾ & പാനീയങ്ങൾ", "ਕੋਲਡ ਡ੍ਰਿੰਕ ਅਤੇ ਪੀਣ ਵਾਲੇ ਪਦਾਰਥ", "କୋଲ୍ଡ ଡ୍ରିଙ୍କ୍ସ ଓ ପାନୀୟ"], ["Puja, Bandage & More", "पूजा, पट्टी और बहुत कुछ", "पूजा, पट्टी व बरेच काही", "પૂજા, પટ્ટી અને વધુ", "পূজা, ব্যান্ডেজ ও আরও", "பூஜை, கட்டு மற்றும் பல", "పూజ, బ్యాండేజ్ & మరిన్ని", "ಪೂಜೆ, ಬ್ಯಾಂಡೇಜ್ ಮತ್ತು ಇನ್ನಷ್ಟು", "പൂജ, ബാൻഡേജ് & കൂടുതൽ", "ਪੂਜਾ, ਪੱਟੀ ਅਤੇ ਹੋਰ", "ପୂଜା, ବ୍ୟାଣ୍ଡେଜ୍ ଓ ଅଧିକ"], ["Fresh Fruits, Carrots & Coriander", "ताज़े फल, गाजर और धनिया", "ताजी फळे, गाजर व कोथिंबीर", "તાજા ફળો, ગાજર અને કોથમીર", "তাজা ফল, গাজর ও ধনিয়া", "புதிய பழங்கள், கேரட் மற்றும் கொத்தமல்லி", "తాజా పండ్లు, క్యారెట్ & కొత్తిమీర", "ತಾಜಾ ಹಣ್ಣುಗಳು, ಕ್ಯಾರೆಟ್ ಮತ್ತು ಕೊತ್ತಂಬರಿ", "പുതിയ പഴങ്ങൾ, കാരറ്റ് & മല്ലിയില", "ਤਾਜ਼ੇ ਫਲ, ਗਾਜਰ ਅਤੇ ਧਨੀਆ", "ତାଜା ଫଳ, ଗାଜର ଓ ଧନିଆ"], ["Milk", "दूध", "दूध", "દૂધ", "দুধ", "பால்", "పాలు", "ಹಾಲು", "പാൽ", "ਦੁੱਧ", "କ୍ଷୀର"], ["Bread", "ब्रेड", "ब्रेड", "બ્રેડ", "পাউরুটি", "ரொட்டி", "బ్రెడ్", "ಬ್ರೆಡ್", "ബ്രെഡ്", "ਬਰੈੱਡ", "ପାଉଁରୁଟି"], ["Paneer", "पनीर", "पनीर", "પનીર", "পনির", "பன்னீர்", "పనీర్", "ಪನೀರ್", "പനീർ", "ਪਨੀਰ", "ପନିର"], ["Curd", "दही", "दही", "દહીં", "দই", "தயிர்", "పెరుగు", "ಮೊಸರು", "തൈര്", "ਦਹੀਂ", "ଦହି"], ["Butter", "मक्खन", "लोणी", "માખણ", "মাখন", "வெண்ணெய்", "వెన్న", "ಬೆಣ್ಣೆ", "വെണ്ണ", "ਮੱਖਣ", "ଲହୁଣୀ"], ["Cheese", "चीज़", "चीज", "ચીઝ", "চিজ", "பாலாடைக்கட்டி", "చీజ్", "ಚೀಸ್", "ചീസ്", "ਚੀਜ਼", "ଚିଜ୍"], ["Chips", "चिप्स", "चिप्स", "ચિપ્સ", "চিপস", "சிப்ஸ்", "చిప్స్", "ಚಿಪ್ಸ್", "ചിപ്സ്", "ਚਿਪਸ", "ଚିପ୍ସ୍"], ["Namkeen", "नमकीन", "नमकीन", "નમકીન", "নমকিন", "நம்கீன்", "నమ్‌కీన్", "ನಮ್ಕೀನ್", "നംകീൻ", "ਨਮਕੀਨ", "ନମକିନ୍"], ["Biscuits", "बिस्कुट", "बिस्किटे", "બિસ્કિટ", "বিস্কুট", "பிஸ்கட்", "బిస్కెట్లు", "ಬಿಸ್ಕತ್ತು", "ബിസ്കറ്റ്", "ਬਿਸਕੁਟ", "ବିସ୍କୁଟ୍"], ["Chocolates", "चॉकलेट", "चॉकलेट", "ચોકલેટ", "চকোলেট", "சாக்லேட்", "చాక్లెట్లు", "ಚಾಕೊಲೇಟ್", "ചോക്ലേറ്റ്", "ਚਾਕਲੇਟ", "ଚକୋଲେଟ୍"], ["Atta", "आटा", "पीठ", "લોટ", "আটা", "மாவு", "పిండి", "ಹಿಟ್ಟು", "ആട്ട", "ਆਟਾ", "ଅଟା"], ["Dal", "दाल", "डाळ", "દાળ", "ডাল", "பருப்பு", "పప్పు", "ಬೇಳೆ", "പരിപ്പ്", "ਦਾਲ", "ଡାଲି"], ["Rice", "चावल", "तांदूळ", "ચોખા", "চাল", "அரிசி", "బియ్యం", "ಅಕ್ಕಿ", "അരി", "ਚੌਲ", "ଚାଉଳ"], ["Oil", "तेल", "तेल", "તેલ", "তেল", "எண்ணெய்", "నూనె", "ಎಣ್ಣೆ", "എണ്ണ", "ਤੇਲ", "ତେଲ"], ["Soap", "साबुन", "साबण", "સાબુ", "সাবান", "சோப்பு", "సబ్బు", "ಸಾಬೂನು", "സോപ്പ്", "ਸਾਬਣ", "ସାବୁନ୍"], ["Shampoo", "शैंपू", "शॅम्पू", "શેમ્પૂ", "শ্যাম্পু", "ஷாம்பு", "షాంపూ", "ಶಾಂಪೂ", "ഷാംപൂ", "ਸ਼ੈਂਪੂ", "ସ୍ୟାମ୍ପୁ"], ["Cream", "क्रीम", "क्रीम", "ક્રીમ", "ক্রিম", "கிரீம்", "క్రీమ్", "ಕ್ರೀಮ್", "ക്രീം", "ਕਰੀਮ", "କ୍ରିମ୍"], ["Makeup", "मेकअप", "मेकअप", "મેકઅપ", "মেকআপ", "ஒப்பனை", "మేకప్", "ಮೇಕಪ್", "മേക്കപ്പ്", "ਮੇਕਅੱਪ", "ମେକଅପ୍"], ["Detergent", "डिटर्जेंट", "डिटर्जंट", "ડિટર્જન્ટ", "ডিটারজেন্ট", "சலவைத் தூள்", "డిటర్జెంట్", "ಡಿಟರ್ಜೆಂಟ್", "ഡിറ്റർജന്റ്", "ਡਿਟਰਜੈਂਟ", "ଡିଟର୍ଜେଣ୍ଟ୍"], ["Floor Cleaner", "फ़र्श क्लीनर", "फरशी क्लीनर", "ફ્લોર ક્લીનર", "ফ্লোর ক্লিনার", "தரை சுத்தப்படுத்தி", "ఫ్లోర్ క్లీనర్", "ಫ್ಲೋರ್ ಕ್ಲೀನರ್", "ഫ്ലോർ ക്ലീനർ", "ਫ਼ਰਸ਼ ਕਲੀਨਰ", "ଫ୍ଲୋର୍ କ୍ଲିନର୍"], ["Scrubber", "स्क्रबर", "स्क्रबर", "સ્ક્રબર", "স্ক্রাবার", "ஸ்க்ரப்பர்", "స్క్రబ్బర్", "ಸ್ಕ್ರಬ್ಬರ್", "സ്ക്രബ്ബർ", "ਸਕਰਬਰ", "ସ୍କ୍ରବର୍"], ["Broom", "झाड़ू", "झाडू", "ઝાડુ", "ঝাড়ু", "துடைப்பம்", "చీపురు", "ಪೊರಕೆ", "ചൂല്", "ਝਾੜੂ", "ଝାଡ଼ୁ"], ["Cold Drinks", "कोल्ड ड्रिंक", "कोल्ड ड्रिंक्स", "કોલ્ડ ડ્રિંક", "কোল্ড ড্রিংক", "குளிர்பானம்", "కూల్ డ్రింక్స్", "ಕೋಲ್ಡ್ ಡ್ರಿಂಕ್ಸ್", "ശീതളപാനീയം", "ਕੋਲਡ ਡ੍ਰਿੰਕ", "କୋଲ୍ଡ ଡ୍ରିଙ୍କ୍ସ"], ["Juice", "जूस", "ज्यूस", "જ્યુસ", "জুস", "பழச்சாறு", "జ్యూస్", "ಜ್ಯೂಸ್", "ജ്യൂസ്", "ਜੂਸ", "ଜୁସ୍"], ["Tea", "चाय", "चहा", "ચા", "চা", "தேநீர்", "టీ", "ಚಹಾ", "ചായ", "ਚਾਹ", "ଚା'"], ["Coffee", "कॉफ़ी", "कॉफी", "કોફી", "কফি", "காபி", "కాఫీ", "ಕಾಫಿ", "കാപ്പി", "ਕੌਫ਼ੀ", "କଫି"], ["Puja Items", "पूजा सामग्री", "पूजा साहित्य", "પૂજા સામગ્રી", "পূজার সামগ্রী", "பூஜை பொருட்கள்", "పూజా సామాగ్రి", "ಪೂಜಾ ಸಾಮಗ್ರಿ", "പൂജാ സാധനങ്ങൾ", "ਪੂਜਾ ਸਮੱਗਰੀ", "ପୂଜା ସାମଗ୍ରୀ"], ["Agarbatti", "अगरबत्ती", "अगरबत्ती", "અગરબત્તી", "ধূপকাঠি", "ஊதுபத்தி", "అగరబత్తి", "ಊದುಬತ್ತಿ", "ചന്ദനത്തിരി", "ਅਗਰਬੱਤੀ", "ଅଗରବତୀ"], ["Stationery", "स्टेशनरी", "स्टेशनरी", "સ્ટેશનરી", "স্টেশনারি", "எழுதுபொருட்கள்", "స్టేషనరీ", "ಸ್ಟೇಷನರಿ", "സ്റ്റേഷനറി", "ਸਟੇਸ਼ਨਰੀ", "ଷ୍ଟେସନାରୀ"], ["Medicines", "दवाइयां", "औषधे", "દવાઓ", "ওষুধ", "மருந்துகள்", "మందులు", "ಔಷಧಗಳು", "മരുന്നുകൾ", "ਦਵਾਈਆਂ", "ଔଷଧ"], ["Apple", "सेब", "सफरचंद", "સફરજન", "আপেল", "ஆப்பிள்", "ఆపిల్", "ಸೇಬು", "ആപ്പിൾ", "ਸੇਬ", "ସେଓ"], ["Banana", "केला", "केळे", "કેળું", "কলা", "வாழைப்பழம்", "అరటిపండు", "ಬಾಳೆಹಣ್ಣು", "വാഴപ്പഴം", "ਕੇਲਾ", "କଦଳୀ"], ["Tomato", "टमाटर", "टोमॅटो", "ટામેટું", "টমেটো", "தக்காளி", "టమాటా", "ಟೊಮೆಟೊ", "തക്കാളി", "ਟਮਾਟਰ", "ଟମାଟୋ"], ["Potato", "आलू", "बटाटा", "બટાકા", "আলু", "உருளைக்கிழங்கு", "బంగాళాదుంప", "ಆಲೂಗಡ್ಡೆ", "ഉരുളക്കിഴങ്ങ്", "ਆਲੂ", "ଆଳୁ"], ["Onion", "प्याज़", "कांदा", "ડુંગળી", "পেঁয়াজ", "வெங்காயம்", "ఉల్లిపాయ", "ಈರುಳ್ಳಿ", "സവാള", "ਪਿਆਜ਼", "ପିଆଜ"], ["Carrot", "गाजर", "गाजर", "ગાજર", "গাজর", "கேரட்", "క్యారెట్", "ಕ್ಯಾರೆಟ್", "കാരറ്റ്", "ਗਾਜਰ", "ଗାଜର"], ["stored", "संग्रहीत", "साठवलेले", "સંગ્રહિત", "সংরক্ষিত", "சேமிக்கப்பட்டது", "నిల్వ ఉంది", "ಸಂಗ್ರಹಿಸಲಾಗಿದೆ", "സൂക്ഷിച്ചത്", "ਸਟੋਰ ਕੀਤੇ", "ସଞ୍ଚିତ"], ["Product name", "उत्पाद का नाम", "उत्पादनाचे नाव", "ઉત્પાદનનું નામ", "পণ্যের নাম", "பொருளின் பெயர்", "ఉత్పత్తి పేరు", "ಉತ್ಪನ್ನದ ಹೆಸರು", "ഉൽപ്പന്നത്തിന്റെ പേര്", "ਉਤਪਾਦ ਦਾ ਨਾਮ", "ଉତ୍ପାଦର ନାମ"], ["{0} is already in this section.", "{0} पहले से इस सेक्शन में है।", "{0} आधीच या विभागात आहे.", "{0} પહેલેથી આ વિભાગમાં છે.", "{0} ইতিমধ্যে এই বিভাগে আছে।", "{0} ஏற்கனவே இந்தப் பிரிவில் உள்ளது.", "{0} ఇప్పటికే ఈ విభాగంలో ఉంది.", "{0} ಈಗಾಗಲೇ ಈ ವಿಭಾಗದಲ್ಲಿದೆ.", "{0} ഇതിനകം ഈ വിഭാഗത്തിൽ ഉണ്ട്.", "{0} ਪਹਿਲਾਂ ਹੀ ਇਸ ਭਾਗ ਵਿੱਚ ਹੈ।", "{0} ଆଗରୁ ଏହି ବିଭାଗରେ ଅଛି।"], ["Mobile", "मोबाइल", "मोबाइल", "મોબાઇલ", "মোবাইল", "மொபைல்", "మొబైల్", "ಮೊಬೈಲ್", "മൊബൈൽ", "ਮੋਬਾਈਲ", "ମୋବାଇଲ୍"], ["Email", "ईमेल", "ईमेल", "ઇમેઇલ", "ইমেইল", "மின்னஞ்சல்", "ఇమెయిల్", "ಇಮೇಲ್", "ഇമെയിൽ", "ਈਮੇਲ", "ଇମେଲ୍"], ["Shop name", "दुकान का नाम", "दुकानाचे नाव", "દુકાનનું નામ", "দোকানের নাম", "கடையின் பெயர்", "దుకాణం పేరు", "ಅಂಗಡಿಯ ಹೆಸರು", "കടയുടെ പേര്", "ਦੁਕਾਨ ਦਾ ਨਾਮ", "ଦୋକାନର ନାମ"], ["Shop address", "दुकान का पता", "दुकानाचा पत्ता", "દુકાનનું સરનામું", "দোকানের ঠিকানা", "கடையின் முகவரி", "దుకాణం చిరునామా", "ಅಂಗಡಿಯ ವಿಳಾಸ", "കടയുടെ വിലാസം", "ਦੁਕਾਨ ਦਾ ਪਤਾ", "ଦୋକାନର ଠିକଣା"], ["City, State", "शहर, राज्य", "शहर, राज्य", "શહેર, રાજ્ય", "শহর, রাজ্য", "நகரம், மாநிலம்", "నగరం, రాష్ట్రం", "ನಗರ, ರಾಜ್ಯ", "നഗരം, സംസ്ഥാനം", "ਸ਼ਹਿਰ, ਰਾਜ", "ସହର, ରାଜ୍ୟ"], ["Country", "देश", "देश", "દેશ", "দেশ", "நாடு", "దేశం", "ದೇಶ", "രാജ്യം", "ਦੇਸ਼", "ଦେଶ"], ["Edit", "बदलें", "बदला", "ફેરફાર કરો", "সম্পাদনা", "திருத்து", "సవరించు", "ತಿದ್ದಿ", "എഡിറ്റ്", "ਸੋਧੋ", "ସମ୍ପାଦନା"], ["Account Setup", "अकाउंट सेटअप", "अकाउंट सेटअप", "એકાઉન્ટ સેટઅપ", "অ্যাকাউন্ট সেটআপ", "கணக்கு அமைப்பு", "ఖాతా సెటప్", "ಖಾತೆ ಸೆಟಪ್", "അക്കൗണ്ട് സെറ്റപ്പ്", "ਖਾਤਾ ਸੈੱਟਅੱਪ", "ଖାତା ସେଟଅପ୍"], ["Mobile number", "मोबाइल नंबर", "मोबाइल क्रमांक", "મોબાઇલ નંબર", "মোবাইল নম্বর", "மொபைல் எண்", "మొబైల్ నంబర్", "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ", "മൊബൈൽ നമ്പർ", "ਮੋਬਾਈਲ ਨੰਬਰ", "ମୋବାଇଲ୍ ନମ୍ବର"], ["Profile photo", "प्रोफ़ाइल फ़ोटो", "प्रोफाइल फोटो", "પ્રોફાઇલ ફોટો", "প্রোফাইল ছবি", "சுயவிவரப் படம்", "ప్రొఫైల్ ఫోటో", "ಪ್ರೊಫೈಲ್ ಫೋಟೋ", "പ്രൊഫൈൽ ഫോട്ടോ", "ਪ੍ਰੋਫਾਈਲ ਫੋਟੋ", "ପ୍ରୋଫାଇଲ୍ ଫଟୋ"], ["Type your city, e.g. Nagpur", "अपना शहर लिखें, जैसे नागपुर", "तुमचे शहर लिहा, उदा. नागपूर", "તમારું શહેર લખો, દા.ત. નાગપુર", "আপনার শহর লিখুন, যেমন নাগপুর", "உங்கள் நகரத்தை உள்ளிடவும், எ.கா. நாக்பூர்", "మీ నగరాన్ని టైప్ చేయండి, ఉదా. నాగ్‌పూర్", "ನಿಮ್ಮ ನಗರವನ್ನು ಟೈಪ್ ಮಾಡಿ, ಉದಾ. ನಾಗ್ಪುರ", "നിങ്ങളുടെ നഗരം ടൈപ്പ് ചെയ്യുക, ഉദാ. നാഗ്പൂർ", "ਆਪਣਾ ਸ਼ਹਿਰ ਲਿਖੋ, ਜਿਵੇਂ ਨਾਗਪੁਰ", "ଆପଣଙ୍କ ସହର ଲେଖନ୍ତୁ, ଯଥା ନାଗପୁର"], ["You are logged out", "आप लॉग आउट हैं", "तुम्ही लॉग आउट आहात", "તમે લોગ આઉટ છો", "আপনি লগ আউট আছেন", "நீங்கள் வெளியேறிவிட்டீர்கள்", "మీరు లాగ్ అవుట్ అయ్యారు", "ನೀವು ಲಾಗ್ ಔಟ್ ಆಗಿದ್ದೀರಿ", "നിങ്ങൾ ലോഗ് ഔട്ട് ചെയ്തു", "ਤੁਸੀਂ ਲਾਗ ਆਊਟ ਹੋ", "ଆପଣ ଲଗ୍ ଆଉଟ୍ ହୋଇଛନ୍ତି"], ["Registered mobile number", "पंजीकृत मोबाइल नंबर", "नोंदणीकृत मोबाइल क्रमांक", "નોંધાયેલ મોબાઇલ નંબર", "নিবন্ধিত মোবাইল নম্বর", "பதிவு செய்த மொபைல் எண்", "నమోదైన మొబైల్ నంబర్", "ನೋಂದಾಯಿತ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ", "രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പർ", "ਰਜਿਸਟਰ ਕੀਤਾ ਮੋਬਾਈਲ ਨੰਬਰ", "ପଞ୍ଜିକୃତ ମୋବାଇଲ୍ ନମ୍ବର"], ["Do you want to logout? Your data will stay saved.", "क्या आप लॉगआउट करना चाहते हैं? आपका डेटा सुरक्षित रहेगा।", "तुम्हाला लॉगआउट करायचे आहे का? तुमचा डेटा जतन राहील.", "શું તમે લોગઆઉટ કરવા માંગો છો? તમારો ડેટા સાચવેલો રહેશે.", "আপনি কি লগআউট করতে চান? আপনার ডেটা সংরক্ষিত থাকবে।", "வெளியேற விரும்புகிறீர்களா? உங்கள் தரவு பாதுகாப்பாக இருக்கும்.", "మీరు లాగ్ అవుట్ చేయాలనుకుంటున్నారా? మీ డేటా భద్రంగా ఉంటుంది.", "ನೀವು ಲಾಗ್ ಔಟ್ ಮಾಡಲು ಬಯಸುವಿರಾ? ನಿಮ್ಮ ಡೇಟಾ ಉಳಿಯುತ್ತದೆ.", "ലോഗ് ഔട്ട് ചെയ്യണോ? നിങ്ങളുടെ ഡാറ്റ സൂക്ഷിക്കപ്പെടും.", "ਕੀ ਤੁਸੀਂ ਲਾਗਆਉਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ? ਤੁਹਾਡਾ ਡਾਟਾ ਸੁਰੱਖਿਅਤ ਰਹੇਗਾ।", "ଆପଣ ଲଗ୍ ଆଉଟ୍ କରିବାକୁ ଚାହାଁନ୍ତି କି? ଆପଣଙ୍କ ତଥ୍ୟ ସୁରକ୍ଷିତ ରହିବ।"], ["This mobile number does not match.", "यह मोबाइल नंबर मेल नहीं खाता।", "हा मोबाइल क्रमांक जुळत नाही.", "આ મોબાઇલ નંબર મેળ ખાતો નથી.", "এই মোবাইল নম্বরটি মেলেনি।", "இந்த மொபைல் எண் பொருந்தவில்லை.", "ఈ మొబైల్ నంబర్ సరిపోలలేదు.", "ಈ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.", "ഈ മൊബൈൽ നമ്പർ പൊരുത്തപ്പെടുന്നില്ല.", "ਇਹ ਮੋਬਾਈਲ ਨੰਬਰ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।", "ଏହି ମୋବାଇଲ୍ ନମ୍ବର ମେଳ ଖାଉନାହିଁ।"], ["Storage is full. Delete some old items and try again.", "स्टोरेज भर गया है। कुछ पुराने सामान हटाकर फिर कोशिश करें।", "साठवण भरली आहे. काही जुन्या वस्तू हटवून पुन्हा प्रयत्न करा.", "સ્ટોરેજ ભરાઈ ગયું છે. કેટલીક જૂની વસ્તુઓ કાઢી નાખીને ફરી પ્રયાસ કરો.", "স্টোরেজ ভরে গেছে। কিছু পুরনো পণ্য মুছে আবার চেষ্টা করুন।", "சேமிப்பிடம் நிரம்பிவிட்டது. சில பழைய பொருட்களை நீக்கிவிட்டு மீண்டும் முயலவும்.", "స్టోరేజ్ నిండిపోయింది. కొన్ని పాత వస్తువులను తొలగించి మళ్లీ ప్రయత్నించండి.", "ಸಂಗ್ರಹಣೆ ತುಂಬಿದೆ. ಕೆಲವು ಹಳೆಯ ವಸ್ತುಗಳನ್ನು ಅಳಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.", "സ്റ്റോറേജ് നിറഞ്ഞു. ചില പഴയ ഇനങ്ങൾ ഇല്ലാതാക്കി വീണ്ടും ശ്രമിക്കുക.", "ਸਟੋਰੇਜ ਭਰ ਗਈ ਹੈ। ਕੁਝ ਪੁਰਾਣੇ ਸਮਾਨ ਹਟਾ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।", "ଷ୍ଟୋରେଜ୍ ପୂର୍ଣ୍ଣ ହୋଇଯାଇଛି। କିଛି ପୁରୁଣା ସାମଗ୍ରୀ ବିଲୋପ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"], ["This photo could not be opened. Please try another.", "यह फ़ोटो नहीं खुल सका। कृपया दूसरी चुनें।", "हा फोटो उघडता आला नाही. कृपया दुसरा निवडा.", "આ ફોટો ખુલી શક્યો નથી. કૃપા કરીને બીજો પસંદ કરો.", "এই ছবিটি খোলা যায়নি। অনুগ্রহ করে অন্যটি বেছে নিন।", "இந்தப் படத்தைத் திறக்க முடியவில்லை. வேறொன்றைத் தேர்ந்தெடுக்கவும்.", "ఈ ఫోటోను తెరవలేకపోయాం. దయచేసి మరొకటి ఎంచుకోండి.", "ಈ ಫೋಟೋ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಬೇರೆಯದನ್ನು ಆರಿಸಿ.", "ഈ ഫോട്ടോ തുറക്കാനായില്ല. മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.", "ਇਹ ਫੋਟੋ ਖੁੱਲ੍ਹ ਨਹੀਂ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਹੋਰ ਚੁਣੋ।", "ଏହି ଫଟୋ ଖୋଲିପାରିଲା ନାହିଁ। ଦୟାକରି ଅନ୍ୟଟି ବାଛନ୍ତୁ।"], ["Reorder", "दोबारा ऑर्डर", "पुन्हा ऑर्डर", "ફરી ઓર્ડર", "আবার অর্ডার", "மீண்டும் ஆர்டர்", "మళ్లీ ఆర్డర్", "ಮರು ಆರ್ಡರ್", "വീണ്ടും ഓർഡർ", "ਦੁਬਾਰਾ ਆਰਡਰ", "ପୁନଃ ଅର୍ଡର"], ["Add photo", "फोटो जोड़ें", "फोटो जोडा", "ફોટો ઉમેરો", "ছবি যোগ করুন", "புகைப்படம் சேர்", "ఫోటో జోడించండి", "ಫೋಟೋ ಸೇರಿಸಿ", "ഫോട്ടോ ചേർക്കുക", "ਫੋਟੋ ਜੋੜੋ", "ଫଟୋ ଯୋଡନ୍ତୁ"], ["Search items...", "सामान खोजें...", "वस्तू शोधा...", "વસ્તુ શોધો...", "পণ্য খুঁজুন...", "பொருளைத் தேடுங்கள்...", "వస్తువు వెతకండి...", "ವಸ್ತು ಹುಡುಕಿ...", "ഇനം തിരയുക...", "ਸਮਾਨ ਖੋਜੋ...", "ସାମଗ୍ରୀ ଖୋଜନ୍ତୁ..."], ["Monthly Sales", "मासिक बिक्री", "मासिक विक्री", "માસિક વેચાણ", "মাসিক বিক্রি", "மாத விற்பனை", "నెలవారీ అమ్మకాలు", "ಮಾಸಿಕ ಮಾರಾಟ", "പ്രതിമാസ വിൽപ്പന", "ਮਹੀਨਾਵਾਰ ਵਿਕਰੀ", "ମାସିକ ବିକ୍ରି"], ["Today's Sale", "आज की बिक्री", "आजची विक्री", "આજનું વેચાણ", "আজকের বিক্রি", "இன்றைய விற்பனை", "నేటి అమ్మకాలు", "ಇಂದಿನ ಮಾರಾಟ", "ഇന്നത്തെ വിൽപ്പന", "ਅੱਜ ਦੀ ਵਿਕਰੀ", "ଆଜିର ବିକ୍ରି"], ["Received", "प्राप्त", "मिळाले", "મળ્યા", "পাওয়া গেছে", "பெறப்பட்டது", "అందింది", "ಸ್ವೀಕರಿಸಿದ್ದು", "ലഭിച്ചത്", "ਪ੍ਰਾਪਤ", "ମିଳିଲା"], ["No items found.", "कोई सामान नहीं मिला।", "कोणतीही वस्तू सापडली नाही.", "કોઈ વસ્તુ મળી નથી.", "কোনো পণ্য পাওয়া যায়নি।", "பொருள் எதுவும் இல்லை.", "వస్తువు ఏదీ కనబడలేదు.", "ಯಾವ ವಸ್ತುವೂ ಕಂಡುಬಂದಿಲ್ಲ.", "ഇനം കണ്ടെത്തിയില്ല.", "ਕੋਈ ਸਮਾਨ ਨਹੀਂ ਮਿਲਿਆ।", "କୌଣସି ସାମଗ୍ରୀ ମିଳିଲା ନାହିଁ।"], ["Total Sales", "कुल बिक्री", "एकूण विक्री", "કુલ વેચાણ", "মোট বিক্রি", "மொத்த விற்பனை", "మొత్తం అమ్మకాలు", "ಒಟ್ಟು ಮಾರಾಟ", "ആകെ വിൽപ്പന", "ਕੁੱਲ ਵਿਕਰੀ", "ମୋଟ ବିକ୍ରି"], ["No payments yet.", "अभी कोई भुगतान नहीं।", "अजून कोणताही भरणा नाही.", "હજી કોઈ ચુકવણી નથી.", "এখনও কোনো পরিশোধ নেই।", "இன்னும் கட்டணம் எதுவும் இல்லை.", "ఇంకా చెల్లింపులు లేవు.", "ಇನ್ನೂ ಯಾವುದೇ ಪಾವತಿ ಇಲ್ಲ.", "ഇതുവരെ പേയ്മെന്റുകളില്ല.", "ਹਾਲੇ ਕੋਈ ਭੁਗਤਾਨ ਨਹੀਂ।", "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଦେୟ ନାହିଁ।"], ["See all", "सभी देखें", "सर्व पहा", "બધા જુઓ", "সব দেখুন", "அனைத்தும்", "అన్నీ చూడండి", "ಎಲ್ಲಾ ನೋಡಿ", "എല്ലാം കാണുക", "ਸਭ ਵੇਖੋ", "ସବୁ ଦେଖନ୍ତୁ"], ["Other items", "अन्य सामान", "इतर वस्तू", "અન્ય વસ્તુઓ", "অন্যান্য পণ্য", "மற்ற பொருட்கள்", "ఇతర వస్తువులు", "ಇತರ ವಸ್ತುಗಳು", "മറ്റ് ഇനങ്ങൾ", "ਹੋਰ ਸਮਾਨ", "ଅନ୍ୟ ସାମଗ୍ରୀ"], ["Notifications", "सूचनाएं", "सूचना", "સૂચનાઓ", "বিজ্ঞপ্তি", "அறிவிப்புகள்", "నోటిఫికేషన్లు", "ಅಧಿಸೂಚನೆಗಳು", "അറിയിപ്പുകൾ", "ਸੂਚਨਾਵਾਂ", "ବିଜ୍ଞପ୍ତି"], ["Notifications are off.", "सूचनाएं बंद हैं।", "सूचना बंद आहेत.", "સૂચનાઓ બંધ છે.", "বিজ্ঞপ্তি বন্ধ আছে।", "அறிவிப்புகள் அணைக்கப்பட்டுள்ளன.", "నోటిఫికేషన్లు ఆఫ్‌లో ఉన్నాయి.", "ಅಧಿಸೂಚನೆಗಳು ಆಫ್ ಆಗಿವೆ.", "അറിയിപ്പുകൾ ഓഫ് ആണ്.", "ਸੂਚਨਾਵਾਂ ਬੰਦ ਹਨ।", "ବିଜ୍ଞପ୍ତି ବନ୍ଦ ଅଛି।"], ["No notifications.", "कोई सूचना नहीं।", "कोणतीही सूचना नाही.", "કોઈ સૂચના નથી.", "কোনো বিজ্ঞপ্তি নেই।", "அறிவிப்புகள் இல்லை.", "నోటిఫికేషన్లు లేవు.", "ಯಾವುದೇ ಅಧಿಸೂಚನೆ ಇಲ್ಲ.", "അറിയിപ്പുകളില്ല.", "ਕੋਈ ਸੂਚਨਾ ਨਹੀਂ।", "କୌଣସି ବିଜ୍ଞପ୍ତି ନାହିଁ।"], ["Dark mode", "डार्क मोड", "डार्क मोड", "ડાર્ક મોડ", "ডার্ক মোড", "டார்க் மோடு", "డార్క్ మోడ్", "ಡಾರ್ಕ್ ಮೋಡ್", "ഡാർക്ക് മോഡ്", "ਡਾਰਕ ਮੋਡ", "ଡାର୍କ ମୋଡ୍"], ["My QR code", "मेरा QR कोड", "माझा QR कोड", "મારો QR કોડ", "আমার QR কোড", "எனது QR குறியீடு", "నా QR కోడ్", "ನನ್ನ QR ಕೋಡ್", "എന്റെ QR കോഡ്", "ਮੇਰਾ QR ਕੋਡ", "ମୋର QR କୋଡ୍"], ["Receive payment", "भुगतान प्राप्त करें", "भरणा स्वीकारा", "ચુકવણી મેળવો", "পেমেন্ট নিন", "பணம் பெறு", "చెల్లింపు స్వీకరించండి", "ಪಾವತಿ ಸ್ವೀಕರಿಸಿ", "പേയ്മെന്റ് സ്വീകരിക്കുക", "ਭੁਗਤਾਨ ਲਓ", "ଦେୟ ଗ୍ରହଣ କରନ୍ତୁ"], ["Amount", "राशि", "रक्कम", "રકમ", "টাকার পরিমাণ", "தொகை", "మొత్తం", "ಮೊತ್ತ", "തുക", "ਰਕਮ", "ରାଶି"], ["Customer name", "ग्राहक का नाम", "ग्राहकाचे नाव", "ગ્રાહકનું નામ", "গ্রাহকের নাম", "வாடிக்கையாளர் பெயர்", "కస్టమర్ పేరు", "ಗ್ರಾಹಕರ ಹೆಸರು", "ഉപഭോക്താവിന്റെ പേര്", "ਗਾਹਕ ਦਾ ਨਾਮ", "ଗ୍ରାହକଙ୍କ ନାମ"], ["Scan to pay", "भुगतान के लिए स्कैन करें", "भरण्यासाठी स्कॅन करा", "ચૂકવવા સ્કેન કરો", "পেমেন্টের জন্য স্ক্যান করুন", "செலுத்த ஸ்கேன் செய்யவும்", "చెల్లించడానికి స్కాన్ చేయండి", "ಪಾವತಿಸಲು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ", "പണമടയ്ക്കാൻ സ്കാൻ ചെയ്യുക", "ਭੁਗਤਾਨ ਲਈ ਸਕੈਨ ਕਰੋ", "ଦେବା ପାଇଁ ସ୍କାନ୍ କରନ୍ତୁ"], ["Payment received", "भुगतान मिल गया", "भरणा मिळाला", "ચુકવણી મળી", "পেমেন্ট পেয়েছি", "பணம் வந்தது", "చెల్లింపు అందింది", "ಪಾವತಿ ಬಂದಿದೆ", "പേയ്മെന്റ് ലഭിച്ചു", "ਭੁਗਤਾਨ ਮਿਲ ਗਿਆ", "ଦେୟ ମିଳିଲା"], ["Add your UPI ID or QR code in Account first.", "पहले अकाउंट में अपना UPI ID या QR कोड जोड़ें।", "आधी खात्यात तुमचा UPI ID किंवा QR कोड जोडा.", "પહેલા ખાતામાં તમારો UPI ID અથવા QR કોડ ઉમેરો.", "আগে অ্যাকাউন্টে আপনার UPI ID বা QR কোড যোগ করুন।", "முதலில் கணக்கில் உங்கள் UPI ID அல்லது QR குறியீட்டைச் சேர்க்கவும்.", "ముందుగా ఖాతాలో మీ UPI ID లేదా QR కోడ్ జోడించండి.", "ಮೊದಲು ಖಾತೆಯಲ್ಲಿ ನಿಮ್ಮ UPI ID ಅಥವಾ QR ಕೋಡ್ ಸೇರಿಸಿ.", "ആദ്യം അക്കൗണ്ടിൽ നിങ്ങളുടെ UPI ID അല്ലെങ്കിൽ QR കോഡ് ചേർക്കുക.", "ਪਹਿਲਾਂ ਖਾਤੇ ਵਿੱਚ ਆਪਣਾ UPI ID ਜਾਂ QR ਕੋਡ ਜੋੜੋ।", "ପ୍ରଥମେ ଖାତାରେ ଆପଣଙ୍କ UPI ID ବା QR କୋଡ୍ ଯୋଡନ୍ତୁ।"], ["Walk-in customer", "सामान्य ग्राहक", "थेट ग्राहक", "સામાન્ય ગ્રાહક", "সাধারণ গ্রাহক", "நேரடி வாடிக்கையாளர்", "వాక్-ఇన్ కస్టమర్", "ಸಾಮಾನ್ಯ ಗ್ರಾಹಕ", "നേരിട്ടുള്ള ഉപഭോക്താവ്", "ਆਮ ਗਾਹਕ", "ସାଧାରଣ ଗ୍ରାହକ"], ["Well done! Today's task is done.", "शाबाश! आज का काम पूरा हो गया।", "शाबास! आजचे काम पूर्ण झाले.", "શાબાશ! આજનું કામ પૂરું થયું.", "চমৎকার! আজকের কাজ শেষ।", "நன்று! இன்றைய பணி முடிந்தது.", "బాగుంది! ఈ రోజు పని పూర్తయింది.", "ಭೇಷ್! ಇಂದಿನ ಕೆಲಸ ಮುಗಿದಿದೆ.", "നന്നായി! ഇന്നത്തെ ജോലി കഴിഞ്ഞു.", "ਸ਼ਾਬਾਸ਼! ਅੱਜ ਦਾ ਕੰਮ ਪੂਰਾ ਹੋ ਗਿਆ।", "ବାହ୍! ଆଜିର କାମ ସରିଲା।"], ["Voice search is not supported here.", "यहाँ आवाज़ से खोज उपलब्ध नहीं है।", "येथे आवाजाने शोध उपलब्ध नाही.", "અહીં અવાજથી શોધ ઉપલબ્ધ નથી.", "এখানে ভয়েস সার্চ সমর্থিত নয়।", "இங்கே குரல் தேடல் ஆதரிக்கப்படவில்லை.", "ఇక్కడ వాయిస్ సెర్చ్ అందుబాటులో లేదు.", "ಇಲ್ಲಿ ಧ್ವನಿ ಹುಡುಕಾಟ ಲಭ್ಯವಿಲ್ಲ.", "ഇവിടെ വോയ്സ് സെർച്ച് ലഭ്യമല്ല.", "ਇੱਥੇ ਆਵਾਜ਼ ਨਾਲ ਖੋਜ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।", "ଏଠାରେ ଭଏସ୍ ସର୍ଚ୍ଚ ଉପଲବ୍ଧ ନାହିଁ।"], ["Mobile number or email", "मोबाइल नंबर या ईमेल", "मोबाइल नंबर किंवा ईमेल", "મોબાઇલ નંબર અથવા ઇમેઇલ", "মোবাইল নম্বর বা ইমেইল", "மொபைல் எண் அல்லது மின்னஞ்சல்", "మొబైల్ నంబర్ లేదా ఇమెయిల్", "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಥವಾ ಇಮೇಲ್", "മൊബൈൽ നമ്പർ അല്ലെങ്കിൽ ഇമെയിൽ", "ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂ ਈਮੇਲ", "ମୋବାଇଲ୍ ନମ୍ବର ବା ଇମେଲ୍"], ["Password", "पासवर्ड", "पासवर्ड", "પાસવર્ડ", "পাসওয়ার্ড", "கடவுச்சொல்", "పాస్‌వర్డ్", "ಪಾಸ್‌ವರ್ಡ್", "പാസ്‌വേഡ്", "ਪਾਸਵਰਡ", "ପାସ୍‌ୱାର୍ଡ"], ["Confirm password", "पासवर्ड की पुष्टि करें", "पासवर्डची पुष्टी करा", "પાસવર્ડની પુષ્ટિ કરો", "পাসওয়ার্ড নিশ্চিত করুন", "கடவுச்சொல்லை உறுதிப்படுத்துக", "పాస్‌వర్డ్ నిర్ధారించండి", "ಪಾಸ್‌ವರ್ಡ್ ಖಚಿತಪಡಿಸಿ", "പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക", "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ", "ପାସ୍‌ୱାର୍ଡ ନିଶ୍ଚିତ କରନ୍ତୁ"], ["Create an account", "खाता बनाएं", "खाते तयार करा", "ખાતું બનાવો", "অ্যাকাউন্ট তৈরি করুন", "கணக்கை உருவாக்குங்கள்", "ఖాతా సృష్టించండి", "ಖಾತೆ ರಚಿಸಿ", "അക്കൗണ്ട് ഉണ്ടാക്കുക", "ਖਾਤਾ ਬਣਾਓ", "ଖାତା ତିଆରି କରନ୍ତୁ"], ["Create account", "खाता बनाएं", "खाते तयार करा", "ખાતું બનાવો", "অ্যাকাউন্ট তৈরি করুন", "கணக்கை உருவாக்குங்கள்", "ఖాతా సృష్టించండి", "ಖಾತೆ ರಚಿಸಿ", "അക്കൗണ്ട് ഉണ്ടാക്കുക", "ਖਾਤਾ ਬਣਾਓ", "ଖାତା ତିଆରି କରନ୍ତୁ"], ["I already have an account", "मेरे पास पहले से खाता है", "माझे आधीच खाते आहे", "મારી પાસે પહેલેથી ખાતું છે", "আমার ইতিমধ্যে অ্যাকাউন্ট আছে", "என்னிடம் ஏற்கனவே கணக்கு உள்ளது", "నాకు ఇప్పటికే ఖాతా ఉంది", "ನನಗೆ ಈಗಾಗಲೇ ಖಾತೆ ಇದೆ", "എനിക്ക് ഇതിനകം അക്കൗണ്ട് ഉണ്ട്", "ਮੇਰਾ ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ", "ମୋର ଆଗରୁ ଖାତା ଅଛି"], ["Sign up with Google", "Google से साइन अप करें", "Google सह साइन अप करा", "Google સાથે સાઇન અપ કરો", "Google দিয়ে সাইন আপ করুন", "Google மூலம் பதிவு செய்யுங்கள்", "Googleతో సైన్ అప్ చేయండి", "Google ನೊಂದಿಗೆ ಸೈನ್ ಅಪ್ ಮಾಡಿ", "Google ഉപയോഗിച്ച് സൈൻ അപ്പ് ചെയ്യുക", "Google ਨਾਲ ਸਾਈਨ ਅੱਪ ਕਰੋ", "Google ସହ ସାଇନ୍ ଅପ୍ କରନ୍ତୁ"], ["or", "या", "किंवा", "અથવા", "অথবা", "அல்லது", "లేదా", "ಅಥವಾ", "അല്ലെങ്കിൽ", "ਜਾਂ", "କିମ୍ବା"], ["No account found. Please create an account.", "खाता नहीं मिला। कृपया खाता बनाएं।", "खाते सापडले नाही. कृपया खाते तयार करा.", "ખાતું મળ્યું નથી. કૃપા કરી ખાતું બનાવો.", "অ্যাকাউন্ট পাওয়া যায়নি। অনুগ্রহ করে অ্যাকাউন্ট তৈরি করুন।", "கணக்கு கிடைக்கவில்லை. கணக்கை உருவாக்கவும்.", "ఖాతా కనబడలేదు. దయచేసి ఖాతా సృష్టించండి.", "ಖಾತೆ ಸಿಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಖಾತೆ ರಚಿಸಿ.", "അക്കൗണ്ട് കണ്ടെത്തിയില്ല. ദയവായി അക്കൗണ്ട് ഉണ്ടാക്കുക.", "ਖਾਤਾ ਨਹੀਂ ਮਿਲਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਖਾਤਾ ਬਣਾਓ।", "ଖାତା ମିଳିଲା ନାହିଁ। ଦୟାକରି ଖାତା ତିଆରି କରନ୍ତୁ।"], ["Wrong password.", "गलत पासवर्ड।", "चुकीचा पासवर्ड.", "ખોટો પાસવર્ડ.", "ভুল পাসওয়ার্ড।", "தவறான கடவுச்சொல்.", "తప్పు పాస్‌వర్డ్.", "ತಪ್ಪು ಪಾಸ್‌ವರ್ಡ್.", "തെറ്റായ പാസ്‌വേഡ്.", "ਗਲਤ ਪਾਸਵਰਡ।", "ଭୁଲ ପାସ୍‌ୱାର୍ଡ।"], ["Enter a 10-digit mobile number or a valid email.", "10 अंकों का मोबाइल नंबर या सही ईमेल लिखें।", "10 अंकी मोबाइल नंबर किंवा योग्य ईमेल टाका.", "10 અંકનો મોબાઇલ નંબર અથવા સાચો ઇમેઇલ લખો.", "১০ সংখ্যার মোবাইল নম্বর বা সঠিক ইমেইল দিন।", "10 இலக்க மொபைல் எண் அல்லது சரியான மின்னஞ்சலை உள்ளிடவும்.", "10 అంకెల మొబైల్ నంబర్ లేదా సరైన ఇమెయిల్ ఇవ్వండి.", "10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಥವಾ ಸರಿಯಾದ ಇಮೇಲ್ ನಮೂದಿಸಿ.", "10 അക്ക മൊബൈൽ നമ്പറോ ശരിയായ ഇമെയിലോ നൽകുക.", "10 ਅੰਕਾਂ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂ ਸਹੀ ਈਮੇਲ ਲਿਖੋ।", "୧୦ ଅଙ୍କର ମୋବାଇଲ୍ ନମ୍ବର ବା ସଠିକ୍ ଇମେଲ୍ ଲେଖନ୍ତୁ।"], ["Password must be at least 6 characters.", "पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।", "पासवर्ड किमान 6 अक्षरांचा असावा.", "પાસવર્ડ ઓછામાં ઓછો 6 અક્ષરનો હોવો જોઈએ.", "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।", "கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.", "పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి.", "ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳಿರಬೇಕು.", "പാസ്‌വേഡിൽ കുറഞ്ഞത് 6 അക്ഷരങ്ങൾ വേണം.", "ਪਾਸਵਰਡ ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।", "ପାସ୍‌ୱାର୍ଡ କମ୍ ସେ କମ୍ ୬ ଅକ୍ଷରର ହେବା ଉଚିତ।"], ["Passwords do not match.", "पासवर्ड मेल नहीं खाते।", "पासवर्ड जुळत नाहीत.", "પાસવર્ડ મેળ ખાતા નથી.", "পাসওয়ার্ড মেলেনি।", "கடவுச்சொற்கள் பொருந்தவில்லை.", "పాస్‌వర్డ్‌లు సరిపోలలేదు.", "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.", "പാസ്‌വേഡുകൾ പൊരുത്തപ്പെടുന്നില്ല.", "ਪਾਸਵਰਡ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।", "ପାସ୍‌ୱାର୍ଡ ମେଳ ଖାଉନାହିଁ।"], ["This account already exists. Please login.", "यह खाता पहले से मौजूद है। कृपया लॉगिन करें।", "हे खाते आधीच अस्तित्वात आहे. कृपया लॉगिन करा.", "આ ખાતું પહેલેથી છે. કૃપા કરી લૉગિન કરો.", "এই অ্যাকাউন্ট আগে থেকেই আছে। অনুগ্রহ করে লগইন করুন।", "இந்தக் கணக்கு ஏற்கனவே உள்ளது. உள்நுழையவும்.", "ఈ ఖాతా ఇప్పటికే ఉంది. దయచేసి లాగిన్ అవ్వండి.", "ಈ ಖಾತೆ ಈಗಾಗಲೇ ಇದೆ. ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಮಾಡಿ.", "ഈ അക്കൗണ്ട് ഇതിനകം ഉണ്ട്. ദയവായി ലോഗിൻ ചെയ്യുക.", "ਇਹ ਖਾਤਾ ਪਹਿਲਾਂ ਤੋਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਲਾਗਇਨ ਕਰੋ।", "ଏହି ଖାତା ଆଗରୁ ଅଛି। ଦୟାକରି ଲଗ୍ଇନ୍ କରନ୍ତୁ।"], ["Google sign-in is not set up yet.", "Google साइन-इन अभी सेट नहीं है।", "Google साइन-इन अजून सेट केलेले नाही.", "Google સાઇન-ઇન હજી સેટ નથી.", "Google সাইন-ইন এখনও সেট করা হয়নি।", "Google உள்நுழைவு இன்னும் அமைக்கப்படவில்லை.", "Google సైన్-ఇన్ ఇంకా సెటప్ కాలేదు.", "Google ಸೈನ್-ಇನ್ ಇನ್ನೂ ಸೆಟ್ ಆಗಿಲ್ಲ.", "Google സൈൻ-ഇൻ ഇതുവരെ സജ്ജീകരിച്ചിട്ടില്ല.", "Google ਸਾਈਨ-ਇਨ ਹਾਲੇ ਸੈੱਟ ਨਹੀਂ ਹੈ।", "Google ସାଇନ୍-ଇନ୍ ଏପର୍ଯ୍ୟନ୍ତ ସେଟ୍ ହୋଇନାହିଁ।"], ["Google sign-in failed. Please try again.", "Google साइन-इन नहीं हो सका। फिर कोशिश करें।", "Google साइन-इन अयशस्वी. पुन्हा प्रयत्न करा.", "Google સાઇન-ઇન નિષ્ફળ. ફરી પ્રયાસ કરો.", "Google সাইন-ইন ব্যর্থ। আবার চেষ্টা করুন।", "Google உள்நுழைவு தோல்வி. மீண்டும் முயலவும்.", "Google సైన్-ఇన్ విఫలమైంది. మళ్లీ ప్రయత్నించండి.", "Google ಸೈನ್-ಇನ್ ವಿಫಲವಾಯಿತು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.", "Google സൈൻ-ഇൻ പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക.", "Google ਸਾਈਨ-ਇਨ ਅਸਫਲ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।", "Google ସାଇନ୍-ଇନ୍ ବିଫଳ। ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ।"], ["Take a photo", "फोटो खींचें", "फोटो काढा", "ફોટો પાડો", "ছবি তুলুন", "புகைப்படம் எடு", "ఫోటో తీయండి", "ಫೋಟೋ ತೆಗೆಯಿರಿ", "ഫോട്ടോ എടുക്കുക", "ਫੋਟੋ ਖਿੱਚੋ", "ଫଟୋ ଉଠାନ୍ତୁ"], ["Upload from gallery", "गैलरी से अपलोड करें", "गॅलरीतून अपलोड करा", "ગેલેરીમાંથી અપલોડ કરો", "গ্যালারি থেকে আপলোড করুন", "கேலரியிலிருந்து பதிவேற்றவும்", "గ్యాలరీ నుండి అప్‌లోడ్ చేయండి", "ಗ್ಯಾಲರಿಯಿಂದ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ", "ഗാലറിയിൽ നിന്ന് അപ്‌ലോഡ് ചെയ്യുക", "ਗੈਲਰੀ ਤੋਂ ਅੱਪਲੋਡ ਕਰੋ", "ଗ୍ୟାଲେରୀରୁ ଅପଲୋଡ୍ କରନ୍ତୁ"]];
     const TR = {};
     LANGS.slice(1).forEach((l, i) => {
       TR[l[0]] = {};
@@ -2851,6 +3111,7 @@ var qrcode = function() {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
       if (id === 'home') refresh();
+      if (id === 'sales') showSalesTab();
       document.getElementById(id).classList.add('active');
       button.classList.add('active');
     }
@@ -2984,6 +3245,7 @@ var qrcode = function() {
       updateBell();
       showShelves();
       showBorrows();
+      showSalesTab();
     }
 
     // One customer = one contact number, so repeat visits stay together.
@@ -3022,7 +3284,7 @@ var qrcode = function() {
           card.append(qty);
           card.onclick = () => {
             openTask(i);
-            productBack.onclick = () => document.querySelector('nav button:nth-child(2)').click();
+            productBack.onclick = () => document.querySelector('nav button:nth-child(3)').click();
           };
           return card;
     }
@@ -3088,12 +3350,23 @@ var qrcode = function() {
         allPaid += sums.paid;
         const row = document.createElement('button');
         row.className = 'row person';
-        const name = document.createElement('span');
-        name.textContent = list[list.length - 1].person;
+        const person = list[list.length - 1].person || '?';
+        const av = document.createElement('span');
+        av.className = 'av';
+        av.textContent = person.trim().charAt(0).toUpperCase();
+        const info = document.createElement('span');
+        info.className = 'pt';
+        const name = document.createElement('b');
+        name.textContent = person;
+        const owed = balance(key, list).due;
+        const state = document.createElement('small');
+        state.textContent = owed > 0 ? t('Pending') : t('Paid');
+        state.className = owed > 0 ? 'bad' : 'good';
+        info.append(name, state);
         const total = document.createElement('span');
-        total.className = 'amount';
-        total.textContent = '₹' + balance(key, list).due;
-        row.append(name, total);
+        total.className = 'amount ' + (owed > 0 ? 'bad' : 'good');
+        total.textContent = '₹' + owed;
+        row.append(av, info, total);
         row.dataset.search = list.map(e => e.person + ' ' + (e.phone || '')).join(' ').toLowerCase();
         row.onclick = () => openCustomer(key);
         box.append(row);
@@ -3125,7 +3398,7 @@ var qrcode = function() {
     function openCustomer(key) {
       const all = load('borrows');
       const mine = all.filter(e => customerKey(e) === key);
-      if (!mine.length) { document.querySelector('nav button:nth-child(3)').click(); return; }
+      if (!mine.length) { document.querySelector('nav button:nth-child(4)').click(); return; }
       const last = mine[mine.length - 1];
       const sums = balance(key, mine);
       detailInfo.textContent = [
@@ -3148,6 +3421,7 @@ var qrcode = function() {
         const date = [today.getFullYear(), today.getMonth() + 1, today.getDate()].map(n => String(n).padStart(2, '0')).join('-');
         store('payments', [...load('payments'), { key: key, amount: Number(payAmount.value), method: payMethod.value, date: date }]);
         refresh();
+        sbSpeak(Number(payAmount.value));
         openCustomer(key);
       };
       const box = document.getElementById('detailList');
@@ -3221,6 +3495,19 @@ var qrcode = function() {
       viewer.hidden = false;
     }
 
+    // Money still to collect from all borrow customers.
+    function pendingTotal() {
+      const groups = new Map();
+      load('borrows').forEach(e => {
+        const key = customerKey(e);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(e);
+      });
+      let due = 0;
+      groups.forEach((list, key) => { due += balance(key, list).due; });
+      return round(due);
+    }
+
     function showItems() {
       const box = document.getElementById('itemList');
       const list = load('items');
@@ -3239,6 +3526,18 @@ var qrcode = function() {
       monthSale.textContent = '₹' + round(salesOf('month').reduce((a, p) => a + p.amount, 0));
       daySale.textContent = '₹' + round(salesOf('day').reduce((a, p) => a + p.amount, 0));
       totalSale.textContent = '₹' + round(salesOf('total').reduce((a, p) => a + p.amount, 0));
+      pendingSale.textContent = '₹' + pendingTotal();
+
+      // Hygiene pie: how many items are fresh, expiring in 0-2 days, or already expired.
+      let hf = 0, hs = 0, he = 0;
+      list.forEach(e => { const d = daysLeft(e.date); if (d < 0) he++; else if (d <= 2) hs++; else hf++; });
+      const ht = hf + hs + he;
+      hygFresh.textContent = hf; hygSoon.textContent = hs; hygExp.textContent = he;
+      hygScore.textContent = ht ? Math.round(hf * 100 / ht) + '%' : '–';
+      const pf = ht ? hf * 100 / ht : 0, ps = ht ? pf + hs * 100 / ht : 0;
+      hygDonut.style.background = ht
+        ? 'conic-gradient(#22c55e 0 ' + pf + '%, #f59e0b ' + pf + '% ' + ps + '%, #ef4444 ' + ps + '% 100%)'
+        : 'var(--line)';
 
       // While searching, show every matching item instead of the sales and task lists.
       const word = homeSearch.value.trim().toLowerCase();
@@ -3261,7 +3560,7 @@ var qrcode = function() {
         name.textContent = e.name;
         const status = document.createElement('small');
         status.textContent = d > 2 ? d + ' ' + t('day(s) left') : t(d < 0 ? 'Expired' : d === 0 ? 'Expires today' : d === 1 ? 'Expires tomorrow' : 'Expires day after tomorrow');
-        if (d > 0) status.style.color = '#e8590c';
+        status.className = 'sbadge ' + (d <= 0 ? 'red' : d === 1 ? 'orange' : d === 2 ? 'yellow' : 'ok');
         const qty = document.createElement('span');
         qty.className = 'q';
         qty.textContent = t('Qty') + ': ' + (e.qty || '-');
@@ -3337,6 +3636,86 @@ var qrcode = function() {
       });
       openForm('salesPage');
       window.scrollTo(0, 0);
+    }
+
+
+    // ---------- Sales tab + soundbox voice ----------
+    const SB_SAY = {
+      en: '{n} rupees received', hi: '{n} रुपये प्राप्त हुए', mr: '{n} रुपये मिळाले', gu: '{n} રૂપિયા મળ્યા',
+      bn: '{n} টাকা পাওয়া গেছে', ta: '{n} ரூபாய் பெறப்பட்டது', te: '{n} రూపాయలు అందాయి', kn: '{n} ರೂಪಾಯಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ',
+      ml: '{n} രൂപ ലഭിച്ചു', pa: '{n} ਰੁਪਏ ਪ੍ਰਾਪਤ ਹੋਏ', or: '{n} ଟଙ୍କା ମିଳିଲା'
+    };
+    function sbOn() { try { return localStorage.getItem('soundbox') !== '0'; } catch (e) { return true; } }
+    function sbSet(on) { try { localStorage.setItem('soundbox', on ? '1' : '0'); } catch (e) {} }
+    let sbAudio = null;
+    function sbChime() {
+      try {
+        sbAudio = sbAudio || new (window.AudioContext || window.webkitAudioContext)();
+        const t0 = sbAudio.currentTime;
+        [880, 1175].forEach((f, i) => {
+          const o = sbAudio.createOscillator(), g = sbAudio.createGain();
+          o.type = 'sine'; o.frequency.value = f;
+          g.gain.setValueAtTime(0.0001, t0 + i * 0.16);
+          g.gain.exponentialRampToValueAtTime(0.25, t0 + i * 0.16 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.16 + 0.22);
+          o.connect(g); g.connect(sbAudio.destination);
+          o.start(t0 + i * 0.16); o.stop(t0 + i * 0.16 + 0.24);
+        });
+      } catch (e) {}
+    }
+    // Says "200 rupees received" in the app language. force = used by the Test button.
+    function sbSpeak(amount, force) {
+      if (!force && !sbOn()) return;
+      const n = String(Math.round(Number(amount) * 100) / 100);
+      sbChime();
+      if (!('speechSynthesis' in window)) return;
+      let code = (LANGS.find(l => l[0] === lang) || LANGS[0])[2], say = SB_SAY[lang] || SB_SAY.en;
+      const voices = speechSynthesis.getVoices();
+      const have = v => voices.some(x => x.lang.replace('_', '-').toLowerCase().startsWith(v));
+      if (voices.length && !have(code.slice(0, 2).toLowerCase())) { code = 'en-IN'; say = SB_SAY.en; }
+      const u = new SpeechSynthesisUtterance(say.replace('{n}', n));
+      u.lang = code; u.rate = 0.92; u.volume = 1;
+      const v = voices.find(x => x.lang.replace('_', '-').toLowerCase() === code.toLowerCase()) || voices.find(x => x.lang.replace('_', '-').toLowerCase().startsWith(code.slice(0, 2).toLowerCase()));
+      if (v) u.voice = v;
+      setTimeout(() => { try { speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }, 380);
+    }
+    if ('speechSynthesis' in window) { try { speechSynthesis.getVoices(); } catch (e) {} }
+
+    function showSalesTab() {
+      if (!document.getElementById('sales')) return;
+      const sbt = document.getElementById('sbToggle'); if (sbt) sbt.checked = sbOn();
+      const all = salesOf('total');
+      const sum = l => round(l.reduce((a, p) => a + p.amount, 0));
+      const today = salesOf('day');
+      sTodayAmt.textContent = '₹' + sum(today);
+      sTodayCnt.textContent = today.length + ' ' + t(today.length === 1 ? 'payment' : 'payments');
+      sMonthAmt.textContent = '₹' + sum(salesOf('month'));
+      sTotalAmt.textContent = '₹' + sum(all);
+      salesHist.textContent = all.length ? '' : t('No payments yet.');
+      const now = new Date(), pad = n => String(n).padStart(2, '0');
+      const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      const todayIso = iso(now), yest = new Date(now); yest.setDate(now.getDate() - 1);
+      const groups = {};
+      all.forEach(p => { (groups[p.date || ''] = groups[p.date || ''] || []).push(p); });
+      Object.keys(groups).sort().reverse().forEach(d => {
+        const g = document.createElement('div'); g.className = 'hgroup';
+        const head = document.createElement('div'); head.className = 'hghead';
+        const lab = document.createElement('span');
+        lab.textContent = d === todayIso ? t('Today') : d === iso(yest) ? t('Yesterday') : showDate(d);
+        const tot = document.createElement('b'); tot.textContent = '₹' + sum(groups[d]);
+        head.append(lab, tot); g.append(head);
+        groups[d].forEach(p => {
+          const row = document.createElement('div'); row.className = 'hrow';
+          const av = document.createElement('div'); av.className = 'hav'; av.textContent = (p.name || '?').trim().charAt(0).toUpperCase();
+          const who = document.createElement('div'); who.className = 'hwho';
+          const nm = document.createElement('b'); nm.textContent = p.name;
+          const sm = document.createElement('small'); sm.textContent = t(p.method);
+          who.append(nm, sm);
+          const amt = document.createElement('span'); amt.className = 'hamt'; amt.textContent = '+₹' + round(p.amount);
+          row.append(av, who, amt); g.append(row);
+        });
+        salesHist.append(g);
+      });
     }
 
     function deleteItem(i) {
@@ -3512,7 +3891,7 @@ var qrcode = function() {
       }]);
       event.target.reset();
       refresh();
-      document.querySelector('nav button:nth-child(3)').click();
+      document.querySelector('nav button:nth-child(4)').click();
     }
 
     // Show dates as dd/mm/yyyy and open the calendar when the box is tapped.
@@ -3683,7 +4062,7 @@ var qrcode = function() {
     }
 
     function showAccount() {
-      document.querySelector('nav button:nth-child(4)').click();
+      document.querySelector('nav button:nth-child(5)').click();
     }
 
     const ACCOUNT_FIELDS = [
@@ -3804,7 +4183,9 @@ var qrcode = function() {
       const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-');
       store('payments', [...load('payments'), { key: '__walkin__', name: recvName.value.trim(), amount: Number(recvAmount.value), method: 'Online', date: date }]);
       refresh();
-      openSales('day');
+      sbSpeak(Number(recvAmount.value));
+      document.querySelector('nav button:nth-child(2)').click();
+      window.scrollTo(0, 0);
     }
 
     function editField(key, row) {
@@ -3892,8 +4273,10 @@ var qrcode = function() {
       localStorage.setItem('dark', on ? 'on' : 'off');
       document.body.classList.toggle('dark', on);
       darkSwitch.checked = on;
+      document.querySelector('meta[name=theme-color]').content = on ? '#111b21' : '#ffffff';
     }
     document.body.classList.toggle('dark', localStorage.getItem('dark') === 'on');
+    document.querySelector('meta[name=theme-color]').content = localStorage.getItem('dark') === 'on' ? '#111b21' : '#ffffff';
     darkSwitch.checked = localStorage.getItem('dark') === 'on';
 
     function notifyOn() { return localStorage.getItem('notify') !== 'off'; }
@@ -3925,7 +4308,7 @@ var qrcode = function() {
         name.textContent = e.name + (e.qty ? ' (' + t('Qty') + ': ' + e.qty + ')' : '');
         const status = document.createElement('small');
         status.textContent = t(d < 0 ? 'Expired' : d === 0 ? 'Expires today' : d === 1 ? 'Expires tomorrow' : 'Expires day after tomorrow');
-        if (d > 0) status.style.color = '#e8590c';
+        status.className = 'sbadge ' + (d <= 0 ? 'red' : d === 1 ? 'orange' : d === 2 ? 'yellow' : 'ok');
         text.append(name, status);
         row.append(text);
         noticeList.append(row);
@@ -4154,7 +4537,7 @@ var qrcode = function() {
       startSession(account);
     }
 
-    document.querySelector('nav button:nth-child(4)').addEventListener('click', fillAccount);
+    document.querySelector('nav button:nth-child(5)').addEventListener('click', fillAccount);
 
     // City list for the "City, State" box.
     const places = "Abhayapuri, Assam|Achabbal, Jammu & Kashmir|Achhnera, Uttar Pradesh|Adalaj, Gujarat|Adari, Uttar Pradesh|Adilabad, Telangana|Adityana, Gujarat|Adoni, Andhra Pradesh|Adoor, Kerala|Agartala, Tripura|Agra, Uttar Pradesh|Ahiwara, Chhattisgarh|Ahmedabad, Gujarat|Ahmedgarh, Punjab|Ahmednagar, Maharashtra|Aizawl, Mizoram|Ajmer, Rajasthan|Akaltara, Chhattisgarh|Akathiyoor, Kerala|Akhnoor, Jammu & Kashmir|Akola, Maharashtra|Alang, Gujarat|Alappuzha, Kerala|Aldona, Goa|Aligarh, Uttar Pradesh|Alipurduar, West Bengal|Allahabad, Uttar Pradesh|Almora, Uttarakhand|Along, Arunachal Pradesh|Alwar, Rajasthan|Amadalavalasa, Andhra Pradesh|Amalapuram, Andhra Pradesh|Amarpur, Bihar|Ambagarh Chowki, Chhattisgarh|Ambaji, Gujarat|Ambala, Haryana|Ambaliyasan, Gujarat|Ambikapur, Chhattisgarh|Amguri, Assam|Amlabad, Jharkhand|Amli, Dadra & Nagar Haveli and Daman & Diu|Amravati, Maharashtra|Amreli, Gujarat|Amritsar, Punjab|Amroha, Uttar Pradesh|Anakapalle, Andhra Pradesh|Anand, Gujarat|Anandapur, Odisha|Anandnagaar, Assam|Anantapur, Andhra Pradesh|Anantnag, Jammu & Kashmir|Ancharakandy, Kerala|Andada, Gujarat|Anjar, Gujarat|Anklav, Gujarat|Ankleshwar, Gujarat|Antaliya, Gujarat|Anugul, Odisha|Ara, Jharkhand|Arakkonam, Tamil Nadu|Arambagh, West Bengal|Arambhada, Gujarat|Arang, Chhattisgarh|Araria, Bihar|Arasikere, Karnataka|Arcot, Tamil Nadu|Areraj, Bihar|Arki, Himachal Pradesh|Arnia, Jammu & Kashmir|Aroor, Kerala|Arrah, Bihar|Aruppukkottai, Tamil Nadu|Asankhurd, Haryana|Asansol, West Bengal|Asarganj, Bihar|Ashok Nagar, Madhya Pradesh|Ashtamichira, Kerala|Asika, Odisha|Asola, Delhi|Assandh, Haryana|Ateli, Haryana|Attingal, Kerala|Atul, Gujarat|Aurangabad, Bihar|Aurangabad, Maharashtra|Avinissery, Kerala|Awantipora, Jammu & Kashmir|Azamgarh, Uttar Pradesh|Babiyal, Haryana|Baddi, Himachal Pradesh|Bade Bacheli, Chhattisgarh|Badepalle, Telangana|Badharghat, Tripura|Bagaha, Bihar|Bahadurganj, Bihar|Bahadurgarh, Haryana|Baharampur, West Bengal|Bahraich, Uttar Pradesh|Bairgania, Bihar|Bakhtiarpur, Bihar|Balaghat, Madhya Pradesh|Balangir, Odisha|Balasore, Odisha|Baleshwar, Odisha|Bali, Rajasthan|Ballabhgarh, Haryana|Ballia, Uttar Pradesh|Bally, West Bengal|Balod, Chhattisgarh|Baloda Bazar, Chhattisgarh|Balrampur, Uttar Pradesh|Balurghat, West Bengal|Bamra, Odisha|Banda, Uttar Pradesh|Bandikui, Rajasthan|Bandipore, Jammu & Kashmir|Bangalore, Karnataka|Banganapalle, Andhra Pradesh|Banka, Bihar|Bankura, West Bengal|Banmankhi Bazar, Bihar|Banswara, Rajasthan|Bapatla, Andhra Pradesh|Barahiya, Bihar|Barakar, West Bengal|Baramati, Maharashtra|Baramula, Jammu & Kashmir|Baran, Rajasthan|Barasat, West Bengal|Barauli, Bihar|Barbigha, Bihar|Barbil, Odisha|Bardhaman, West Bengal|Bareilly, Uttar Pradesh|Bargarh, Odisha|Barh, Bihar|Baripada, Odisha|Barmer, Rajasthan|Barnala, Punjab|Barpeta Road, Assam|Barpeta, Assam|Barughutu, Jharkhand|Barwala, Haryana|Basudebpur, Odisha|Batala, Punjab|Bathinda, Punjab|Bazpur, Uttarakhand|Begusarai, Bihar|Behea, Bihar|Belgaum, Karnataka|Bellampalle, Telangana|Bellary, Karnataka|Belpahar, Odisha|Bemetra, Chhattisgarh|Bethamcherla, Andhra Pradesh|Bettiah, Bihar|Betul, Madhya Pradesh|Bhabua, Bihar|Bhadrachalam, Telangana|Bhadrak, Odisha|Bhagalpur, Bihar|Bhagha Purana, Punjab|Bhainsa, Telangana|Bharuch, Gujarat|Bhatapara, Chhattisgarh|Bhavani, Tamil Nadu|Bhavnagar, Gujarat|Bhawanipatna, Odisha|Bheemunipatnam, Andhra Pradesh|Bhimavaram, Andhra Pradesh|Bhiwani, Haryana|Bhongir, Telangana|Bhopal, Madhya Pradesh|Bhuban, Odisha|Bhubaneswar, Odisha|Bhuj, Gujarat|Bidhan Nagar, West Bengal|Bihar Sharif, Bihar|Bikaner, Rajasthan|Bikramganj, Bihar|Bilasipara, Assam|Bilaspur, Chhattisgarh|Bilaspur, Himachal Pradesh|Biramitrapur, Odisha|Birgaon, Chhattisgarh|Bobbili, Andhra Pradesh|Bodh Gaya, Bihar|Bodhan, Telangana|Bokaro Steel City, Jharkhand|Bomdila, Arunachal Pradesh|Bongaigaon, Assam|Brahmapur, Odisha|Brajrajnagar, Odisha|Budhlada, Punjab|Burhanpur, Madhya Pradesh|Buxar, Bihar|Byasanagar, Odisha|Calcutta, West Bengal|Cambay, Gujarat|Chaibasa, Jharkhand|Chakradharpur, Jharkhand|Chalakudy, Kerala|Chalisgaon, Maharashtra|Chamba, Himachal Pradesh|Chamba, Uttarakhand|Champa, Chhattisgarh|Champhai, Mizoram|Chamrajnagar, Karnataka|Chandan Bara, Bihar|Chandausi, Uttar Pradesh|Chandigarh, Chandigarh|Chandigarh, Punjab|Chandrapura, Jharkhand|Changanassery, Kerala|Chanpatia, Bihar|Charkhi Dadri, Haryana|Chatra, Jharkhand|Cheeka, Haryana|Chendamangalam, Kerala|Chengalpattu, Tamil Nadu|Chengannur, Kerala|Chennai, Tamil Nadu|Cherthala, Kerala|Cheruthazham, Kerala|Chhapra, Bihar|Chhatarpur, Madhya Pradesh|Chikkaballapur, Karnataka|Chikmagalur, Karnataka|Chilakaluripet, Andhra Pradesh|Chinchani, Maharashtra|Chinna salem, Tamil Nadu|Chinsura, West Bengal|Chintamani, Karnataka|Chirala, Andhra Pradesh|Chirkunda, Jharkhand|Chirmiri, Chhattisgarh|Chitradurga, Karnataka|Chittoor, Andhra Pradesh|Chittur-Thathamangalam, Kerala|Chockli, Kerala|Churi, Jharkhand|Coimbatore, Tamil Nadu|Colgong, Bihar|Contai, West Bengal|Cooch Behar, West Bengal|Coonoor, Tamil Nadu|Cuddalore, Tamil Nadu|Cuddapah, Andhra Pradesh|Curchorem Cacora, Goa|Cuttack, Odisha|Dabra, Madhya Pradesh|Dadri, Uttar Pradesh|Dahod, Gujarat|Dalhousie, Himachal Pradesh|Dalli-Rajhara, Chhattisgarh|Dalsinghsarai, Bihar|Daltonganj, Jharkhand|Daman and Diu, Dadra & Nagar Haveli and Daman & Diu|Darbhanga, Bihar|Darjeeling, West Bengal|Dasua, Punjab|Datia, Madhya Pradesh|Daudnagar, Bihar|Davanagere, Karnataka|Debagarh, Odisha|Deesa, Gujarat|Dehradun, Uttarakhand|Dehri-on-Sone, Bihar|Delhi, Delhi|Deoghar, Jharkhand|Deoria, Uttar Pradesh|Devarakonda, Telangana|Devgarh, Maharashtra|Dewas, Madhya Pradesh|Dhaka, Bihar|Dhamtari, Chhattisgarh|Dhanbad, Jharkhand|Dhar, Madhya Pradesh|Dharamsala, Himachal Pradesh|Dharmanagar, Tripura|Dharmapuri, Tamil Nadu|Dharmavaram, Andhra Pradesh|Dharwad, Karnataka|Dhekiajuli, Assam|Dhenkanal, Odisha|Dholka, Gujarat|Dhubri, Assam|Dhule, Maharashtra|Dhuri, Punjab|Dibrugarh, Assam|Digboi, Assam|Dighwara, Bihar|Dimapur, Nagaland|Dinanagar, Punjab|Dindigul, Tamil Nadu|Diphu, Assam|Dipka, Chhattisgarh|Dispur, Assam|Dombivli, Maharashtra|Dongargarh, Chhattisgarh|Dumka, Jharkhand|Dumraon, Bihar|Durg-Bhilai Nagar, Chhattisgarh|Durgapur, Maharashtra|Durgapur, West Bengal|Ellenabad 2, Haryana|Eluru, Andhra Pradesh|Erattupetta, Kerala|Erode, Tamil Nadu|Etawah, Uttar Pradesh|Faridabad, Haryana|Faridkot, Punjab|Farooqnagar, Telangana|Fatehabad, Haryana|Fatehabad, Madhya Pradesh|Fatehabad, Uttar Pradesh|Fatehpur, Rajasthan|Fatehpur, Uttar Pradesh|Fatwah, Bihar|Fazilka, Punjab|Firozpur Cantt., Punjab|Firozpur, Punjab|Forbesganj, Bihar|Gadag, Karnataka|Gadwal, Telangana|Ganaur, Haryana|Gandhinagar, Gujarat|Gangtok, Sikkim|Garhwa, Jharkhand|Gauripur, Assam|Gaya, Bihar|Gharaunda, Haryana|Ghatshila, Jharkhand|Giddarbaha, Punjab|Giridih, Jharkhand|Goalpara, Assam|Gobindgarh, Punjab|Gobranawapara, Chhattisgarh|Godda, Jharkhand|Godhra, Gujarat|Gogri Jamalpur, Bihar|Gohana, Haryana|Golaghat, Assam|Gomoh, Jharkhand|Gooty, Andhra Pradesh|Gopalganj, Bihar|Greater Noida, Uttar Pradesh|Gudalur, Tamil Nadu|Gudivada, Andhra Pradesh|Gudur, Andhra Pradesh|Gulbarga, Karnataka|Gumia, Jharkhand|Gumla, Jharkhand|Gundlupet, Karnataka|Guntakal, Andhra Pradesh|Guntur, Andhra Pradesh|Gunupur, Odisha|Gurdaspur, Punjab|Gurgaon, Haryana|Gurugram, Haryana|Guruvayoor, Kerala|Guwahati, Assam|Gwalior, Madhya Pradesh|Haflong, Assam|Haibat(Yamuna Nagar), Haryana|Hailakandi, Assam|Hajipur, Bihar|Haldia, West Bengal|Haldwani, Uttarakhand|Hamirpur, Himachal Pradesh|Hamirpur, Uttar Pradesh|Hansi, Haryana|Hanuman Junction, Andhra Pradesh|Hardoi, Uttar Pradesh|Haridwar, Uttarakhand|Hassan, Karnataka|Hazaribag, Jharkhand|Hilsa, Bihar|Himatnagar, Gujarat|Hindupur, Andhra Pradesh|Hinjilicut, Odisha|Hisar, Haryana|Hisua, Bihar|Hodal, Haryana|Hojai, Assam|Hoshiarpur, Punjab|Hospet, Karnataka|Howrah, West Bengal|Hubli, Karnataka|Hussainabad, Jharkhand|Hyderabad, Telangana|Ichalkaranji, Maharashtra|Ichchapuram, Andhra Pradesh|Idar, Gujarat|Imphal, Manipur|Indore, Madhya Pradesh|Indranagar, Tripura|Irinjalakuda, Kerala|Islampur, Bihar|Islampur, West Bengal|Itanagar, Arunachal Pradesh|Itarsi, Madhya Pradesh|Jabalpur, Madhya Pradesh|Jagatsinghapur, Odisha|Jagdalpur, Chhattisgarh|Jagdispur, Bihar|Jaggaiahpet, Andhra Pradesh|Jagraon, Punjab|Jagtial, Telangana|Jaipur, Rajasthan|Jaisalmer, Rajasthan|Jaitu, Punjab|Jajapur, Odisha|Jajmau, Uttar Pradesh|Jalalabad, Punjab|Jalandhar Cantt., Punjab|Jalandhar, Punjab|Jaleswar, Odisha|Jalna, Maharashtra|Jamalpur, Bihar|Jammalamadugu, Andhra Pradesh|Jammu, Jammu & Kashmir|Jamnagar, Gujarat|Jamshedpur, Jharkhand|Jamtara, Jharkhand|Jamui, Bihar|Jandiala, Punjab|Jangaon, Telangana|Janjgir, Chhattisgarh|Jashpurnagar, Chhattisgarh|Jaspur, Uttarakhand|Jatani, Odisha|Jaunpur, Uttar Pradesh|Jehanabad, Bihar|Jeypur, Odisha|Jhajha, Bihar|Jhajjar, Haryana|Jhanjharpur, Bihar|Jhansi, Uttar Pradesh|Jhargram, West Bengal|Jharsuguda, Odisha|Jhumri Tilaiya, Jharkhand|Jind, Haryana|Joda, Odisha|Jodhpur, Rajasthan|Jogabani, Bihar|Jogendranagar, Tripura|Jorhat, Assam|Jowai, Meghalaya|Junagadh, Gujarat|Kadapa, Andhra Pradesh|Kadi, Gujarat|Kadiri, Andhra Pradesh|Kadirur, Kerala|Kagaznagar, Telangana|Kailasahar, Tripura|Kaithal, Haryana|Kakching, Manipur|Kakinada, Andhra Pradesh|Kalan Wali, Haryana|Kalavad, Gujarat|Kalka, Haryana|Kalliasseri, Kerala|Kalol, Gujarat|Kalpetta, Kerala|Kalpi, Uttar Pradesh|Kalyan, Maharashtra|Kalyandurg, Andhra Pradesh|Kamareddy, Telangana|Kanchipuram, Tamil Nadu|Kandukur, Andhra Pradesh|Kanhangad, Kerala|Kanjikkuzhi, Kerala|Kanker, Chhattisgarh|Kannur, Kerala|Kanpur, Uttar Pradesh|Kantabanji, Odisha|Kanti, Bihar|Kapadvanj, Gujarat|Kapurthala, Punjab|Karaikal, Puducherry|Karaikudi, Tamil Nadu|Karanjia, Odisha|Karimganj, Assam|Karimnagar, Telangana|Karjan, Gujarat|Karkala, Karnataka|Karnal, Haryana|Karoran, Punjab|Kartarpur, Punjab|Karungal, Tamil Nadu|Karur, Tamil Nadu|Karwar, Karnataka|Kasaragod, Kerala|Kashipur, Uttarakhand|Kathua, Jammu & Kashmir|Katihar, Bihar|Katni, Madhya Pradesh|Kavali, Andhra Pradesh|Kavaratti, Lakshadweep|Kawardha, Chhattisgarh|Kayamkulam, Kerala|Kendrapara, Odisha|Kendujhar, Odisha|Keshod, Gujarat|Khagaria, Bihar|Khambhalia, Gujarat|Khambhat, Gujarat|Khammam, Telangana|Khanna, Punjab|Kharagpur, Bihar|Kharagpur, West Bengal|Kharar, Punjab|Kheda, Gujarat|Khedbrahma, Gujarat|Kheralu, Gujarat|Khordha, Odisha|Khowai, Tripura|Khunti, Jharkhand|Kishanganj, Bihar|Kochi, Kerala|Kodinar, Gujarat|Kodungallur, Kerala|Kohima, Nagaland|Kokrajhar, Assam|Kolar, Karnataka|Kolhapur, Maharashtra|Kolkata, West Bengal|Kollam, Kerala|Kollankodu, Tamil Nadu|Kondagaon, Chhattisgarh|Koothuparamba, Kerala|Koraput, Odisha|Koratla, Telangana|Korba, Chhattisgarh|Kot Kapura, Punjab|Kota, Karnataka|Kota, Rajasthan|Kota, Uttar Pradesh|Kotdwara, Uttarakhand|Kothagudem, Telangana|Kothamangalam, Kerala|Kothapeta, Andhra Pradesh|Kotma, Madhya Pradesh|Kottayam, Kerala|Kovvur, Andhra Pradesh|Kozhikode, Kerala|Kunnamkulam, Kerala|Kurali, Punjab|Kurnool, Andhra Pradesh|Kyathampalle, Telangana|Lachhmangarh, Rajasthan|Ladnu, Rajasthan|Ladwa, Haryana|Lahar, Madhya Pradesh|Laharpur, Uttar Pradesh|Lakheri, Rajasthan|Lakhimpur, Uttar Pradesh|Lakhisarai, Bihar|Lakshmeshwar, Karnataka|Lal Gopalganj Nindaura, Uttar Pradesh|Lalganj, Bihar|Lalganj, Uttar Pradesh|Lalgudi, Tamil Nadu|Lalitpur, Uttar Pradesh|Lalsot, Rajasthan|Lanka, Assam|Lar, Uttar Pradesh|Lathi, Gujarat|Latur, Maharashtra|Leh, Ladakh|Lilong, Manipur|Limbdi, Gujarat|Lingsugur, Karnataka|Loha, Maharashtra|Lohardaga, Jharkhand|Lonar, Maharashtra|Lonavla, Maharashtra|Longowal, Punjab|Loni, Uttar Pradesh|Losal, Rajasthan|Lucknow, Uttar Pradesh|Ludhiana, Punjab|Lumding, Assam|Lunawada, Gujarat|Lundi, Madhya Pradesh|Lunglei, Mizoram|Macherla, Andhra Pradesh|Machilipatnam, Andhra Pradesh|Madanapalle, Andhra Pradesh|Maddur, Karnataka|Madgaon, Goa|Madhepura, Bihar|Madhubani, Bihar|Madhugiri, Karnataka|Madhupur, Jharkhand|Madikeri, Karnataka|Madurai, Tamil Nadu|Magadi, Karnataka|Mahad, Maharashtra|Mahalingpur, Karnataka|Maharajganj, Bihar|Maharajpur, Madhya Pradesh|Mahasamund, Chhattisgarh|Mahbubnagar, Telangana|Mahe, Puducherry|Mahendragarh, Chhattisgarh|Mahendragarh, Haryana|Mahesana, Gujarat|Mahidpur, Madhya Pradesh|Mahnar Bazar, Bihar|Mahuli, Maharashtra|Mahuva, Gujarat|Maihar, Madhya Pradesh|Mainaguri, West Bengal|Makhdumpur, Bihar|Makrana, Rajasthan|Mal, West Bengal|Malajkhand, Madhya Pradesh|Malappuram, Kerala|Malavalli, Karnataka|Malegaon, Maharashtra|Malerkotla, Punjab|Malkangiri, Odisha|Malkapur, Maharashtra|Malout, Punjab|Malpura, Rajasthan|Malur, Karnataka|Manasa, Madhya Pradesh|Manavadar, Gujarat|Manawar, Madhya Pradesh|Manchar, Maharashtra|Mancherial, Telangana|Mandalgarh, Rajasthan|Mandamarri, Telangana|Mandapeta, Andhra Pradesh|Mandawa, Rajasthan|Mandi Dabwali, Haryana|Mandi, Himachal Pradesh|Mandideep, Madhya Pradesh|Mandla, Madhya Pradesh|Mandsaur, Madhya Pradesh|Mandvi, Gujarat|Mandya, Karnataka|Maner, Bihar|Mangaldoi, Assam|Mangalore, Karnataka|Mangalvedhe, Maharashtra|Manglaur, Uttarakhand|Mangrol, Gujarat|Mangrol, Rajasthan|Mangrulpir, Maharashtra|Manihari, Bihar|Manjlegaon, Maharashtra|Mankachar, Assam|Manmad, Maharashtra|Mansa, Gujarat|Mansa, Punjab|Manuguru, Telangana|Manvi, Karnataka|Manwath, Maharashtra|Mapusa, Goa|Margao, Goa|Margherita, Assam|Marhaura, Bihar|Mariani, Assam|Marigaon, Assam|Markapur, Andhra Pradesh|Marmagao, Goa|Masaurhi, Bihar|Mathabhanga, West Bengal|Mathura, Uttar Pradesh|Mattannur, Kerala|Mauganj, Madhya Pradesh|Maur, Punjab|Mavelikkara, Kerala|Mavoor, Kerala|Mayang Imphal, Manipur|Medak, Telangana|Medinipur, West Bengal|Meerut, Uttar Pradesh|Mehkar, Maharashtra|Mehmedabad, Gujarat|Memari, West Bengal|Merta city, Rajasthan|Mhaswad, Maharashtra|Mhow Cantonment, Madhya Pradesh|Mhowgaon, Madhya Pradesh|Mihijam, Jharkhand|Miraj, Maharashtra|Mirganj, Bihar|Miryalaguda, Telangana|Modasa, Gujarat|Modinagar, Uttar Pradesh|Moga, Punjab|Mogalthur, Andhra Pradesh|Mohali, Punjab|Mokameh, Bihar|Mokokchung, Nagaland|Monoharpur, West Bengal|Morena, Madhya Pradesh|Morinda, Punjab|Morshi, Maharashtra|Morvi, Gujarat|Motihari, Bihar|Motipur, Bihar|Mount Abu, Rajasthan|Mudalgi, Karnataka|Mudbidri, Karnataka|Muddebihal, Karnataka|Mudhol, Karnataka|Mukerian, Punjab|Mukhed, Maharashtra|Muktsar, Punjab|Mul, Maharashtra|Mulbagal, Karnataka|Multai, Madhya Pradesh|Mumbai, Maharashtra|Mundargi, Karnataka|Mungeli, Chhattisgarh|Munger, Bihar|Muradnagar, Uttar Pradesh|Murliganj, Bihar|Murshidabad, West Bengal|Murtijapur, Maharashtra|Murwara, Madhya Pradesh|Musabani, Jharkhand|Mussoorie, Uttarakhand|Muvattupuzha, Kerala|Muzaffarnagar, Uttar Pradesh|Muzaffarpur, Bihar|Mysore, Karnataka|NOIDA, Uttar Pradesh|Nabadwip, West Bengal|Nabarangapur, Odisha|Nabha, Punjab|Nadbai, Rajasthan|Nadiad, Gujarat|Nagaon, Assam|Nagapattinam, Tamil Nadu|Nagar, Rajasthan|Nagari, Andhra Pradesh|Nagarkurnool, Telangana|Nagaur, Rajasthan|Nagda, Madhya Pradesh|Nagercoil, Tamil Nadu|Nagina, Uttar Pradesh|Nagla, Uttarakhand|Nagpur, Maharashtra|Nahan, Himachal Pradesh|Naharlagun, Arunachal Pradesh|Naihati, West Bengal|Naila Janjgir, Chhattisgarh|Nainital, Uttarakhand|Nainpur, Madhya Pradesh|Najibabad, Uttar Pradesh|Nakodar, Punjab|Nakur, Uttar Pradesh|Nalasopara, Maharashtra|Nalbari, Assam|Namagiripettai, Tamil Nadu|Namakkal, Tamil Nadu|Nanded-Waghala, Maharashtra|Nandgaon, Maharashtra|Nandivaram-Guduvancheri, Tamil Nadu|Nandura, Maharashtra|Nandurbar, Maharashtra|Nandyal, Andhra Pradesh|Nangal, Punjab|Nanjangud, Karnataka|Nanjikottai, Tamil Nadu|Nanpara, Uttar Pradesh|Narasapur, Andhra Pradesh|Narasaraopet, Andhra Pradesh|Naraura, Uttar Pradesh|Narayanpet, Telangana|Nargund, Rajasthan|Narkatiaganj, Bihar|Narkhed, Maharashtra|Narnaul, Haryana|Narsinghgarh, Madhya Pradesh|Narsipatnam, Andhra Pradesh|Narwana, Haryana|Nashik, Maharashtra|Nasirabad, Rajasthan|Natham, Tamil Nadu|Nathdwara, Rajasthan|Naugachhia, Bihar|Naugawan Sadat, Uttar Pradesh|Nautanwa, Uttar Pradesh|Navalgund, Rajasthan|Navi Mumbai, Maharashtra|Navsari, Gujarat|Nawabganj, Uttar Pradesh|Nawada, Bihar|Nawalgarh, Rajasthan|Nawanshahr, Punjab|Nawapur, Maharashtra|Nedumangad, Kerala|Neem-Ka-Thana, Rajasthan|Neemuch, Madhya Pradesh|Nehtaur, Uttar Pradesh|Nelamangala, Rajasthan|Nellikuppam, Tamil Nadu|Nellore, Andhra Pradesh|Nepanagar, Madhya Pradesh|New Delhi, Delhi|Neyveli, Tamil Nadu|Neyyattinkara, Kerala|Nidadavole, Andhra Pradesh|Nilanga, Maharashtra|Nimbahera, Rajasthan|Nipani, Rajasthan|Nirmal, Telangana|Niwai, Rajasthan|Niwari, Madhya Pradesh|Nizamabad, Telangana|Nohar, Rajasthan|Noida, Uttar Pradesh|Nokha, Bihar|Nokha, Rajasthan|Nongstoin, Meghalaya|Noorpur, Uttar Pradesh|North Lakhimpur, Assam|Nowgong, Madhya Pradesh|Nowrozabad, Madhya Pradesh|Nuzvid, Andhra Pradesh|O Valley, Tamil Nadu|Obra, Uttar Pradesh|Oddanchatram, Tamil Nadu|Ongole, Andhra Pradesh|Orai, Uttar Pradesh|Osmanabad, Maharashtra|Ottappalam, Kerala|Ozar, Maharashtra|P.N.Patti, Tamil Nadu|Pachora, Maharashtra|Pachore, Madhya Pradesh|Pacode, Tamil Nadu|Padmanabhapuram, Tamil Nadu|Padra, Gujarat|Padrauna, Uttar Pradesh|Paithan, Maharashtra|Pakaur, Jharkhand|Palacole, Andhra Pradesh|Palai, Kerala|Palakkad, Kerala|Palani, Tamil Nadu|Palanpur, Gujarat|Palasa Kasibugga, Andhra Pradesh|Palghar, Maharashtra|Pali, Madhya Pradesh|Pali, Rajasthan|Palia Kalan, Uttar Pradesh|Palitana, Gujarat|Palladam, Tamil Nadu|Pallapatti, Tamil Nadu|Pallikonda, Tamil Nadu|Palwal, Haryana|Palwancha, Telangana|Panagar, Madhya Pradesh|Panagudi, Tamil Nadu|Panaji, Goa|Panchkula, Haryana|Panchla, West Bengal|Pandharkaoda, Maharashtra|Pandharpur, Maharashtra|Pandhurna, Madhya Pradesh|Pandua, West Bengal|Panipat, Haryana|Panna, Madhya Pradesh|Panniyannur, Kerala|Panruti, Tamil Nadu|Panvel, Maharashtra|Pappinisseri, Kerala|Paradip, Odisha|Paramakudi, Tamil Nadu|Parangipettai, Tamil Nadu|Parasi, Uttar Pradesh|Paravoor, Kerala|Parbhani, Maharashtra|Pardi, Gujarat|Parlakhemundi, Odisha|Parli, Maharashtra|Parola, Maharashtra|Partur, Maharashtra|Parvathipuram, Andhra Pradesh|Pasan, Madhya Pradesh|Paschim Punropara, West Bengal|Pasighat, Arunachal Pradesh|Patan, Gujarat|Pathanamthitta, Kerala|Pathankot, Punjab|Pathardi, Maharashtra|Pathri, Maharashtra|Patiala, Punjab|Patna, Bihar|Patran, Punjab|Patratu, Jharkhand|Pattamundai, Odisha|Patti, Punjab|Pattukkottai, Tamil Nadu|Patur, Maharashtra|Pauni, Maharashtra|Pauri, Uttarakhand|Pavagada, Karnataka|Payyannur, Kerala|Pedana, Andhra Pradesh|Peddapuram, Andhra Pradesh|Pehowa, Haryana|Pen, Maharashtra|Perambalur, Tamil Nadu|Peravurani, Tamil Nadu|Peringathur, Kerala|Perinthalmanna, Kerala|Periyakulam, Tamil Nadu|Periyasemur, Tamil Nadu|Pernampattu, Tamil Nadu|Perumbavoor, Kerala|Petlad, Gujarat|Phagwara, Punjab|Phalodi, Rajasthan|Phaltan, Maharashtra|Phillaur, Punjab|Phulabani, Odisha|Phulera, Rajasthan|Phulpur, Uttar Pradesh|Phusro, Jharkhand|Pihani, Uttar Pradesh|Pilani, Rajasthan|Pilibanga, Rajasthan|Pilibhit, Uttar Pradesh|Pilkhuwa, Uttar Pradesh|Pindwara, Rajasthan|Pinjore, Haryana|Pipar city, Rajasthan|Pipariya, Madhya Pradesh|Piro, Bihar|Pithampur, Madhya Pradesh|Pithapuram, Andhra Pradesh|Pithoragarh, Uttarakhand|Pollachi, Tamil Nadu|Polur, Tamil Nadu|Pondicherry, Puducherry|Pondur, Andhra Pradesh|Ponnani, Kerala|Ponneri, Tamil Nadu|Ponnur, Andhra Pradesh|Porbandar, Gujarat|Porsa, Madhya Pradesh|Port Blair, Andaman & Nicobar Islands|Powayan, Uttar Pradesh|Prantij, Rajasthan|Pratapgarh, Rajasthan|Pratapgarh, Tripura|Prithvipur, Madhya Pradesh|Proddatur, Andhra Pradesh|Pudukkottai, Tamil Nadu|Pudupattinam, Tamil Nadu|Pukhrayan, Uttar Pradesh|Pulgaon, Maharashtra|Puliyankudi, Tamil Nadu|Punalur, Kerala|Punch, Jammu & Kashmir|Pune, Maharashtra|Punganur, Andhra Pradesh|Punjaipugalur, Tamil Nadu|Puranpur, Uttar Pradesh|Puri, Odisha|Purna, Maharashtra|Purnia, Bihar|Purquazi, Uttar Pradesh|Purulia, West Bengal|Purwa, Uttar Pradesh|Pusad, Maharashtra|Puttur, Andhra Pradesh|Puttur, Karnataka|Qadian, Punjab|Quilandy, Kerala|Rabkavi Banhatti, Karnataka|Radhanpur, Gujarat|Rae Bareli, Uttar Pradesh|Rafiganj, Bihar|Raghogarh-Vijaypur, Madhya Pradesh|Raghunathpur, West Bengal|Rahatgarh, Madhya Pradesh|Rahuri, Maharashtra|Raichur, Karnataka|Raiganj, West Bengal|Raigarh, Chhattisgarh|Raikot, Punjab|Raipur, Chhattisgarh|Rairangpur, Odisha|Raisen, Madhya Pradesh|Raisinghnagar, Rajasthan|Rajagangapur, Odisha|Rajahmundry, Andhra Pradesh|Rajakhera, Rajasthan|Rajaldesar, Rajasthan|Rajam, Andhra Pradesh|Rajampet, Andhra Pradesh|Rajapalayam, Tamil Nadu|Rajauri, Jammu & Kashmir|Rajgarh (Alwar), Rajasthan|Rajgarh (Churu, Rajasthan|Rajgarh, Madhya Pradesh|Rajgir, Bihar|Rajkot, Gujarat|Rajnandgaon, Chhattisgarh|Rajpipla, Gujarat|Rajpura, Punjab|Rajsamand, Rajasthan|Rajula, Gujarat|Rajura, Maharashtra|Ramachandrapuram, Andhra Pradesh|Ramagundam, Telangana|Ramanagaram, Karnataka|Ramanathapuram, Tamil Nadu|Ramdurg, Karnataka|Rameshwaram, Tamil Nadu|Ramganj Mandi, Rajasthan|Ramnagar, Bihar|Ramnagar, Uttarakhand|Ramngarh, Jharkhand|Ramngarh, Rajasthan|Rampur Maniharan, Uttar Pradesh|Rampur, Uttar Pradesh|Rampura Phul, Punjab|Rampurhat, West Bengal|Ramtek, Maharashtra|Ranaghat, West Bengal|Ranavav, Gujarat|Ranchi, Jharkhand|Rangia, Assam|Rania, Haryana|Ranibennur, Karnataka|Rapar, Gujarat|Rasipuram, Tamil Nadu|Rasra, Uttar Pradesh|Ratangarh, Rajasthan|Rath, Uttar Pradesh|Ratia, Haryana|Ratlam, Madhya Pradesh|Ratnagiri, Maharashtra|Rau, Madhya Pradesh|Raurkela, Odisha|Raver, Maharashtra|Rawatbhata, Rajasthan|Rawatsar, Rajasthan|Raxaul Bazar, Bihar|Rayachoti, Andhra Pradesh|Rayadurg, Andhra Pradesh|Rayagada, Odisha|Reengus, Rajasthan|Rehli, Madhya Pradesh|Renigunta, Andhra Pradesh|Renukoot, Uttar Pradesh|Reoti, Uttar Pradesh|Repalle, Andhra Pradesh|Revelganj, Bihar|Rewa, Madhya Pradesh|Rewari, Haryana|Rishikesh, Uttarakhand|Risod, Maharashtra|Robertsganj, Uttar Pradesh|Robertson Pet, Karnataka|Rohtak, Haryana|Ron, Karnataka|Roorkee, Uttarakhand|Rosera, Bihar|Rudauli, Uttar Pradesh|Rudrapur, Uttar Pradesh|Rudrapur, Uttarakhand|Rupnagar, Punjab|Sabalgarh, Madhya Pradesh|Sadabad, Uttar Pradesh|Sadalgi, Karnataka|Sadasivpet, Telangana|Sadri, Rajasthan|Sadulshahar, Rajasthan|Safidon, Haryana|Safipur, Uttar Pradesh|Sagar, Karnataka|Sagar, Madhya Pradesh|Sagwara, Rajasthan|Saharanpur, Uttar Pradesh|Saharsa, Bihar|Sahaspur, Uttar Pradesh|Sahaswan, Uttar Pradesh|Sahawar, Uttar Pradesh|Sahibganj, Jharkhand|Sahjanwa, Uttar Pradesh|Saiha, Mizoram|Sailu, Maharashtra|Sainthia, West Bengal|Sakleshpur, Karnataka|Sakti, Chhattisgarh|Salaya, Gujarat|Salem, Tamil Nadu|Salur, Andhra Pradesh|Samalkha, Haryana|Samalkot, Andhra Pradesh|Samana, Punjab|Samastipur, Bihar|Sambalpur, Odisha|Sambhal, Uttar Pradesh|Sambhar, Rajasthan|Samdhan, Uttar Pradesh|Samthar, Uttar Pradesh|Sanand, Gujarat|Sanawad, Madhya Pradesh|Sanchore, Rajasthan|Sandi, Uttar Pradesh|Sandila, Uttar Pradesh|Sandur, Karnataka|Sangamner, Maharashtra|Sangareddy, Telangana|Sangaria, Rajasthan|Sangli, Maharashtra|Sangole, Maharashtra|Sangrur, Punjab|Sankarankoil, Tamil Nadu|Sankari, Tamil Nadu|Sankeshwar, Karnataka|Santipur, West Bengal|Sarangpur, Madhya Pradesh|Sardarshahar, Rajasthan|Sardhana, Uttar Pradesh|Sarni, Madhya Pradesh|Sasaram, Bihar|Sasvad, Maharashtra|Satana, Maharashtra|Satara, Maharashtra|Sathyamangalam, Tamil Nadu|Satna, Madhya Pradesh|Sattenapalle, Andhra Pradesh|Sattur, Tamil Nadu|Saunda, Jharkhand|Saundatti-Yellamma, Karnataka|Sausar, Madhya Pradesh|Savanur, Karnataka|Savarkundla, Gujarat|Savner, Maharashtra|Sawai Madhopur, Rajasthan|Sawantwadi, Maharashtra|Sedam, Karnataka|Sehore, Madhya Pradesh|Sendhwa, Madhya Pradesh|Seohara, Uttar Pradesh|Seoni, Madhya Pradesh|Seoni-Malwa, Madhya Pradesh|Shahabad, Karnataka|Shahade, Maharashtra|Shahbad, Haryana|Shahdol, Madhya Pradesh|Shahganj, Uttar Pradesh|Shahjahanpur, Uttar Pradesh|Shahpur, Karnataka|Shahpura, Rajasthan|Shajapur, Madhya Pradesh|Shamgarh, Madhya Pradesh|Shamli, Uttar Pradesh|Shegaon, Maharashtra|Sheikhpura, Bihar|Shendurjana, Maharashtra|Shenkottai, Tamil Nadu|Sheoganj, Rajasthan|Sheohar, Bihar|Sheopur, Madhya Pradesh|Sherghati, Bihar|Sherkot, Uttar Pradesh|Shiggaon, Karnataka|Shikapur, Karnataka|Shikohabad, Uttar Pradesh|Shillong, Meghalaya|Shimla, Himachal Pradesh|Shimoga, Karnataka|Shirdi, Maharashtra|Shirpur-Warwade, Maharashtra|Shirur, Maharashtra|Shishgarh, Uttar Pradesh|Shivpuri, Madhya Pradesh|Sholavandan, Tamil Nadu|Sholingur, Tamil Nadu|Shoranur, Kerala|Shorapur, Karnataka|Shrigonda, Maharashtra|Shrirampur, Maharashtra|Shrirangapattana, Karnataka|Shujalpur, Madhya Pradesh|Siana, Uttar Pradesh|Sibsagar, Assam|Siddipet, Telangana|Sidhi, Madhya Pradesh|Sidhpur, Gujarat|Sidlaghatta, Karnataka|Sihor, Gujarat|Sihora, Madhya Pradesh|Sikanderpur, Uttar Pradesh|Sikandra Rao, Uttar Pradesh|Sikandrabad, Uttar Pradesh|Sikar, Rajasthan|Silao, Bihar|Silapathar, Assam|Silchar, Assam|Siliguri, West Bengal|Sillod, Maharashtra|Silvassa, Dadra & Nagar Haveli and Daman & Diu|Simdega, Jharkhand|Sindgi, Karnataka|Sindhnur, Karnataka|Singapur, Andhra Pradesh|Singrauli, Madhya Pradesh|Sinnar, Maharashtra|Sira, Karnataka|Sircilla, Telangana|Sirhind Fatehgarh Sahib, Punjab|Sirkali, Tamil Nadu|Sirohi, Rajasthan|Sironj, Madhya Pradesh|Sirsa, Haryana|Sirsaganj, Uttar Pradesh|Sirsi, Karnataka|Sirsi, Uttar Pradesh|Siruguppa, Karnataka|Sitamarhi, Bihar|Sitapur, Uttar Pradesh|Sitarganj, Uttarakhand|Sivaganga, Tamil Nadu|Sivagiri, Tamil Nadu|Sivakasi, Tamil Nadu|Siwan, Bihar|Sohagpur, Madhya Pradesh|Sohna, Haryana|Sojat, Rajasthan|Solan, Himachal Pradesh|Solapur, Maharashtra|Sonamukhi, West Bengal|Sonepur, Bihar|Songadh, Gujarat|Sonipat, Haryana|Sopore, Jammu & Kashmir|Soro, Odisha|Soron, Uttar Pradesh|Soyagaon, Maharashtra|Sri Madhopur, Rajasthan|Srikakulam, Andhra Pradesh|Srikalahasti, Andhra Pradesh|Srinagar, Jammu & Kashmir|Srinivaspur, Karnataka|Srirampore, West Bengal|Srivilliputhur, Tamil Nadu|Suar, Uttar Pradesh|Sugauli, Bihar|Sujangarh, Rajasthan|Sujanpur, Punjab|Sultanganj, Bihar|Sultanpur, Uttar Pradesh|Sumerpur, Rajasthan|Sumerpur, Uttar Pradesh|Sunabeda, Odisha|Sunam, Punjab|Sundargarh, Odisha|Sundarnagar, Himachal Pradesh|Supaul, Bihar|Surandai, Tamil Nadu|Surat, Gujarat|Suratgarh, Rajasthan|Suri, West Bengal|Suriyampalayam, Tamil Nadu|Suryapet, Telangana|Tadepalligudem, Andhra Pradesh|Tadpatri, Andhra Pradesh|Taki, West Bengal|Talaja, Gujarat|Talcher, Odisha|Talegaon Dabhade, Maharashtra|Talikota, Karnataka|Taliparamba, Kerala|Talode, Maharashtra|Talwara, Punjab|Tamluk, West Bengal|Tanda, Uttar Pradesh|Tandur, Telangana|Tanuku, Andhra Pradesh|Tarakeswar, West Bengal|Tarana, Madhya Pradesh|Taranagar, Rajasthan|Taraori, Haryana|Tarikere, Karnataka|Tarn Taran, Punjab|Tasgaon, Maharashtra|Tehri, Uttarakhand|Tekkalakota, Karnataka|Tenali, Andhra Pradesh|Tenkasi, Tamil Nadu|Tenu Dam-cum- Kathhara, Jharkhand|Terdal, Karnataka|Tetri Bazar, Uttar Pradesh|Tezpur, Assam|Thakurdwara, Uttar Pradesh|Thammampatti, Tamil Nadu|Thana Bhawan, Uttar Pradesh|Thanesar, Haryana|Thangadh, Gujarat|Thanjavur, Tamil Nadu|Tharad, Gujarat|Tharamangalam, Tamil Nadu|Tharangambadi, Tamil Nadu|Theni Allinagaram, Tamil Nadu|Thirumangalam, Tamil Nadu|Thirunindravur, Tamil Nadu|Thiruparappu, Tamil Nadu|Thirupuvanam, Tamil Nadu|Thiruthuraipoondi, Tamil Nadu|Thiruvalla, Kerala|Thiruvallur, Tamil Nadu|Thiruvananthapuram, Kerala|Thiruvarur, Tamil Nadu|Thodupuzha, Kerala|Thoothukudi, Tamil Nadu|Thoubal, Manipur|Thrissur, Kerala|Thuraiyur, Tamil Nadu|Tikamgarh, Madhya Pradesh|Tilda Newra, Chhattisgarh|Tilhar, Uttar Pradesh|Tindivanam, Tamil Nadu|Tinsukia, Assam|Tiptur, Karnataka|Tirora, Maharashtra|Tiruchendur, Tamil Nadu|Tiruchengode, Tamil Nadu|Tiruchirappalli, Tamil Nadu|Tirukalukundram, Tamil Nadu|Tirukkoyilur, Tamil Nadu|Tirunelveli, Tamil Nadu|Tirupathur, Tamil Nadu|Tirupati, Andhra Pradesh|Tiruppur, Tamil Nadu|Tirur, Kerala|Tiruttani, Tamil Nadu|Tiruvannamalai, Tamil Nadu|Tiruvethipuram, Tamil Nadu|Tirwaganj, Uttar Pradesh|Titlagarh, Odisha|Tittakudi, Tamil Nadu|Todabhim, Rajasthan|Todaraisingh, Rajasthan|Tohana, Haryana|Tonk, Rajasthan|Tuensang, Nagaland|Tuljapur, Maharashtra|Tulsipur, Uttar Pradesh|Tumkur, Karnataka|Tumsar, Maharashtra|Tundla, Uttar Pradesh|Tuni, Andhra Pradesh|Tura, Meghalaya|Uchgaon, Maharashtra|Udaipur, Rajasthan|Udaipur, Tripura|Udaipurwati, Rajasthan|Udgir, Maharashtra|Udhagamandalam, Tamil Nadu|Udhampur, Jammu & Kashmir|Udumalaipettai, Tamil Nadu|Udupi, Karnataka|Ujhani, Madhya Pradesh|Ujjain, Madhya Pradesh|Umarga, Maharashtra|Umaria, Madhya Pradesh|Umarkhed, Maharashtra|Umarkote, Odisha|Umbergaon, Gujarat|Umred, Maharashtra|Umreth, Gujarat|Una, Gujarat|Unjha, Gujarat|Unnamalaikadai, Tamil Nadu|Unnao, Uttar Pradesh|Upleta, Gujarat|Uran Islampur, Maharashtra|Uran, Maharashtra|Uravakonda, Andhra Pradesh|Urmar Tanda, Punjab|Usilampatti, Tamil Nadu|Uthamapalayam, Tamil Nadu|Uthiramerur, Tamil Nadu|Utraula, Uttar Pradesh|Vadakara, Kerala|Vadakkuvalliyur, Tamil Nadu|Vadalur, Tamil Nadu|Vadgaon Kasba, Maharashtra|Vadipatti, Tamil Nadu|Vadnagar, Gujarat|Vadodara, Gujarat|Vaijapur, Maharashtra|Vaikom, Kerala|Valparai, Tamil Nadu|Valsad, Gujarat|Vandavasi, Tamil Nadu|Vaniyambadi, Tamil Nadu|Vapi, Gujarat|Varanasi, Uttar Pradesh|Varkala, Kerala|Vasai, Maharashtra|Vedaranyam, Tamil Nadu|Vellakoil, Tamil Nadu|Vellore, Tamil Nadu|Venkatagiri, Andhra Pradesh|Veraval, Gujarat|Vicarabad, Telangana|Vidisha, Madhya Pradesh|Vijainagar, Rajasthan|Vijapur, Gujarat|Vijayapura, Karnataka|Vijayawada, Andhra Pradesh|Vikramasingapuram, Tamil Nadu|Viluppuram, Tamil Nadu|Vinukonda, Andhra Pradesh|Viramgam, Gujarat|Virar, Maharashtra|Virudhachalam, Tamil Nadu|Virudhunagar, Tamil Nadu|Visakhapatnam, Andhra Pradesh|Visnagar, Gujarat|Viswanatham, Tamil Nadu|Vita, Maharashtra|Vizianagaram, Andhra Pradesh|Vrindavan, Uttar Pradesh|Vyara, Gujarat|Wadgaon Road, Maharashtra|Wadhwan, Gujarat|Wadi, Karnataka|Wai, Maharashtra|Wanaparthy, Telangana|Wani, Maharashtra|Wankaner, Gujarat|Wara Seoni, Madhya Pradesh|Warangal, Telangana|Wardha, Maharashtra|Warhapur, Uttar Pradesh|Warisaliganj, Bihar|Warora, Maharashtra|Warud, Maharashtra|Washim, Maharashtra|Wokha, Nagaland|Yadgir, Karnataka|Yamunanagar, Haryana|Yanam, Puducherry|Yavatmal, Maharashtra|Yawal, Maharashtra|Yellandu, Telangana|Yemmiganur, Andhra Pradesh|Yerraguntla, Andhra Pradesh|Yevla, Maharashtra|Zahirabad, Telangana|Zaidpur, Uttar Pradesh|Zamania, Uttar Pradesh|Zira, Punjab|Zirakpur, Punjab|Zunheboto, Nagaland|kichha, Uttarakhand".split('|');
@@ -4172,6 +4555,88 @@ var qrcode = function() {
   </script>
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+<script>
+// WhatsApp / Instagram style swipe. The next page slides in beside the current one and follows your finger.
+// Right to left = next (Home > Item > Borrow > Account). Left to right = back.
+(function () {
+  const order = ['home', 'sales', 'item', 'borrow', 'account'];
+  const main = document.querySelector('main');
+  let sx = 0, sy = 0, t0 = 0, ok = false, drag = false, cur = -1, W = 360, curEl = null, nbEl = null, nbDir = 0, busy = false;
+  function scrollable(n) {
+    for (; n && n !== document.body; n = n.parentElement) {
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName)) return true;
+      const o = getComputedStyle(n).overflowX;
+      if ((o === 'auto' || o === 'scroll') && n.scrollWidth > n.clientWidth + 2) return true;
+    }
+    return false;
+  }
+  function clear(n) { if (n) { n.style.cssText = ''; n.classList.remove('slidein'); } }
+  function cleanup() { clear(curEl); clear(nbEl); curEl = nbEl = null; nbDir = 0; drag = false; busy = false; document.documentElement.classList.remove('swiping'); }
+  function setNeighbor(dir) {
+    if (nbEl) clear(nbEl);
+    nbEl = null; nbDir = dir;
+    const i = cur + dir;
+    if (dir === 0 || i < 0 || i >= order.length) return;
+    nbEl = document.getElementById(order[i]);
+    if (order[i] === 'home') { try { refresh(); } catch (e) {} }
+    const top = Math.max(0, window.scrollY - main.offsetTop) + 14;
+    nbEl.style.cssText = 'display:block;position:absolute;left:14px;right:14px;top:' + top + 'px;animation:none;';
+  }
+  document.addEventListener('touchstart', e => {
+    if (busy) { ok = false; return; }
+    const t = e.touches[0]; sx = t.clientX; sy = t.clientY; t0 = Date.now(); drag = false;
+    ok = e.touches.length === 1 && !scrollable(e.target) && !e.target.closest('.sheet, #cameraView');
+    cur = order.findIndex(id => document.getElementById(id).classList.contains('active'));
+    if (cur < 0) ok = false;
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!ok || busy) return;
+    const t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (!drag) {
+      if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { ok = false; return; }
+      if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+      drag = true; W = main.clientWidth || window.innerWidth;
+      curEl = document.getElementById(order[cur]);
+      curEl.style.animation = 'none';
+      document.documentElement.classList.add('swiping');
+    }
+    e.preventDefault();
+    const dir = dx < 0 ? 1 : dx > 0 ? -1 : 0;
+    if (dir !== nbDir) setNeighbor(dir);
+    const x = nbEl ? dx : dx / 4;                                   // nothing beyond first/last: resist
+    curEl.style.transition = 'none';
+    curEl.style.transform = 'translateX(' + x + 'px)';
+    if (nbEl) { nbEl.style.transition = 'none'; nbEl.style.transform = 'translateX(' + (dx + (dx < 0 ? W : -W)) + 'px)'; }
+  }, { passive: false });
+  function finish(e) {
+    if (!ok || !drag || busy) { ok = false; return; }
+    ok = false; busy = true;
+    const dx = (e.changedTouches ? e.changedTouches[0].clientX : sx) - sx;
+    const fast = Date.now() - t0 < 300 && Math.abs(dx) > 40;
+    const go = !!nbEl && (Math.abs(dx) > W * 0.33 || fast);
+    const ease = 'transform .26s cubic-bezier(.22,.8,.25,1)';
+    curEl.style.transition = ease;
+    if (nbEl) nbEl.style.transition = ease;
+    if (go) {
+      curEl.style.transform = 'translateX(' + (dx < 0 ? -W : W) + 'px)';
+      nbEl.style.transform = 'translateX(0)';
+      const next = cur + nbDir;
+      setTimeout(() => {
+        const btn = document.querySelector('nav button:nth-child(' + (next + 1) + ')');
+        cleanup();
+        btn.click();
+        window.scrollTo(0, 0);
+      }, 270);
+    } else {
+      curEl.style.transform = 'translateX(0)';
+      if (nbEl) nbEl.style.transform = 'translateX(' + (nbDir > 0 ? W : -W) + 'px)';
+      setTimeout(cleanup, 270);
+    }
+  }
+  document.addEventListener('touchend', finish, { passive: true });
+  document.addEventListener('touchcancel', finish, { passive: true });
+})();
 </script>
 </body>
 </html>
